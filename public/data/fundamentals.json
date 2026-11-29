@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "market": {
   "riskFree": 0.0494,
   "riskFreeSource": "US 10-year Treasury yield (^TNX)",
-  "asOf": "2026-11-28"
+  "asOf": "2026-11-29"
  },
  "source": "Yahoo Finance quoteSummary (unofficial; for education, may be delayed or wrong)",
  "note": "Per-share figures are in the trading currency. asOf = the night each record was last fetched successfully.",
@@ -33,7 +33,7 @@
    "earningsGrowth": 30.457,
    "analystTarget": 87.6625,
    "analystCount": 8,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0002.HK": {
    "symbol": "0002.HK",
@@ -60,7 +60,7 @@
    "earningsGrowth": 0.066,
    "analystTarget": 79.6033,
    "analystCount": 9,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0003.HK": {
    "symbol": "0003.HK",
@@ -87,7 +87,7 @@
    "earningsGrowth": 0.237,
    "analystTarget": 7.7286,
    "analystCount": 7,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0005.HK": {
    "symbol": "0005.HK",
@@ -102,7 +102,7 @@
    "forwardEps": 14.8318,
    "dps": 3.14,
    "fcfPerShare": null,
-   "netDebtPerShare": -154.1399,
+   "netDebtPerShare": -154.1467,
    "bookPerShare": 79.5505,
    "beta": 0.566,
    "trailingPE": 10.7355,
@@ -114,7 +114,7 @@
    "earningsGrowth": 0.464,
    "analystTarget": 169.9765,
    "analystCount": 10,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0006.HK": {
    "symbol": "0006.HK",
@@ -141,7 +141,7 @@
    "earningsGrowth": 3.834,
    "analystTarget": 67.1914,
    "analystCount": 7,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0012.HK": {
    "symbol": "0012.HK",
@@ -168,7 +168,7 @@
    "earningsGrowth": 0.35,
    "analystTarget": 31.3246,
    "analystCount": 11,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0016.HK": {
    "symbol": "0016.HK",
@@ -195,7 +195,7 @@
    "earningsGrowth": -0.049,
    "analystTarget": 140.2383,
    "analystCount": 12,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0027.HK": {
    "symbol": "0027.HK",
@@ -222,7 +222,7 @@
    "earningsGrowth": 0.006,
    "analystTarget": 43.129,
    "analystCount": 20,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0066.HK": {
    "symbol": "0066.HK",
@@ -249,7 +249,7 @@
    "earningsGrowth": 1.133,
    "analystTarget": 33.025,
    "analystCount": 12,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0101.HK": {
    "symbol": "0101.HK",
@@ -276,13 +276,13 @@
    "earningsGrowth": -0.213,
    "analystTarget": 8.6136,
    "analystCount": 11,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0175.HK": {
    "symbol": "0175.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Geely Automobile Holdings Limited",
    "sector": "Consumer Cyclical",
    "industry": "Auto Manufacturers",
@@ -291,7 +291,7 @@
    "forwardEps": 2.6034,
    "dps": 0.5,
    "fcfPerShare": null,
-   "netDebtPerShare": -4.5438,
+   "netDebtPerShare": -4.5421,
    "bookPerShare": 10.8557,
    "beta": 0.404,
    "trailingPE": 7.4581,
@@ -301,15 +301,15 @@
    "growthNextYear": 0.1713,
    "growth5y": null,
    "earningsGrowth": null,
-   "analystTarget": 24.29,
+   "analystTarget": 24.2735,
    "analystCount": 25,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0267.HK": {
    "symbol": "0267.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "CITIC Limited",
    "sector": "Industrials",
    "industry": "Conglomerates",
@@ -317,8 +317,8 @@
    "trailingEps": 2.36,
    "forwardEps": 2.728,
    "dps": 0.69,
-   "fcfPerShare": -96.6717,
-   "netDebtPerShare": 19.6748,
+   "fcfPerShare": -96.6356,
+   "netDebtPerShare": 19.6675,
    "bookPerShare": 32.3426,
    "beta": 0.818,
    "trailingPE": 5.072,
@@ -330,7 +330,7 @@
    "earningsGrowth": 0.086,
    "analystTarget": 14.2667,
    "analystCount": 3,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0288.HK": {
    "symbol": "0288.HK",
@@ -341,14 +341,14 @@
    "sector": "Consumer Defensive",
    "industry": "Packaged Foods",
    "price": 6.795,
-   "trailingEps": 0.93,
+   "trailingEps": 0.95,
    "forwardEps": 0.8926,
    "dps": 0.61,
    "fcfPerShare": 0.9827,
    "netDebtPerShare": 0.7,
    "bookPerShare": 6.8267,
    "beta": 0.167,
-   "trailingPE": 7.3065,
+   "trailingPE": 7.1526,
    "forwardPE": 7.6128,
    "priceToBook": 0.9954,
    "evToEbitda": 26.187,
@@ -357,13 +357,13 @@
    "earningsGrowth": -0.024,
    "analystTarget": 8.6235,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0291.HK": {
    "symbol": "0291.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Resources Beer (Holdings) Company Limited",
    "sector": "Consumer Defensive",
    "industry": "Beverages - Brewers",
@@ -371,8 +371,8 @@
    "trailingEps": 0.95,
    "forwardEps": 2.0208,
    "dps": 1.03,
-   "fcfPerShare": 2.3752,
-   "netDebtPerShare": -4.4649,
+   "fcfPerShare": 2.3744,
+   "netDebtPerShare": -4.4632,
    "bookPerShare": 12.8849,
    "beta": 0.38,
    "trailingPE": 22.3368,
@@ -384,7 +384,7 @@
    "earningsGrowth": -0.107,
    "analystTarget": 29.5178,
    "analystCount": 27,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0316.HK": {
    "symbol": "0316.HK",
@@ -395,14 +395,14 @@
    "sector": "Industrials",
    "industry": "Marine Shipping",
    "price": 152,
-   "trailingEps": 15.23,
+   "trailingEps": 15.35,
    "forwardEps": 11.1618,
    "dps": 7.57,
    "fcfPerShare": -9.8924,
    "netDebtPerShare": -53.8099,
    "bookPerShare": 164.7664,
    "beta": 1.304,
-   "trailingPE": 9.9803,
+   "trailingPE": 9.9023,
    "forwardPE": 13.6179,
    "priceToBook": 0.9225,
    "evToEbitda": 65.512,
@@ -411,13 +411,13 @@
    "earningsGrowth": -0.237,
    "analystTarget": 147.4704,
    "analystCount": 4,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0386.HK": {
    "symbol": "0386.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Petroleum & Chemical Corporation",
    "sector": "Energy",
    "industry": "Oil & Gas Integrated",
@@ -425,8 +425,8 @@
    "trailingEps": 0.33,
    "forwardEps": 0.4734,
    "dps": 0.24,
-   "fcfPerShare": 3.2775,
-   "netDebtPerShare": 16.2366,
+   "fcfPerShare": 3.2763,
+   "netDebtPerShare": 16.2305,
    "bookPerShare": 8.165,
    "beta": 0.693,
    "trailingPE": 13.5758,
@@ -436,9 +436,9 @@
    "growthNextYear": 0.0465,
    "growth5y": null,
    "earningsGrowth": 0.638,
-   "analystTarget": 5.2035,
+   "analystTarget": 5.2,
    "analystCount": 14,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0388.HK": {
    "symbol": "0388.HK",
@@ -465,7 +465,7 @@
    "earningsGrowth": -0.01,
    "analystTarget": 493.6875,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0669.HK": {
    "symbol": "0669.HK",
@@ -492,13 +492,13 @@
    "earningsGrowth": 0.175,
    "analystTarget": 159.8364,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0688.HK": {
    "symbol": "0688.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Overseas Land & Investment Limited",
    "sector": "Real Estate",
    "industry": "Real Estate - Development",
@@ -507,7 +507,7 @@
    "forwardEps": 1.4328,
    "dps": 0.48,
    "fcfPerShare": 0.1402,
-   "netDebtPerShare": 12.5491,
+   "netDebtPerShare": 12.5444,
    "bookPerShare": 42.156,
    "beta": 0.606,
    "trailingPE": 9.6814,
@@ -519,40 +519,40 @@
    "earningsGrowth": -0.182,
    "analystTarget": 17.6208,
    "analystCount": 13,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0700.HK": {
    "symbol": "0700.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Tencent Holdings Limited",
    "sector": "Communication Services",
    "industry": "Internet Content & Information",
    "price": 352,
-   "trailingEps": 28.41,
-   "forwardEps": 33.6159,
+   "trailingEps": 29.32,
+   "forwardEps": 33.3684,
    "dps": 5.3,
-   "fcfPerShare": 7.8682,
-   "netDebtPerShare": 9.6398,
+   "fcfPerShare": 7.8653,
+   "netDebtPerShare": 9.6362,
    "bookPerShare": 157.9835,
    "beta": 0.747,
-   "trailingPE": 12.39,
-   "forwardPE": 10.4713,
+   "trailingPE": 12.0055,
+   "forwardPE": 10.5489,
    "priceToBook": 2.2281,
    "evToEbitda": 11.2,
    "growthNextYear": 0.001,
    "growth5y": null,
    "earningsGrowth": 0.025,
-   "analystTarget": 609.7357,
+   "analystTarget": 609.3209,
    "analystCount": 41,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0728.HK": {
    "symbol": "0728.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Telecom Corporation Limited",
    "sector": "Communication Services",
    "industry": "Telecom Services",
@@ -560,8 +560,8 @@
    "trailingEps": 0.36,
    "forwardEps": 0.3885,
    "dps": 0.29,
-   "fcfPerShare": 3.449,
-   "netDebtPerShare": -3.7597,
+   "fcfPerShare": 3.4477,
+   "netDebtPerShare": -3.7583,
    "bookPerShare": 5.956,
    "beta": 0.537,
    "trailingPE": 12.1944,
@@ -571,15 +571,15 @@
    "growthNextYear": 0.1021,
    "growth5y": null,
    "earningsGrowth": -0.142,
-   "analystTarget": 5.6422,
+   "analystTarget": 5.6383,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0762.HK": {
    "symbol": "0762.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Unicom (Hong Kong) Limited",
    "sector": "Communication Services",
    "industry": "Telecom Services",
@@ -588,7 +588,7 @@
    "forwardEps": 0.6901,
    "dps": 0.15,
    "fcfPerShare": null,
-   "netDebtPerShare": -1.834,
+   "netDebtPerShare": -1.8333,
    "bookPerShare": 14.3301,
    "beta": 0.51,
    "trailingPE": 8.9492,
@@ -598,9 +598,9 @@
    "growthNextYear": 0.1451,
    "growth5y": null,
    "earningsGrowth": null,
-   "analystTarget": 7.518,
+   "analystTarget": 7.5129,
    "analystCount": 13,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0823.HK": {
    "symbol": "0823.HK",
@@ -627,13 +627,13 @@
    "earningsGrowth": null,
    "analystTarget": 45.2913,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0857.HK": {
    "symbol": "0857.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "PetroChina Company Limited",
    "sector": "Energy",
    "industry": "Oil & Gas Integrated",
@@ -641,8 +641,8 @@
    "trailingEps": 1.16,
    "forwardEps": 1.1817,
    "dps": 0.6,
-   "fcfPerShare": 8.6461,
-   "netDebtPerShare": 4.8233,
+   "fcfPerShare": 8.6429,
+   "netDebtPerShare": 4.8215,
    "bookPerShare": 10.4773,
    "beta": 0.555,
    "trailingPE": 8.3664,
@@ -652,15 +652,15 @@
    "growthNextYear": -0.0649,
    "growth5y": null,
    "earningsGrowth": 0.217,
-   "analystTarget": 12.0402,
+   "analystTarget": 12.0321,
    "analystCount": 18,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0868.HK": {
    "symbol": "0868.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Xinyi Glass Holdings Limited",
    "sector": "Basic Materials",
    "industry": "Building Materials",
@@ -668,8 +668,8 @@
    "trailingEps": 0.73,
    "forwardEps": 1.0635,
    "dps": 0.37,
-   "fcfPerShare": 0.8209,
-   "netDebtPerShare": 0.4784,
+   "fcfPerShare": 0.8206,
+   "netDebtPerShare": 0.4782,
    "bookPerShare": 9.8146,
    "beta": 1.204,
    "trailingPE": 10.7055,
@@ -681,13 +681,13 @@
    "earningsGrowth": 0.149,
    "analystTarget": 10.4043,
    "analystCount": 7,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0883.HK": {
    "symbol": "0883.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "CNOOC Limited",
    "sector": "Energy",
    "industry": "Oil & Gas E&P",
@@ -695,8 +695,8 @@
    "trailingEps": 3.26,
    "forwardEps": 3.9244,
    "dps": 1.49,
-   "fcfPerShare": 2.21,
-   "netDebtPerShare": -7.1181,
+   "fcfPerShare": 2.2092,
+   "netDebtPerShare": -7.1154,
    "bookPerShare": 20.9476,
    "beta": 0.333,
    "trailingPE": 6.5706,
@@ -706,15 +706,15 @@
    "growthNextYear": -0.0824,
    "growth5y": null,
    "earningsGrowth": 0.033,
-   "analystTarget": 31.7029,
+   "analystTarget": 31.6814,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0939.HK": {
    "symbol": "0939.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Construction Bank Corporation",
    "sector": "Financial Services",
    "industry": "Banks - Diversified",
@@ -723,7 +723,7 @@
    "forwardEps": 1.6556,
    "dps": 0.44,
    "fcfPerShare": null,
-   "netDebtPerShare": 9.5309,
+   "netDebtPerShare": 9.5274,
    "bookPerShare": 16.5097,
    "beta": 0.219,
    "trailingPE": 6.8912,
@@ -733,15 +733,15 @@
    "growthNextYear": 0.0431,
    "growth5y": null,
    "earningsGrowth": 0.086,
-   "analystTarget": 11.7049,
+   "analystTarget": 11.6969,
    "analystCount": 18,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0941.HK": {
    "symbol": "0941.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Mobile Limited",
    "sector": "Communication Services",
    "industry": "Telecom Services",
@@ -749,8 +749,8 @@
    "trailingEps": 6.68,
    "forwardEps": 7.2567,
    "dps": 5.42,
-   "fcfPerShare": 6.981,
-   "netDebtPerShare": -13.0117,
+   "fcfPerShare": 6.9784,
+   "netDebtPerShare": -13.0069,
    "bookPerShare": 75.6454,
    "beta": 0.241,
    "trailingPE": 11.6392,
@@ -760,25 +760,25 @@
    "growthNextYear": 0.0648,
    "growth5y": null,
    "earningsGrowth": -0.134,
-   "analystTarget": 93.8254,
+   "analystTarget": 93.7616,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0960.HK": {
    "symbol": "0960.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Longfor Group Holdings Limited",
    "sector": "Real Estate",
    "industry": "Real Estate - Development",
    "price": 3.57,
    "trailingEps": -0.0588,
-   "forwardEps": 0.6599,
+   "forwardEps": 0.6597,
    "dps": 0.08,
-   "fcfPerShare": 3.3374,
-   "netDebtPerShare": 23.205,
-   "bookPerShare": 32.151,
+   "fcfPerShare": 3.3361,
+   "netDebtPerShare": 23.1963,
+   "bookPerShare": 32.139,
    "beta": 2.148,
    "trailingPE": null,
    "forwardPE": 6.3609,
@@ -787,15 +787,15 @@
    "growthNextYear": 1.7635,
    "growth5y": null,
    "earningsGrowth": -0.403,
-   "analystTarget": 8.1927,
+   "analystTarget": 8.1872,
    "analystCount": 12,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0981.HK": {
    "symbol": "0981.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Semiconductor Manufacturing International Corporation",
    "sector": "Technology",
    "industry": "Semiconductors",
@@ -803,8 +803,8 @@
    "trailingEps": 1.18,
    "forwardEps": 1.8978,
    "dps": 0,
-   "fcfPerShare": -7.0522,
-   "netDebtPerShare": 5.352,
+   "fcfPerShare": -7.0496,
+   "netDebtPerShare": 5.35,
    "bookPerShare": 23.7241,
    "beta": 0.413,
    "trailingPE": 45.2542,
@@ -816,7 +816,7 @@
    "earningsGrowth": 0.771,
    "analystTarget": 90.291,
    "analystCount": 21,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "0992.HK": {
    "symbol": "0992.HK",
@@ -830,26 +830,26 @@
    "trailingEps": 1.09,
    "forwardEps": 2.9004,
    "dps": 0.42,
-   "fcfPerShare": 1.2205,
+   "fcfPerShare": 1.221,
    "netDebtPerShare": -0.115,
    "bookPerShare": 4.2137,
    "beta": 1.117,
    "trailingPE": 16.789,
    "forwardPE": 6.3095,
    "priceToBook": 4.343,
-   "evToEbitda": 74.169,
+   "evToEbitda": 74.141,
    "growthNextYear": 0.1304,
    "growth5y": null,
    "earningsGrowth": null,
    "analystTarget": 37.3659,
    "analystCount": 18,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1044.HK": {
    "symbol": "1044.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Hengan International Group Company Limited",
    "sector": "Consumer Defensive",
    "industry": "Household & Personal Products",
@@ -857,8 +857,8 @@
    "trailingEps": 2.37,
    "forwardEps": 2.477,
    "dps": 1.62,
-   "fcfPerShare": 1.0736,
-   "netDebtPerShare": -0.7916,
+   "fcfPerShare": 1.0732,
+   "netDebtPerShare": -0.7914,
    "bookPerShare": 22.2953,
    "beta": 0.533,
    "trailingPE": 8.8101,
@@ -868,15 +868,15 @@
    "growthNextYear": 0.0353,
    "growth5y": null,
    "earningsGrowth": -0.084,
-   "analystTarget": 25.2497,
+   "analystTarget": 25.2326,
    "analystCount": 9,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1088.HK": {
    "symbol": "1088.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Shenhua Energy Company Limited",
    "sector": "Energy",
    "industry": "Thermal Coal",
@@ -884,8 +884,8 @@
    "trailingEps": 3.13,
    "forwardEps": 3.286,
    "dps": 2.32,
-   "fcfPerShare": 24.5066,
-   "netDebtPerShare": 13.3011,
+   "fcfPerShare": 24.4975,
+   "netDebtPerShare": 13.2961,
    "bookPerShare": 24.5442,
    "beta": 0.402,
    "trailingPE": 12.492,
@@ -895,28 +895,28 @@
    "growthNextYear": -0.0311,
    "growth5y": null,
    "earningsGrowth": 0.001,
-   "analystTarget": 46.2004,
+   "analystTarget": 46.1689,
    "analystCount": 12,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1093.HK": {
    "symbol": "1093.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "CSPC Pharmaceutical Group Limited",
    "sector": "Healthcare",
    "industry": "Drug Manufacturers - General",
    "price": 8.035,
-   "trailingEps": 0.73,
-   "forwardEps": 0.6855,
+   "trailingEps": 0.76,
+   "forwardEps": 0.6982,
    "dps": 0.36,
    "fcfPerShare": null,
-   "netDebtPerShare": -1.8319,
+   "netDebtPerShare": -1.8312,
    "bookPerShare": 3.8763,
    "beta": 0.773,
-   "trailingPE": 11.0068,
-   "forwardPE": 11.721,
+   "trailingPE": 10.5724,
+   "forwardPE": 11.5088,
    "priceToBook": 2.0729,
    "evToEbitda": 7.51,
    "growthNextYear": -0.2283,
@@ -924,26 +924,26 @@
    "earningsGrowth": 0.022,
    "analystTarget": 12.4535,
    "analystCount": 23,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1109.HK": {
    "symbol": "1109.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Resources Land Limited",
    "sector": "Real Estate",
    "industry": "Real Estate - Development",
    "price": 28.02,
-   "trailingEps": 3.66,
-   "forwardEps": 3.7145,
+   "trailingEps": 3.74,
+   "forwardEps": 3.7166,
    "dps": 1.34,
-   "fcfPerShare": 3.7584,
-   "netDebtPerShare": 35.4248,
+   "fcfPerShare": 3.757,
+   "netDebtPerShare": 35.4116,
    "bookPerShare": 48.1414,
    "beta": 0.789,
-   "trailingPE": 7.6557,
-   "forwardPE": 7.5435,
+   "trailingPE": 7.492,
+   "forwardPE": 7.5391,
    "priceToBook": 0.582,
    "evToEbitda": 13.319,
    "growthNextYear": 0.0714,
@@ -951,7 +951,7 @@
    "earningsGrowth": -0.172,
    "analystTarget": 40.514,
    "analystCount": 15,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1113.HK": {
    "symbol": "1113.HK",
@@ -978,13 +978,13 @@
    "earningsGrowth": 0.378,
    "analystTarget": 52.904,
    "analystCount": 10,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1177.HK": {
    "symbol": "1177.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Sino Biopharmaceutical Limited",
    "sector": "Healthcare",
    "industry": "Biotechnology",
@@ -992,8 +992,8 @@
    "trailingEps": 0.15,
    "forwardEps": 0.3247,
    "dps": 0.14,
-   "fcfPerShare": 0.3453,
-   "netDebtPerShare": -0.688,
+   "fcfPerShare": 0.3452,
+   "netDebtPerShare": -0.6877,
    "bookPerShare": 2.1443,
    "beta": 0.656,
    "trailingPE": 37.9,
@@ -1003,15 +1003,15 @@
    "growthNextYear": 0.053,
    "growth5y": null,
    "earningsGrowth": 0.015,
-   "analystTarget": 8.4945,
+   "analystTarget": 8.4887,
    "analystCount": 23,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1211.HK": {
    "symbol": "1211.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "BYD Company Limited",
    "sector": "Consumer Cyclical",
    "industry": "Auto Manufacturers",
@@ -1019,8 +1019,8 @@
    "trailingEps": 3.88,
    "forwardEps": 5.8659,
    "dps": 0.41,
-   "fcfPerShare": -34.2819,
-   "netDebtPerShare": 10.8262,
+   "fcfPerShare": -34.2691,
+   "netDebtPerShare": 10.8221,
    "bookPerShare": 32.2004,
    "beta": 0.348,
    "trailingPE": 15.2062,
@@ -1030,9 +1030,9 @@
    "growthNextYear": 0.3587,
    "growth5y": null,
    "earningsGrowth": 0.287,
-   "analystTarget": 105.8212,
+   "analystTarget": 105.7492,
    "analystCount": 25,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1299.HK": {
    "symbol": "1299.HK",
@@ -1059,40 +1059,40 @@
    "earningsGrowth": 0.727,
    "analystTarget": 103.3506,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1398.HK": {
    "symbol": "1398.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Industrial and Commercial Bank of China Limited",
    "sector": "Financial Services",
    "industry": "Banks - Diversified",
    "price": 7.625,
-   "trailingEps": 1.19,
+   "trailingEps": 1.16,
    "forwardEps": 1.2728,
    "dps": 0.37,
    "fcfPerShare": null,
-   "netDebtPerShare": 30.4245,
+   "netDebtPerShare": 30.4131,
    "bookPerShare": 13.2056,
    "beta": 0.121,
-   "trailingPE": 6.4076,
+   "trailingPE": 6.5733,
    "forwardPE": 5.9906,
    "priceToBook": 0.5774,
    "evToEbitda": null,
    "growthNextYear": 0.0401,
    "growth5y": null,
    "earningsGrowth": 0.111,
-   "analystTarget": 8.7273,
+   "analystTarget": 8.7214,
    "analystCount": 17,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1810.HK": {
    "symbol": "1810.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Xiaomi Corporation",
    "sector": "Technology",
    "industry": "Consumer Electronics",
@@ -1100,8 +1100,8 @@
    "trailingEps": 1.36,
    "forwardEps": 1.4254,
    "dps": 0,
-   "fcfPerShare": -1.9917,
-   "netDebtPerShare": -3.538,
+   "fcfPerShare": -1.9909,
+   "netDebtPerShare": -3.5367,
    "bookPerShare": 12.4783,
    "beta": 0.662,
    "trailingPE": 20.4412,
@@ -1111,9 +1111,9 @@
    "growthNextYear": 0.3933,
    "growth5y": null,
    "earningsGrowth": -0.681,
-   "analystTarget": 33.5411,
+   "analystTarget": 33.5244,
    "analystCount": 27,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "1928.HK": {
    "symbol": "1928.HK",
@@ -1140,13 +1140,13 @@
    "earningsGrowth": -0.036,
    "analystTarget": 16.1331,
    "analystCount": 18,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2020.HK": {
    "symbol": "2020.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "ANTA Sports Products Limited",
    "sector": "Consumer Cyclical",
    "industry": "Leisure",
@@ -1154,8 +1154,8 @@
    "trailingEps": 6.34,
    "forwardEps": 6.572,
    "dps": 2.59,
-   "fcfPerShare": 7.3202,
-   "netDebtPerShare": -5.6557,
+   "fcfPerShare": 7.3175,
+   "netDebtPerShare": -5.6536,
    "bookPerShare": 30.1125,
    "beta": 0.695,
    "trailingPE": 12.9968,
@@ -1165,42 +1165,42 @@
    "growthNextYear": 0.0919,
    "growth5y": null,
    "earningsGrowth": 0.348,
-   "analystTarget": 103.2407,
+   "analystTarget": 103.1705,
    "analystCount": 30,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2269.HK": {
    "symbol": "2269.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "WuXi Biologics (Cayman) Inc.",
    "sector": "Healthcare",
    "industry": "Biotechnology",
    "price": 44.02,
-   "trailingEps": 1.33,
+   "trailingEps": 1.42,
    "forwardEps": 2.2164,
    "dps": 0,
-   "fcfPerShare": 0.6911,
-   "netDebtPerShare": -2.943,
+   "fcfPerShare": 0.6909,
+   "netDebtPerShare": -2.9419,
    "bookPerShare": 13.7555,
    "beta": 0.592,
-   "trailingPE": 33.0977,
+   "trailingPE": 31,
    "forwardPE": 19.8614,
    "priceToBook": 3.2002,
    "evToEbitda": 19.609,
    "growthNextYear": 0.2187,
    "growth5y": null,
    "earningsGrowth": 0.043,
-   "analystTarget": 60.2619,
+   "analystTarget": 60.2209,
    "analystCount": 23,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2313.HK": {
    "symbol": "2313.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Shenzhou International Group Holdings Limited",
    "sector": "Consumer Cyclical",
    "industry": "Textile Manufacturing",
@@ -1208,8 +1208,8 @@
    "trailingEps": 3.35,
    "forwardEps": 4.2178,
    "dps": 1.76,
-   "fcfPerShare": 2.0166,
-   "netDebtPerShare": -10.2137,
+   "fcfPerShare": 2.0159,
+   "netDebtPerShare": -10.2099,
    "bookPerShare": 29.1913,
    "beta": 1.064,
    "trailingPE": 12.5373,
@@ -1219,15 +1219,15 @@
    "growthNextYear": 0.1731,
    "growth5y": null,
    "earningsGrowth": -0.4,
-   "analystTarget": 52.8812,
+   "analystTarget": 52.8453,
    "analystCount": 21,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2318.HK": {
    "symbol": "2318.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Ping An Insurance (Group) Company of China, Ltd.",
    "sector": "Financial Services",
    "industry": "Insurance - Life",
@@ -1235,8 +1235,8 @@
    "trailingEps": 5.82,
    "forwardEps": 10.4371,
    "dps": 3.14,
-   "fcfPerShare": -197.9102,
-   "netDebtPerShare": -135.1094,
+   "fcfPerShare": -197.8363,
+   "netDebtPerShare": -135.0589,
    "bookPerShare": 67.7671,
    "beta": 0.544,
    "trailingPE": 8.8746,
@@ -1246,42 +1246,42 @@
    "growthNextYear": 0.2652,
    "growth5y": null,
    "earningsGrowth": -0.935,
-   "analystTarget": 77.2562,
+   "analystTarget": 77.2036,
    "analystCount": 14,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2319.HK": {
    "symbol": "2319.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Mengniu Dairy Company Limited",
    "sector": "Consumer Defensive",
    "industry": "Packaged Foods",
    "price": 21.36,
-   "trailingEps": 0.54,
-   "forwardEps": 1.6964,
+   "trailingEps": 0.53,
+   "forwardEps": 1.6982,
    "dps": 0.6,
-   "fcfPerShare": 2.1078,
-   "netDebtPerShare": 2.2422,
+   "fcfPerShare": 2.107,
+   "netDebtPerShare": 2.2414,
    "bookPerShare": 12.335,
    "beta": 0.25,
-   "trailingPE": 39.5556,
-   "forwardPE": 12.5912,
+   "trailingPE": 40.3019,
+   "forwardPE": 12.578,
    "priceToBook": 1.7317,
    "evToEbitda": 12.468,
    "growthNextYear": 0.1625,
    "growth5y": null,
    "earningsGrowth": 0.17,
-   "analystTarget": 24.1461,
+   "analystTarget": 24.1299,
    "analystCount": 24,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2331.HK": {
    "symbol": "2331.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Li Ning Company Limited",
    "sector": "Consumer Cyclical",
    "industry": "Leisure",
@@ -1289,8 +1289,8 @@
    "trailingEps": 1.31,
    "forwardEps": 1.2411,
    "dps": 0.67,
-   "fcfPerShare": 0.7488,
-   "netDebtPerShare": -6.125,
+   "fcfPerShare": 0.7486,
+   "netDebtPerShare": -6.1227,
    "bookPerShare": 13.0529,
    "beta": 0.948,
    "trailingPE": 9.7863,
@@ -1300,15 +1300,15 @@
    "growthNextYear": 0.1657,
    "growth5y": null,
    "earningsGrowth": 0.045,
-   "analystTarget": 18.3455,
+   "analystTarget": 18.333,
    "analystCount": 29,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2382.HK": {
    "symbol": "2382.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Sunny Optical Technology (Group) Company Limited",
    "sector": "Technology",
    "industry": "Electronic Components",
@@ -1316,8 +1316,8 @@
    "trailingEps": 5.24,
    "forwardEps": 4.9725,
    "dps": 1.21,
-   "fcfPerShare": -3.2739,
-   "netDebtPerShare": -15.5333,
+   "fcfPerShare": -3.2727,
+   "netDebtPerShare": -15.5275,
    "bookPerShare": 31.5659,
    "beta": 1.224,
    "trailingPE": 12.3569,
@@ -1327,9 +1327,9 @@
    "growthNextYear": 0.15,
    "growth5y": null,
    "earningsGrowth": 0.111,
-   "analystTarget": 83.5301,
+   "analystTarget": 83.4733,
    "analystCount": 21,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2388.HK": {
    "symbol": "2388.HK",
@@ -1356,13 +1356,13 @@
    "earningsGrowth": 0.071,
    "analystTarget": 54.8708,
    "analystCount": 12,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2628.HK": {
    "symbol": "2628.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "China Life Insurance Company Limited",
    "sector": "Financial Services",
    "industry": "Insurance - Life",
@@ -1370,8 +1370,8 @@
    "trailingEps": 3.28,
    "forwardEps": 5.4223,
    "dps": 1.13,
-   "fcfPerShare": 35.0342,
-   "netDebtPerShare": -299.9291,
+   "fcfPerShare": 35.0211,
+   "netDebtPerShare": -299.8171,
    "bookPerShare": 27.0963,
    "beta": 0.902,
    "trailingPE": 7.0915,
@@ -1381,15 +1381,15 @@
    "growthNextYear": 0.4725,
    "growth5y": null,
    "earningsGrowth": null,
-   "analystTarget": 35.1707,
+   "analystTarget": 35.1468,
    "analystCount": 15,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "2688.HK": {
    "symbol": "2688.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "ENN Energy Holdings Limited",
    "sector": "Utilities",
    "industry": "Utilities - Regulated Gas",
@@ -1397,8 +1397,8 @@
    "trailingEps": 6.17,
    "forwardEps": 6.8658,
    "dps": 3.03,
-   "fcfPerShare": 2.9187,
-   "netDebtPerShare": 11.5051,
+   "fcfPerShare": 2.9176,
+   "netDebtPerShare": 11.5008,
    "bookPerShare": 50.8274,
    "beta": 0.71,
    "trailingPE": 8,
@@ -1408,15 +1408,15 @@
    "growthNextYear": 0.0244,
    "growth5y": null,
    "earningsGrowth": 0.097,
-   "analystTarget": 62.5343,
+   "analystTarget": 62.4917,
    "analystCount": 14,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "3328.HK": {
    "symbol": "3328.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Bank of Communications Co., Ltd.",
    "sector": "Financial Services",
    "industry": "Banks - Diversified",
@@ -1425,7 +1425,7 @@
    "forwardEps": 1.3076,
    "dps": 0.37,
    "fcfPerShare": null,
-   "netDebtPerShare": 3.5438,
+   "netDebtPerShare": 3.5425,
    "bookPerShare": 15.7906,
    "beta": 0.097,
    "trailingPE": 7.5598,
@@ -1435,42 +1435,42 @@
    "growthNextYear": 0.0423,
    "growth5y": null,
    "earningsGrowth": 0.286,
-   "analystTarget": 9.0864,
+   "analystTarget": 9.0802,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "3690.HK": {
    "symbol": "3690.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Meituan",
    "sector": "Consumer Cyclical",
    "industry": "Internet Retail",
    "price": 67.85,
-   "trailingEps": -8.3367,
-   "forwardEps": 5.5269,
+   "trailingEps": -8.3336,
+   "forwardEps": 5.5248,
    "dps": 0,
-   "fcfPerShare": -5.0684,
-   "netDebtPerShare": -15.2422,
-   "bookPerShare": 37.8777,
+   "fcfPerShare": -1.5382,
+   "netDebtPerShare": -14.6192,
+   "bookPerShare": 37.8636,
    "beta": 0.185,
    "trailingPE": null,
    "forwardPE": 14.435,
    "priceToBook": 2.1063,
-   "evToEbitda": -9.101,
-   "growthNextYear": 12.3486,
+   "evToEbitda": -16.795,
+   "growthNextYear": 17.3675,
    "growth5y": null,
    "earningsGrowth": null,
-   "analystTarget": 110.3337,
+   "analystTarget": 109.3002,
    "analystCount": 36,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "3988.HK": {
    "symbol": "3988.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Bank of China Limited",
    "sector": "Financial Services",
    "industry": "Banks - Diversified",
@@ -1479,7 +1479,7 @@
    "forwardEps": 0.9476,
    "dps": 0.26,
    "fcfPerShare": null,
-   "netDebtPerShare": 98.2553,
+   "netDebtPerShare": 98.2187,
    "bookPerShare": 10.1765,
    "beta": 0.103,
    "trailingPE": 7.4878,
@@ -1489,15 +1489,15 @@
    "growthNextYear": 0.0507,
    "growth5y": null,
    "earningsGrowth": 0.056,
-   "analystTarget": 7.1145,
+   "analystTarget": 7.1097,
    "analystCount": 16,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "6862.HK": {
    "symbol": "6862.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Haidilao International Holding Ltd.",
    "sector": "Consumer Cyclical",
    "industry": "Restaurants",
@@ -1505,8 +1505,8 @@
    "trailingEps": 0.85,
    "forwardEps": 0.9758,
    "dps": 0.75,
-   "fcfPerShare": 0.6685,
-   "netDebtPerShare": -0.3974,
+   "fcfPerShare": 0.6683,
+   "netDebtPerShare": -0.3972,
    "bookPerShare": 2.0586,
    "beta": 0.729,
    "trailingPE": 11.4647,
@@ -1516,15 +1516,15 @@
    "growthNextYear": 0.0988,
    "growth5y": null,
    "earningsGrowth": 0.02,
-   "analystTarget": 14.6075,
+   "analystTarget": 14.5976,
    "analystCount": 27,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "9618.HK": {
    "symbol": "9618.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "JD.com, Inc.",
    "sector": "Consumer Cyclical",
    "industry": "Internet Retail",
@@ -1532,8 +1532,8 @@
    "trailingEps": 6.72,
    "forwardEps": 16.6175,
    "dps": 3.92,
-   "fcfPerShare": 3.4645,
-   "netDebtPerShare": -45.8455,
+   "fcfPerShare": 3.4632,
+   "netDebtPerShare": -45.8283,
    "bookPerShare": 96.4379,
    "beta": 0.298,
    "trailingPE": 15.8036,
@@ -1545,13 +1545,13 @@
    "earningsGrowth": 0.355,
    "analystTarget": 144.6114,
    "analystCount": 22,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "9988.HK": {
    "symbol": "9988.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "Alibaba Group Holding Limited",
    "sector": "Consumer Cyclical",
    "industry": "Internet Retail",
@@ -1559,8 +1559,8 @@
    "trailingEps": 6.58,
    "forwardEps": 8.9672,
    "dps": 1.03,
-   "fcfPerShare": -4.6796,
-   "netDebtPerShare": -9.4549,
+   "fcfPerShare": -4.6778,
+   "netDebtPerShare": -9.4514,
    "bookPerShare": 72.1792,
    "beta": 0.401,
    "trailingPE": 13.4195,
@@ -1570,15 +1570,15 @@
    "growthNextYear": 0.4373,
    "growth5y": null,
    "earningsGrowth": 1.965,
-   "analystTarget": 151.2181,
+   "analystTarget": 151.1153,
    "analystCount": 25,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "9999.HK": {
    "symbol": "9999.HK",
    "currency": "HKD",
    "financialCurrency": "CNY",
-   "fx": 1.1758,
+   "fx": 1.1754,
    "name": "NetEase, Inc.",
    "sector": "Communication Services",
    "industry": "Electronic Gaming & Multimedia",
@@ -1586,8 +1586,8 @@
    "trailingEps": 11.79,
    "forwardEps": 16.0404,
    "dps": 4.58,
-   "fcfPerShare": 13.6497,
-   "netDebtPerShare": -62.7213,
+   "fcfPerShare": 13.6446,
+   "netDebtPerShare": -62.6979,
    "bookPerShare": 63.7146,
    "beta": 0.814,
    "trailingPE": 14.2154,
@@ -1597,9 +1597,9 @@
    "growthNextYear": 0.1603,
    "growth5y": null,
    "earningsGrowth": -0.022,
-   "analystTarget": 238.2516,
+   "analystTarget": 238.0895,
    "analystCount": 23,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "AAPL": {
    "symbol": "AAPL",
@@ -1626,7 +1626,7 @@
    "earningsGrowth": 0.141,
    "analystTarget": 345.6313,
    "analystCount": 39,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "ABT": {
    "symbol": "ABT",
@@ -1653,7 +1653,7 @@
    "earningsGrowth": -0.436,
    "analystTarget": 119.2465,
    "analystCount": 26,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "ADBE": {
    "symbol": "ADBE",
@@ -1664,14 +1664,14 @@
    "sector": "Technology",
    "industry": "Software - Application",
    "price": 234.79,
-   "trailingEps": 17.91,
+   "trailingEps": 18.06,
    "forwardEps": 27.4072,
    "dps": 0,
    "fcfPerShare": 24.0111,
    "netDebtPerShare": 2.9419,
    "bookPerShare": 30.087,
    "beta": 1.383,
-   "trailingPE": 13.1094,
+   "trailingPE": 13.0006,
    "forwardPE": 8.5667,
    "priceToBook": 7.8037,
    "evToEbitda": 9.33,
@@ -1680,7 +1680,7 @@
    "earningsGrowth": 0.105,
    "analystTarget": 266.9097,
    "analystCount": 33,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "AMD": {
    "symbol": "AMD",
@@ -1707,7 +1707,7 @@
    "earningsGrowth": 0.938,
    "analystTarget": 649.8857,
    "analystCount": 49,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "AMGN": {
    "symbol": "AMGN",
@@ -1718,14 +1718,14 @@
    "sector": "Healthcare",
    "industry": "Drug Manufacturers - General",
    "price": 474.08,
-   "trailingEps": 17.25,
+   "trailingEps": 17.43,
    "forwardEps": 25.1257,
    "dps": 10.08,
    "fcfPerShare": 13.6376,
    "netDebtPerShare": 75.4597,
    "bookPerShare": 26.534,
    "beta": 0.417,
-   "trailingPE": 27.4829,
+   "trailingPE": 27.1991,
    "forwardPE": 18.8684,
    "priceToBook": 17.8669,
    "evToEbitda": 16.859,
@@ -1734,7 +1734,7 @@
    "earningsGrowth": 0.194,
    "analystTarget": 440.779,
    "analystCount": 30,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "AMZN": {
    "symbol": "AMZN",
@@ -1761,7 +1761,7 @@
    "earningsGrowth": -0.031,
    "analystTarget": 326.3403,
    "analystCount": 60,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "AVGO": {
    "symbol": "AVGO",
@@ -1788,7 +1788,7 @@
    "earningsGrowth": 2.153,
    "analystTarget": 523.2806,
    "analystCount": 47,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "BAC": {
    "symbol": "BAC",
@@ -1815,7 +1815,7 @@
    "earningsGrowth": -0.125,
    "analystTarget": 62.4773,
    "analystCount": 22,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "COST": {
    "symbol": "COST",
@@ -1842,7 +1842,7 @@
    "earningsGrowth": 0.15,
    "analystTarget": 1083.6945,
    "analystCount": 36,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "CRM": {
    "symbol": "CRM",
@@ -1869,7 +1869,7 @@
    "earningsGrowth": 1.189,
    "analystTarget": 282.3666,
    "analystCount": 53,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "CSCO": {
    "symbol": "CSCO",
@@ -1896,7 +1896,7 @@
    "earningsGrowth": 0.583,
    "analystTarget": 129.0417,
    "analystCount": 24,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "CVX": {
    "symbol": "CVX",
@@ -1918,12 +1918,12 @@
    "forwardPE": 12.8964,
    "priceToBook": 2.1332,
    "evToEbitda": 7.59,
-   "growthNextYear": -0.0991,
+   "growthNextYear": -0.099,
    "growth5y": null,
    "earningsGrowth": 1.78,
    "analystTarget": 241.625,
    "analystCount": 24,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "DIS": {
    "symbol": "DIS",
@@ -1950,7 +1950,7 @@
    "earningsGrowth": 1.073,
    "analystTarget": 131.3436,
    "analystCount": 31,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "GOOGL": {
    "symbol": "GOOGL",
@@ -1977,7 +1977,7 @@
    "earningsGrowth": -0.253,
    "analystTarget": 395.1078,
    "analystCount": 54,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "HD": {
    "symbol": "HD",
@@ -2004,7 +2004,7 @@
    "earningsGrowth": 0.028,
    "analystTarget": 375.4063,
    "analystCount": 32,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "IBM": {
    "symbol": "IBM",
@@ -2031,7 +2031,7 @@
    "earningsGrowth": 0.25,
    "analystTarget": 260.5204,
    "analystCount": 24,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "INTC": {
    "symbol": "INTC",
@@ -2058,7 +2058,7 @@
    "earningsGrowth": -0.327,
    "analystTarget": 89.907,
    "analystCount": 43,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "JNJ": {
    "symbol": "JNJ",
@@ -2069,14 +2069,14 @@
    "sector": "Healthcare",
    "industry": "Drug Manufacturers - General",
    "price": 275.51,
-   "trailingEps": 6.59,
+   "trailingEps": 6.63,
    "forwardEps": 11.612,
    "dps": 5.36,
    "fcfPerShare": 7.6857,
    "netDebtPerShare": 11.3916,
    "bookPerShare": 33.87,
    "beta": 0.2,
-   "trailingPE": 41.8073,
+   "trailingPE": 41.5551,
    "forwardPE": 23.7264,
    "priceToBook": 8.1343,
    "evToEbitda": 20.018,
@@ -2085,7 +2085,7 @@
    "earningsGrowth": -0.959,
    "analystTarget": 279.8473,
    "analystCount": 22,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "JPM": {
    "symbol": "JPM",
@@ -2096,14 +2096,14 @@
    "sector": "Financial Services",
    "industry": "Banks - Diversified",
    "price": 322.96,
-   "trailingEps": 23.84,
+   "trailingEps": 24.31,
    "forwardEps": 25.5731,
    "dps": 6.6,
    "fcfPerShare": null,
    "netDebtPerShare": -96.4972,
    "bookPerShare": 132.297,
    "beta": 1.02,
-   "trailingPE": 13.547,
+   "trailingPE": 13.2851,
    "forwardPE": 12.6289,
    "priceToBook": 2.4412,
    "evToEbitda": null,
@@ -2112,7 +2112,7 @@
    "earningsGrowth": 0.099,
    "analystTarget": 373.6522,
    "analystCount": 23,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "KO": {
    "symbol": "KO",
@@ -2139,7 +2139,7 @@
    "earningsGrowth": 0.083,
    "analystTarget": 99.84,
    "analystCount": 25,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "MA": {
    "symbol": "MA",
@@ -2166,7 +2166,7 @@
    "earningsGrowth": 0.217,
    "analystTarget": 722.7284,
    "analystCount": 39,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "MCD": {
    "symbol": "MCD",
@@ -2177,14 +2177,14 @@
    "sector": "Consumer Cyclical",
    "industry": "Restaurants",
    "price": 282.62,
-   "trailingEps": 12.64,
+   "trailingEps": 12.6,
    "forwardEps": 13.6532,
    "dps": 7.72,
    "fcfPerShare": 8.0333,
    "netDebtPerShare": 75.5896,
    "bookPerShare": -0.486,
    "beta": 0.431,
-   "trailingPE": 22.3592,
+   "trailingPE": 22.4302,
    "forwardPE": 20.6999,
    "priceToBook": null,
    "evToEbitda": 16.771,
@@ -2193,7 +2193,7 @@
    "earningsGrowth": 0.104,
    "analystTarget": 299,
    "analystCount": 29,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "META": {
    "symbol": "META",
@@ -2220,7 +2220,7 @@
    "earningsGrowth": 2.648,
    "analystTarget": 842.5366,
    "analystCount": 58,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "MRK": {
    "symbol": "MRK",
@@ -2247,7 +2247,7 @@
    "earningsGrowth": -0.12,
    "analystTarget": 161.525,
    "analystCount": 26,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "MSFT": {
    "symbol": "MSFT",
@@ -2274,7 +2274,7 @@
    "earningsGrowth": 0.323,
    "analystTarget": 637.3617,
    "analystCount": 54,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "NFLX": {
    "symbol": "NFLX",
@@ -2285,14 +2285,14 @@
    "sector": "Communication Services",
    "industry": "Entertainment",
    "price": 60.93,
-   "trailingEps": 3.46,
+   "trailingEps": 3.55,
    "forwardEps": 3.7688,
    "dps": 0,
    "fcfPerShare": 6.204,
    "netDebtPerShare": 2.2665,
    "bookPerShare": 7.132,
    "beta": 1.606,
-   "trailingPE": 17.6098,
+   "trailingPE": 17.1634,
    "forwardPE": 16.1668,
    "priceToBook": 8.5432,
    "evToEbitda": 16.263,
@@ -2301,7 +2301,7 @@
    "earningsGrowth": 0.475,
    "analystTarget": 84.5488,
    "analystCount": 43,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "NKE": {
    "symbol": "NKE",
@@ -2328,7 +2328,7 @@
    "earningsGrowth": -0.021,
    "analystTarget": 36.5,
    "analystCount": 38,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "NVDA": {
    "symbol": "NVDA",
@@ -2339,14 +2339,14 @@
    "sector": "Technology",
    "industry": "Semiconductors",
    "price": 150.49,
-   "trailingEps": 9.31,
+   "trailingEps": 9.38,
    "forwardEps": 16.6053,
    "dps": 1,
    "fcfPerShare": 4.1099,
    "netDebtPerShare": -2.4675,
    "bookPerShare": 11.062,
    "beta": 2.247,
-   "trailingPE": 16.1643,
+   "trailingPE": 16.0437,
    "forwardPE": 9.0628,
    "priceToBook": 13.6042,
    "evToEbitda": 14.667,
@@ -2355,7 +2355,7 @@
    "earningsGrowth": 1.077,
    "analystTarget": 242.4278,
    "analystCount": 59,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "ORCL": {
    "symbol": "ORCL",
@@ -2366,14 +2366,14 @@
    "sector": "Technology",
    "industry": "Software - Infrastructure",
    "price": 107.13,
-   "trailingEps": 6.38,
+   "trailingEps": 6.58,
    "forwardEps": 11.0588,
    "dps": 2,
    "fcfPerShare": -14.7075,
    "netDebtPerShare": 42.36,
    "bookPerShare": 20.444,
    "beta": 1.778,
-   "trailingPE": 16.7915,
+   "trailingPE": 16.2812,
    "forwardPE": 9.6873,
    "priceToBook": 5.2402,
    "evToEbitda": 13.399,
@@ -2382,7 +2382,7 @@
    "earningsGrowth": 0.545,
    "analystTarget": 236.184,
    "analystCount": 40,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "PEP": {
    "symbol": "PEP",
@@ -2393,14 +2393,14 @@
    "sector": "Consumer Defensive",
    "industry": "Beverages - Non-Alcoholic",
    "price": 144.6,
-   "trailingEps": 7.95,
+   "trailingEps": 7.99,
    "forwardEps": 8.5939,
    "dps": 5.92,
    "fcfPerShare": 6.6368,
    "netDebtPerShare": 29.8795,
    "bookPerShare": 16.343,
    "beta": 0.321,
-   "trailingPE": 18.1887,
+   "trailingPE": 18.0976,
    "forwardPE": 16.826,
    "priceToBook": 8.8478,
    "evToEbitda": 12.413,
@@ -2409,7 +2409,7 @@
    "earningsGrowth": 0.174,
    "analystTarget": 141.2727,
    "analystCount": 22,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "PFE": {
    "symbol": "PFE",
@@ -2436,7 +2436,7 @@
    "earningsGrowth": -0.097,
    "analystTarget": 30.2212,
    "analystCount": 26,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "PG": {
    "symbol": "PG",
@@ -2463,7 +2463,7 @@
    "earningsGrowth": 0.008,
    "analystTarget": 176.6957,
    "analystCount": 23,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "QCOM": {
    "symbol": "QCOM",
@@ -2490,7 +2490,7 @@
    "earningsGrowth": null,
    "analystTarget": 185.25,
    "analystCount": 28,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "T": {
    "symbol": "T",
@@ -2501,14 +2501,14 @@
    "sector": "Communication Services",
    "industry": "Telecom Services",
    "price": 23.21,
-   "trailingEps": 1.87,
+   "trailingEps": 1.89,
    "forwardEps": 2.5958,
    "dps": 1.11,
    "fcfPerShare": 1.7757,
    "netDebtPerShare": 25.2127,
    "bookPerShare": 15.792,
    "beta": 0.494,
-   "trailingPE": 12.4118,
+   "trailingPE": 12.2804,
    "forwardPE": 8.9414,
    "priceToBook": 1.4697,
    "evToEbitda": 7.492,
@@ -2517,7 +2517,7 @@
    "earningsGrowth": -0.904,
    "analystTarget": 27.587,
    "analystCount": 23,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "TSLA": {
    "symbol": "TSLA",
@@ -2544,7 +2544,7 @@
    "earningsGrowth": -0.436,
    "analystTarget": 419.05,
    "analystCount": 41,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "TXN": {
    "symbol": "TXN",
@@ -2555,14 +2555,14 @@
    "sector": "Technology",
    "industry": "Semiconductors",
    "price": 281.85,
-   "trailingEps": 7.71,
+   "trailingEps": 8.04,
    "forwardEps": 11.7609,
    "dps": 6.08,
    "fcfPerShare": 5.2296,
    "netDebtPerShare": 5.9238,
    "bookPerShare": 20.99,
    "beta": 1.388,
-   "trailingPE": 36.5564,
+   "trailingPE": 35.056,
    "forwardPE": 23.965,
    "priceToBook": 13.4278,
    "evToEbitda": 24.546,
@@ -2571,7 +2571,7 @@
    "earningsGrowth": 0.77,
    "analystTarget": 339.6552,
    "analystCount": 29,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "UNH": {
    "symbol": "UNH",
@@ -2582,14 +2582,14 @@
    "sector": "Healthcare",
    "industry": "Healthcare Plans",
    "price": 351.41,
-   "trailingEps": 17.52,
+   "trailingEps": 17.78,
    "forwardEps": 23.4669,
    "dps": 9.28,
    "fcfPerShare": 29.5765,
    "netDebtPerShare": 51.0947,
    "bookPerShare": 109.482,
    "beta": 0.52,
-   "trailingPE": 20.0576,
+   "trailingPE": 19.7643,
    "forwardPE": 14.9747,
    "priceToBook": 3.2098,
    "evToEbitda": 12.736,
@@ -2598,7 +2598,7 @@
    "earningsGrowth": 0.761,
    "analystTarget": 473.6935,
    "analystCount": 26,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "V": {
    "symbol": "V",
@@ -2625,7 +2625,7 @@
    "earningsGrowth": 0.219,
    "analystTarget": 454.1042,
    "analystCount": 38,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "WMT": {
    "symbol": "WMT",
@@ -2652,7 +2652,7 @@
    "earningsGrowth": -0.195,
    "analystTarget": 136.8049,
    "analystCount": 41,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   },
   "XOM": {
    "symbol": "XOM",
@@ -2679,7 +2679,7 @@
    "earningsGrowth": 1.114,
    "analystTarget": 184.1818,
    "analystCount": 22,
-   "asOf": "2026-11-28"
+   "asOf": "2026-11-29"
   }
  }
 }
