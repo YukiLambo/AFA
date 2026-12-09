@@ -107,6 +107,11 @@ const CSS = `
 .afl .dhero p { font-family: "Manrope", var(--ui); font-size: 16px; color: #c7d0d5; }
 .afl .dhero .actions { align-items: center; gap: 34px; margin-top: 34px; }
 .afl .dhero .pill { display: inline-flex; align-items: center; gap: 18px; height: 52px; padding: 0 25px; border-radius: 0; background: #47c4b2; color: #081b2c; box-shadow: none; font: 600 12.5px/1 "DM Sans", var(--ui); letter-spacing: 0.03em; transition: background .2s, transform .2s; }
+.afl .dhero .pill.store { gap: 12px; padding: 0 22px 0 18px; text-decoration: none; cursor: default; }
+.afl .dhero a.pill.store { cursor: pointer; }
+.afl .dhero .store .ph { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.afl .dhero .store .lb { display: flex; flex-direction: column; gap: 4px; text-align: left; line-height: 1; }
+.afl .dhero .store small { font: 500 9.5px/1 "DM Sans", var(--ui); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
 .afl .dhero .pill:hover { background: #6bd6c6; transform: translateY(-2px); }
 .afl .dhero .pill svg.ar, .afl .nav .pill svg.ar { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .afl .dhero .btn-line { padding: 0 0 6px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.4); border-radius: 0; background: none; color: #fff; font: 500 12.5px/1 "DM Sans", var(--ui); }
@@ -164,6 +169,17 @@ const CSS = `
 .afl .dhero-steps { display: none; }
 }
 `;
+
+// The App Store link. Until the iPhone app is live this stays empty and the button reads "Coming soon".
+export const APP_STORE_URL = '';
+
+function AppStoreButton() {
+  const icon = <svg className="ph" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" /><path d="M10.5 18.5h3" /></svg>;
+  const label = <span className="lb"><small>{APP_STORE_URL ? 'Download on the' : 'Coming soon on the'}</small>App Store</span>;
+  return APP_STORE_URL
+    ? <a className="pill store" href={APP_STORE_URL} target="_blank" rel="noopener">{icon}{label}</a>
+    : <span className="pill store soon" role="note" aria-label="iPhone app coming soon on the App Store">{icon}{label}</span>;
+}
 
 export default function IntroLanding({ onEnter }) {
   const rootRef = useRef(null);
@@ -263,7 +279,7 @@ export default function IntroLanding({ onEnter }) {
               <div className="dhero-tag">Plan your future · start today</div>
               <h1>Your Personal <em>Financial</em> Assistant</h1>
               <p>Every smart money move starts here. Track what you earn and spend, watch your financial health grow, and get a clear next step every month, from your first budget to your first investment.</p>
-              <div className="actions"><button className="pill" type="button" onClick={enter}>Get started <svg className="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg></button><a className="btn-line" href="#overview" onClick={go('overview')}>See how it works</a></div>
+              <div className="actions"><AppStoreButton /><a className="btn-line" href="#overview" onClick={go('overview')}>See how it works</a></div>
             </div>
             <ol className="dhero-steps" aria-label="How A.F.A. works">
               <li><b>01</b><span><strong>Record</strong>Income and spending across 38 categories.</span></li>

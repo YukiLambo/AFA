@@ -2,7 +2,7 @@
   "name": "A.F.A. — Automated Financial Assistant",
   "short_name": "A.F.A.",
   "description": "Your personal financial assistant: spending, savings, MPF, debts and investments in one place.",
-  "start_url": "./",
+  "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

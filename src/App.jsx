@@ -26,7 +26,7 @@ import TransactionComposer, { categoryIcon, nextOccurrence, todayLocal, repeatLa
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
 import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc } from 'firebase/firestore';
-import IntroLanding from './components/IntroLanding';
+import AppSplash from './components/AppSplash';
 import { useApplePaySync, ApplePayCard } from './components/ApplePaySync';
 import MobileNav, { InstallHint, MobileTopBar, MobileHero, MobileStyles } from './components/MobileNav';
 
@@ -561,7 +561,8 @@ export default function App() {
   // Authentication & App State
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [showSplash, setShowSplash] = useState(true);
+  // the opening screen is skipped when the website's "Log in" sends the visitor here (?login)
+  const [showSplash, setShowSplash] = useState(() => !/[?&]login\b/.test(window.location.search));
   const fx = useFx(); // liquid-metal / liquid-glass visual effects (on/off)
   
   // Auth UI State
@@ -926,7 +927,7 @@ export default function App() {
     };
   }, [user]);
 
-  // The entry screen stays until the visitor presses "Get started" (see IntroLanding)
+  // The opening screen stays until the visitor presses "Get started" (see AppSplash)
 
   // --- LIVE MARKET PRICES: fetched for every holding, automatically, every 30 seconds ---
   const refreshQuotes = async ({ persist = false } = {}) => {
@@ -2416,8 +2417,8 @@ ${JSON.stringify(snapshot)}`;
       {/* Ambient Lights */}
       <div className="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#00f2fe]/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
-      {/* ENTRY SCREEN: coin minting animation, with Overview / Why A.F.A. / Features pages */}
-      {showSplash && <IntroLanding onEnter={() => setShowSplash(false)} />}
+      {/* OPENING SCREEN: the 3D glass logo, then log in. The marketing pages are on the website (src/Site.jsx). */}
+      {showSplash && <AppSplash onEnter={() => setShowSplash(false)} />}
 
       {/* AUTHENTICATION & REGISTRATION */}
       {!authLoading && !user && !showSplash && (
