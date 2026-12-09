@@ -171,11 +171,13 @@ const css = `
 @media (prefers-reduced-motion: reduce) { .ws { scroll-behavior: auto; } }
 `;
 
+// the A.F.A. icon, the same as the app icon and favicon (flat, no glow)
 const Mark = () => (
   <svg viewBox="0 0 100 100" aria-hidden="true">
-    <rect x="2" y="2" width="96" height="96" rx="26" fill="#1d1d1f" />
-    <path d="M28 72 L50 25 L72 72" stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    <circle cx="50" cy="25" r="7" fill="#fff" /><circle cx="28" cy="72" r="6" fill="#5fe0d6" /><circle cx="72" cy="72" r="6" fill="#5fe0d6" />
+    <defs><linearGradient id="ws-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stopColor="#00f2fe" /><stop offset="100%" stopColor="#4facfe" /></linearGradient></defs>
+    <rect x="2" y="2" width="96" height="96" rx="26" fill="#0a0f1a" stroke="url(#ws-g)" strokeWidth="4" />
+    <path d="M27 74 L50 23 L73 74" stroke="url(#ws-g)" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <circle cx="50" cy="23" r="7.5" fill="#fff" /><circle cx="27" cy="74" r="6" fill="#00f2fe" /><circle cx="73" cy="74" r="6" fill="#00f2fe" />
   </svg>
 );
 

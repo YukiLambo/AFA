@@ -23,8 +23,9 @@ const css = `
 const FlatMark = () => (
   <svg className="flat" viewBox="0 0 100 100" aria-hidden="true">
     <defs><linearGradient id="aps-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0%" stopColor="#00f2fe" /><stop offset="100%" stopColor="#4facfe" /></linearGradient></defs>
-    <path d="M28 72 L50 25 L72 72" stroke="url(#aps-g)" strokeWidth="7.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    <circle cx="50" cy="25" r="5.5" fill="#fff" /><circle cx="28" cy="72" r="4.5" fill="#00f2fe" /><circle cx="72" cy="72" r="4.5" fill="#00f2fe" />
+    <rect x="2" y="2" width="96" height="96" rx="26" fill="#0a0f1a" stroke="url(#aps-g)" strokeWidth="4" />
+    <path d="M27 74 L50 23 L73 74" stroke="url(#aps-g)" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <circle cx="50" cy="23" r="7.5" fill="#fff" /><circle cx="27" cy="74" r="6" fill="#00f2fe" /><circle cx="73" cy="74" r="6" fill="#00f2fe" />
   </svg>
 );
 
