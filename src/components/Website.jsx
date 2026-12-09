@@ -248,15 +248,21 @@ export default function Website({ onEnter, onOpenApp }) {
   const [menu, setMenu] = useState(false);
   const scroller = React.useRef(null);
   useEffect(() => {
-    const on = () => { setPage(pageFromHash()); setMenu(false); const s = scroller.current; if (s) s.scrollTop = 0; };
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    const on = () => { setPage(pageFromHash()); setMenu(false); scroller.current?.scrollTo({ top: 0, behavior: 'instant' }); };
+    window.addEventListener('hashchange', on); window.addEventListener('popstate', on);
+    return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
   }, []);
-  const toFeature = (k) => { window.location.hash = 'features'; setTimeout(() => document.getElementById('f-' + k.toLowerCase())?.scrollIntoView({ block: 'start' }), 60); };
+  const toFeature = (k) => { setPage('features'); if (window.location.hash !== '#features') history.pushState(null, '', '#features'); setTimeout(() => document.getElementById('f-' + k.toLowerCase())?.scrollIntoView({ block: 'start' }), 60); };
   const cur = (p) => (page === p ? 'page' : undefined);
   const enter = () => onEnter && onEnter();
   const nav = [['home', 'Home', '#'], ['overview', 'Overview', '#overview'], ['why-afa', 'Why A.F.A.', '#why-afa'], ['features', 'Features', '#features']];
-  const go = (id) => (e) => { e.preventDefault(); window.location.hash = id === 'home' ? '' : id; if (id === 'home') { setPage('home'); setMenu(false); if (scroller.current) scroller.current.scrollTop = 0; } };
+  // every page link (top bar, menu, footer) opens that page at its top, even when it is the page already showing
+  const toTop = () => scroller.current?.scrollTo({ top: 0, behavior: 'instant' });
+  const go = (id) => (e) => {
+    e.preventDefault(); setPage(id); setMenu(false); toTop();
+    const hash = id === 'home' ? '' : '#' + id;
+    if (window.location.hash !== hash) history.pushState(null, '', hash || window.location.pathname + window.location.search);
+  };
 
   const closing = (title) => (
     <section className="center">
