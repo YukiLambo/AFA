@@ -92,9 +92,10 @@ export function buildInsights(ctx, now = new Date()) {
 
   // ---- Monthly picture from the last 90 days ----
   const since = new Date(now); since.setDate(since.getDate() - 90);
-  const sinceKey = since.toISOString().slice(0, 10);
+  const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // local day
+  const sinceKey = dayKey(since);
   const recent = tx.filter(t => String(t.date || '') >= sinceKey);
-  const firstDate = recent.reduce((min, t) => (t.date < min ? t.date : min), now.toISOString().slice(0, 10));
+  const firstDate = recent.reduce((min, t) => (t.date < min ? t.date : min), dayKey(now));
   const spanDays = Math.max(30, (now - new Date(firstDate)) / 86400000);
   const months = Math.max(1, Math.min(3, spanDays / 30.4));
   // Monthly average per category. Bills that happen about once a month (rent, salary) are averaged over the
