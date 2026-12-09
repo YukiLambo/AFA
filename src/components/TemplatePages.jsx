@@ -669,3 +669,6 @@ export default function TemplatePages({ page, go, enter }) {
     </>
   );
 }
+
+// Shared with the minimalist website (Website.jsx)
+export { STEPS, PRINCIPLES, COMPARE, GROUPS, LIVE, useLiveQuotes };

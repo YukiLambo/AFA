@@ -1,8 +1,8 @@
-// The website: Home, Overview, Why A.F.A. and Features (IntroLanding). "Log in" and "Get started" open the
+// The website: Home, Overview, Why A.F.A. and Features (Website.jsx). "Log in" and "Use the web app" open the
 // web app at app/, straight to the log-in screen.
 import React from 'react';
-import IntroLanding from './components/IntroLanding';
+import Website from './components/Website';
 
 export default function Site() {
-  return <IntroLanding onEnter={() => window.location.assign(import.meta.env.BASE_URL + 'app/?login')} />;
+  return <Website onEnter={() => window.location.assign(import.meta.env.BASE_URL + 'app/?login')} />;
 }
