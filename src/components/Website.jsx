@@ -82,7 +82,7 @@ const css = `
 .ws .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 64px; text-align: left; }
 .ws .steps .n { font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
 .ws .steps .big { display: block; margin: 14px 0 6px; font-size: 44px; font-weight: 600; letter-spacing: -0.03em; }
-.ws .steps .cap { font-size: 13px; color: var(--mute); white-space: pre-line; }
+.ws .steps .cap { font-size: 13px; color: var(--mute); white-space: nowrap; }
 .ws .steps h3 { margin-top: 22px; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; }
 .ws .steps p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: #424245; }
 
@@ -107,7 +107,7 @@ const css = `
 .ws .feat { border-top: 1px solid var(--line); padding: 26px 0 30px; }
 .ws .feat .st { display: flex; align-items: baseline; gap: 10px; }
 .ws .feat .st b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
-.ws .feat .st span { font-size: 12px; color: var(--mute); white-space: pre-line; line-height: 1.3; }
+.ws .feat .st span { font-size: 12px; color: var(--mute); white-space: nowrap; line-height: 1.3; }
 .ws .feat h3 { margin-top: 14px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 .ws .feat p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #424245; }
 .ws .feat button.more { margin-top: 12px; font-size: 15px; }
@@ -181,6 +181,9 @@ const Mark = () => (
   </svg>
 );
 
+// labels are written with line breaks for the old cards; here each one sits on one line
+const oneLine = (t) => String(t || '').replace(/\s*\n\s*/g, ' ');
+
 const Frame = ({ src, alt, w, h }) => <figure className="frame"><img src={src} alt={alt} width={w} height={h} loading="lazy" /></figure>;
 
 function StoreButton() {
@@ -231,7 +234,7 @@ function Feature({ f }) {
   const [open, setOpen] = useState(false);
   return (
     <article className="feat">
-      <div className="st"><b>{f.stat}</b><span>{f.label}</span></div>
+      <div className="st"><b>{f.stat}</b><span>{oneLine(f.label)}</span></div>
       <h3>{f.title}</h3>
       <p>{f.text}</p>
       {f.how && <button className="more" type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? 'Hide steps' : 'How it works +'}</button>}
@@ -306,7 +309,7 @@ export default function Website({ onEnter, onOpenApp }) {
             <h2 className="h2">Three steps. <em>Every month.</em></h2>
             <p className="lead">From your first record to a plan you can act on.</p>
             <div className="steps">
-              {STEPS.map((s, i) => <div key={s.title}><span className="n">0{i + 1}</span><b className="big">{s.stat}</b><span className="cap">{s.label}</span><h3>{s.title}</h3><p>{s.text}</p></div>)}
+              {STEPS.map((s, i) => <div key={s.title}><span className="n">0{i + 1}</span><b className="big">{s.stat}</b><span className="cap">{oneLine(s.label)}</span><h3>{s.title}</h3><p>{s.text}</p></div>)}
             </div>
           </div>
         </section>
