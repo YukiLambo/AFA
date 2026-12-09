@@ -1,7 +1,7 @@
 // The A.F.A. website, in a calm, minimalist style: white and light-grey sections, large plain type,
 // real screenshots of the app in thin rounded frames, black pill buttons and quiet text links.
 // No glow, gradients or animated backgrounds. Pages: Home, Overview, Why A.F.A., Features (picked by the URL hash).
-// The app itself lives at app/ (see Site.jsx); "Log in" and "Use the web app" go there.
+// The app itself lives at app/ (see Site.jsx): "Log in" goes straight to its sign-in, "Use the web app" to its opening screen.
 import React, { useEffect, useState } from 'react';
 import { STEPS, PRINCIPLES, COMPARE, GROUPS, LIVE, useLiveQuotes } from './TemplatePages';
 import shotOverview from '../assets/app/overview.jpg';
@@ -241,7 +241,7 @@ function Feature({ f }) {
 const PAGES = ['home', 'overview', 'why-afa', 'features'];
 const pageFromHash = () => { const h = window.location.hash.replace('#', '').split('/')[0]; return PAGES.includes(h) ? h : 'home'; };
 
-export default function Website({ onEnter }) {
+export default function Website({ onEnter, onOpenApp }) {
   const [page, setPage] = useState(pageFromHash);
   const [menu, setMenu] = useState(false);
   const scroller = React.useRef(null);
@@ -261,7 +261,7 @@ export default function Website({ onEnter }) {
       <div className="wrap">
         <h2 className="h2">{title}</h2>
         <p className="lead">Free to start. Your records stay in your own account.</p>
-        <div className="acts"><StoreButton /><button className="more" type="button" onClick={enter}>Use the web app</button></div>
+        <div className="acts"><StoreButton /><button className="more" type="button" onClick={() => (onOpenApp || enter)()}>Use the web app</button></div>
       </div>
     </section>
   );
