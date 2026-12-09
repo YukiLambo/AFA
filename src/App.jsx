@@ -24,7 +24,7 @@ import { CURRENCIES, MoneyContext, makeMoney, formatMoney, convert, guessCurrenc
 import TransactionComposer, { categoryIcon, nextOccurrence, todayLocal, toLocalDate, repeatLabel } from './components/TransactionComposer';
 
 // --- FIREBASE INTEGRATION ---
-import { auth, db } from './firebase';
+import { app as firebaseApp, auth, db } from './firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
 import { doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc } from 'firebase/firestore';
 import IntroLanding from './components/IntroLanding';
@@ -1989,6 +1989,7 @@ export default function App() {
 
   // --- BUILT-IN CONVERSATIONAL ENGINE (used when no AI key is set, or the AI service fails) ---
   const lastChatTopicRef = useRef('');
+  const aiOfflineRef = useRef(false); // set when the AI function is missing, so later messages skip straight to the built-in engine
   const generateLocalAiAdvice = (userQuery) => {
     const s = buildFinancialSnapshot();
     const q = userQuery.toLowerCase().trim();
@@ -2163,51 +2164,27 @@ export default function App() {
 
     let reply = '';
     try {
-      // Vite only reads variables that start with VITE_ from a file named ".env" (or a GitHub Actions secret at build time)
-      const apiKey = import.meta.env?.VITE_DEEPSEEK_API_KEY || import.meta.env?.VITE_GEMINI_API_KEY || "";
-      if (!apiKey) throw new Error('NO_KEY');
-
+      // The AI runs in the "aiChat" Firebase Function (functions/index.js), which holds the DeepSeek key
+      // as a server secret. The browser only sends the finance snapshot and the recent chat.
+      if (aiOfflineRef.current) throw new Error('AI_OFFLINE');
       const snapshot = buildFinancialSnapshot();
-      const systemPrompt = `You are A.F.A. (Automated Financial Assistant), a friendly personal-finance assistant for young adults. You are chatting with ${snapshot.firstName}.
-
-How to talk:
-- Sound like a knowledgeable friend, not a report. Keep replies short: 2-5 sentences, plus at most 3 short bullet lines (start them with "• ") when a list really helps.
-- Plain text only. No markdown symbols such as ** or #, because the chat window shows raw text.
-- Answer exactly what was asked using the user's real numbers from the snapshot below (amounts are in ${snapshot.currency} unless a field name ends in HKD). Do not recite the whole profile.
-- Remember the earlier messages in this conversation and build on them.
-- When natural, end with one short follow-up question or a concrete next step inside the app (tabs: Dashboard, Transactions, Analytics, Investments, Wealth Planner, Debt Health, MPF & Tax).
-- If the data needed is missing (for example no transactions logged), say so and tell them where to add it. Never invent figures.
-
-Rules:
-- Education and general guidance only. Explain trade-offs; never tell the user to buy or sell a specific security, and say you are not a licensed adviser if asked for stock picks.
-- Hong Kong facts (only relevant if the user lives in Hong Kong): MPF is 5% from employee and employer on relevant income HK$7,100-30,000 (max HK$1,500 each per month); TVC is tax-deductible up to HK$60,000 a year but locked until 65; salaries tax is progressive 2/6/10/14/17% after the HK$132,000 basic allowance, capped by the 15% standard rate; credit card APRs are often above 30%.
-
-Live snapshot of this user's finances (JSON):
-${JSON.stringify(snapshot)}`;
-
-      const apiMessages = history.slice(-13)
+      const messages = history.slice(-13)
         .filter((msg, i) => !(i === 0 && msg.role === 'model'))
         .map(msg => ({ role: msg.role === 'model' ? 'assistant' : 'user', content: msg.text }));
-
-      const res = await fetch('https://api.deepseek.com/v1/chat/completions', {
-        method: 'POST',
-        signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined,
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model: "deepseek-chat",
-          messages: [{ role: "system", content: systemPrompt }, ...apiMessages],
-          temperature: 0.6,
-          max_tokens: 600,
-          stream: false
-        })
-      });
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error?.message || "API request failed");
-      reply = (data?.choices?.[0]?.message?.content || '').replace(/\*\*/g, '').trim();
+      const { getFunctions, httpsCallable } = await import('firebase/functions');
+      const aiChat = httpsCallable(getFunctions(firebaseApp, 'asia-east1'), 'aiChat', { timeout: 60000 });
+      try {
+        const { data } = await aiChat({ snapshot, messages });
+        reply = String(data?.reply || '').trim();
+      } catch (callErr) {
+        // Not deployed yet (or switched off): use the built-in engine for the rest of this visit
+        if (['functions/not-found', 'functions/internal', 'functions/unimplemented', 'functions/permission-denied'].includes(callErr?.code)) aiOfflineRef.current = true;
+        throw callErr;
+      }
       if (!reply) throw new Error('Empty AI reply');
       setAiEngine('DeepSeek AI');
     } catch (err) {
-      if (err.message !== 'NO_KEY') console.error("AI Chat Error:", err);
+      if (err.message !== 'AI_OFFLINE') console.warn('AI chat unavailable, using the built-in engine:', err?.code || err?.message);
       // Built-in engine: still answers from the user's own profile and numbers
       await new Promise(resolve => setTimeout(resolve, 500));
       reply = generateLocalAiAdvice(userMsg);

@@ -20,6 +20,8 @@ export default defineConfig({
           const m = id.match(/node_modules\/((?:@[^/]+\/)?[^/]+)/);
           if (!m) return undefined;
           const pkg = m[1];
+          // The Functions SDK is only needed when the AI chat sends a message: let it stay in its own lazy file
+          if (pkg === '@firebase/functions' || id.includes('node_modules/firebase/functions')) return undefined;
           for (const [chunk, prefixes] of Object.entries(VENDOR_CHUNKS)) {
             if (prefixes.some(p => pkg === p || (p.endsWith('-') ? pkg.startsWith(p) : pkg.startsWith(`${p}/`)))) return chunk;
           }
