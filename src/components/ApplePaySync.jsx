@@ -201,7 +201,7 @@ export function ApplePayCard({ sync }) {
           <div className="w-9 h-9 rounded-xl bg-[#0d1117] border border-slate-800 flex items-center justify-center shrink-0"><Smartphone className="w-4 h-4 text-[#00f2fe]" /></div>
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">Apple Pay auto-sync
-              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${connected ? 'border-emerald-400/40 text-emerald-300' : 'border-slate-700 text-slate-500'}`}>{connected ? 'CONNECTED' : 'OFF'}</span>
+              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-sm border ${connected ? 'border-emerald-400/40 text-emerald-300' : 'border-slate-700 text-slate-500'}`}>{connected ? 'CONNECTED' : 'OFF'}</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
               {connected
@@ -225,7 +225,7 @@ export function ApplePayCard({ sync }) {
       </div>
 
       {open && connected && createPortal(
-        <div className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-80 bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4" onClick={() => setOpen(false)}>
           <div className="glass-panel w-full max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <div>

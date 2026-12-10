@@ -279,7 +279,7 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
             <div className="absolute z-20 mt-1 w-full bg-[#0d1117] border border-slate-700 rounded-xl overflow-hidden shadow-xl">
               {matches.map(m => (
                 <button key={m.symbol} onClick={() => pick(m.symbol)} className="w-full text-left px-4 py-2.5 hover:bg-white/5 flex justify-between gap-3 cursor-pointer">
-                  <span className="text-sm font-bold text-white flex items-center gap-1.5">{m.symbol}{instrumentKind(m.symbol, m.name) !== 'stock' && <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(m.symbol, m.name)]}</span>}</span>
+                  <span className="text-sm font-bold text-white flex items-center gap-1.5">{m.symbol}{instrumentKind(m.symbol, m.name) !== 'stock' && <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(m.symbol, m.name)]}</span>}</span>
                   <span className="text-xs text-slate-400 truncate">{m.name}</span>
                 </button>
               ))}
@@ -313,14 +313,14 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
               </div>
             </div>
             <div className="p-4 rounded-xl bg-[#0d1117] border border-slate-800 space-y-3">
-              <div className="flex p-1 rounded-xl bg-white/[0.04] border border-slate-800">
+              <div className="flex p-1 rounded-xl bg-white/4 border border-slate-800">
                 {['buy', 'sell'].map(s => (
                   <button key={s} onClick={() => setSide(s)} className={`flex-1 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider cursor-pointer ${side === s ? (s === 'buy' ? 'bg-emerald-500 text-[#0d1117]' : 'bg-rose-500 text-white') : 'text-slate-400'}`}>{s}</button>
                 ))}
               </div>
               <div className="flex gap-2">
                 <input type="number" min="1" step="1" value={shares} onChange={e => setShares(e.target.value)} onKeyDown={e => e.key === 'Enter' && placeOrder()} placeholder="Shares" className="flex-1 min-w-0 px-3 py-2 glass-input rounded-lg text-sm text-white font-mono" aria-label="Shares" />
-                <button onClick={() => setShares(String(side === 'buy' ? maxBuy : maxSell))} className="px-3 rounded-lg text-[11px] font-bold text-slate-300 bg-white/[0.06] cursor-pointer">Max</button>
+                <button onClick={() => setShares(String(side === 'buy' ? maxBuy : maxSell))} className="px-3 rounded-lg text-[11px] font-bold text-slate-300 bg-white/6 cursor-pointer">Max</button>
               </div>
               <div className="text-[11px] font-mono text-slate-400 space-y-0.5">
                 <div className="flex justify-between"><span>Order value</span><span>{hkd(gross)}</span></div>
@@ -362,7 +362,7 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
               {rows.length === 0 && <tr><td colSpan="7" className="py-8 text-center text-xs text-slate-500">No simulated positions yet. Search a stock above and place your first order.</td></tr>}
               {rows.map(r => (
                 <tr key={r.symbol} className="hover:bg-slate-800/20">
-                  <td className="py-3 px-5"><div className="font-bold text-white flex items-center gap-1.5">{r.symbol}{instrumentKind(r.symbol, r.name) !== 'stock' && <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(r.symbol, r.name)]}</span>}</div><div className="text-[11px] text-slate-500 truncate max-w-[180px]">{r.name}</div></td>
+                  <td className="py-3 px-5"><div className="font-bold text-white flex items-center gap-1.5">{r.symbol}{instrumentKind(r.symbol, r.name) !== 'stock' && <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(r.symbol, r.name)]}</span>}</div><div className="text-[11px] text-slate-500 truncate max-w-[180px]">{r.name}</div></td>
                   <td className="py-3 px-5 text-right font-mono">{r.shares.toLocaleString()}</td>
                   <td className="py-3 px-5 text-right font-mono text-slate-400">{px(r.avgCost, r.currency)}</td>
                   <td className="py-3 px-5 text-right font-mono text-white">{px(r.price, r.currency)}{r.dayPct !== undefined && <span className={`block text-[10px] ${r.dayPct >= 0 ? 'text-emerald-400/80' : 'text-rose-400/80'}`}>{r.dayPct >= 0 ? '+' : ''}{Number(r.dayPct).toFixed(2)}% today</span>}</td>
@@ -388,7 +388,7 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
           {(account.trades || []).length === 0 && <li className="px-5 py-5 text-xs text-slate-500">Your simulated trades will appear here.</li>}
           {(account.trades || []).map(t => (
             <li key={t.id} className="px-5 py-2.5 flex items-center gap-3 text-xs">
-              <span className={`w-12 text-center py-0.5 rounded font-black uppercase text-[10px] ${t.side === 'buy' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}`}>{t.side}</span>
+              <span className={`w-12 text-center py-0.5 rounded-sm font-black uppercase text-[10px] ${t.side === 'buy' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}`}>{t.side}</span>
               <span className="font-bold text-white w-20">{t.symbol}</span>
               <span className="font-mono text-slate-400 flex-1">{t.shares.toLocaleString()} @ {px(t.price, t.currency)}</span>
               {t.pnl !== null && t.pnl !== undefined && <span className={`font-mono ${t.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{t.pnl >= 0 ? <TrendingUp className="w-3 h-3 inline" /> : <TrendingDown className="w-3 h-3 inline" />} {signed(t.pnl)}</span>}

@@ -27,11 +27,11 @@ const Tile = ({ ring }) => (
   </Ring>
 );
 const Block = ({ children, dashed }) => (
-  <div className={`mx-2.5 mb-2 rounded-[10px] bg-white px-2.5 py-2 text-[10px] leading-[1.5] text-black ${dashed ? 'border border-dashed border-slate-300 bg-slate-50' : ''}`}>{children}</div>
+  <div className={`mx-2.5 mb-2 rounded-[10px] bg-white px-2.5 py-2 text-[10px] leading-normal text-black ${dashed ? 'border border-dashed border-slate-300 bg-slate-50' : ''}`}>{children}</div>
 );
 const Pill = ({ children }) => <span className="text-[#0a7cff]">{children}</span>;
 const Toggle = ({ on }) => (
-  <span className={`inline-flex w-6 h-3.5 rounded-full p-[2px] ${on ? 'bg-[#34c759] justify-end' : 'bg-slate-300 justify-start'}`}><span className="w-2.5 h-2.5 rounded-full bg-white shadow" /></span>
+  <span className={`inline-flex w-6 h-3.5 rounded-full p-[2px] ${on ? 'bg-[#34c759] justify-end' : 'bg-slate-300 justify-start'}`}><span className="w-2.5 h-2.5 rounded-full bg-white shadow-sm" /></span>
 );
 const EditorTop = ({ backRing }) => (
   <div className="flex items-center justify-between px-2.5 py-1.5">
@@ -45,7 +45,7 @@ const EditorBody = ({ step }) => (
     <Block><b className="font-semibold">Receive</b> <Pill>Notifications</Pill> from <span className="text-slate-400">Nowhere</span><div className="text-slate-400 text-[10px] mt-0.5">If there's no input: <Pill>Continue</Pill></div></Block>
     <Block dashed={step < 6}>
       {step < 6 && <div className="text-[10px] text-slate-500 mb-1 flex items-center gap-1"><Bell className="w-2.5 h-2.5" /> Automation is turned off</div>}
-      <div className="flex items-center flex-wrap gap-x-1"><Bell className={`w-2.5 h-2.5 ${step >= 6 ? 'text-rose-500' : 'text-slate-500'}`} /> When I receive a notification from <span className="inline-flex items-center gap-0.5 text-[#0a7cff]"><span className="w-2.5 h-2.5 rounded-[3px] bg-gradient-to-b from-orange-400 via-rose-500 to-blue-500" />Wallet</span>
+      <div className="flex items-center flex-wrap gap-x-1"><Bell className={`w-2.5 h-2.5 ${step >= 6 ? 'text-rose-500' : 'text-slate-500'}`} /> When I receive a notification from <span className="inline-flex items-center gap-0.5 text-[#0a7cff]"><span className="w-2.5 h-2.5 rounded-[3px] bg-linear-to-b from-orange-400 via-rose-500 to-blue-500" />Wallet</span>
         <Ring on={step === 4} className="rounded-full inline-block"><span className="w-3.5 h-3.5 rounded-full border border-[#0a7cff] grid place-items-center"><ChevronDown className="w-2.5 h-2.5 text-[#0a7cff]" /></span></Ring>
       </div>
       {step >= 5 && (
@@ -103,7 +103,7 @@ const SLIDES = [
 
 function Phone({ children }) {
   return (
-    <div className="mx-auto w-[min(62vw,230px)] aspect-[9/18.5] rounded-[30px] bg-[#05080c] p-[7px] shadow-[0_24px_60px_-20px_rgba(0,200,230,0.35)] border border-white/10">
+    <div className="mx-auto w-[min(62vw,230px)] aspect-9/18.5 rounded-[30px] bg-[#05080c] p-[7px] shadow-[0_24px_60px_-20px_rgba(0,200,230,0.35)] border border-white/10">
       <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-[#f2f2f7]">
         <span className="absolute top-1.5 left-1/2 -translate-x-1/2 w-14 h-3.5 rounded-full bg-black z-10" />
         <Status />
@@ -120,7 +120,7 @@ export default function ApplePaySetup({ shortcutUrl, onAdd, connected, received 
   return (
     <div className="mt-4 space-y-4">
       {/* Step 1 */}
-      <div className={`p-4 rounded-2xl border ${added ? 'border-emerald-400/25 bg-emerald-400/[0.04]' : 'border-slate-800 bg-[#0d1117]'}`}>
+      <div className={`p-4 rounded-2xl border ${added ? 'border-emerald-400/25 bg-emerald-400/4' : 'border-slate-800 bg-[#0d1117]'}`}>
         <div className="flex items-start gap-3">
           <span className={`w-6 h-6 rounded-full grid place-items-center text-[11px] font-black shrink-0 ${added ? 'bg-emerald-400 text-[#06231a]' : 'bg-[#00f2fe]/15 text-[#00f2fe]'}`}>{added ? <Check className="w-3.5 h-3.5" /> : 1}</span>
           <div className="min-w-0 flex-1">
@@ -162,7 +162,7 @@ export default function ApplePaySetup({ shortcutUrl, onAdd, connected, received 
       </div>
 
       {/* Step 3: live status */}
-      <div className={`p-4 rounded-2xl border flex items-start gap-3 ${received ? 'border-emerald-400/30 bg-emerald-400/[0.06]' : 'border-slate-800 bg-[#0d1117]'}`}>
+      <div className={`p-4 rounded-2xl border flex items-start gap-3 ${received ? 'border-emerald-400/30 bg-emerald-400/6' : 'border-slate-800 bg-[#0d1117]'}`}>
         {received ? <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" /> : <Loader2 className="w-5 h-5 text-slate-500 animate-spin shrink-0" />}
         <div>
           <div className={`text-sm font-bold ${received ? 'text-emerald-300' : 'text-white'}`}>{received ? 'Connected' : 'Waiting for your first card tap'}</div>

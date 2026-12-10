@@ -223,7 +223,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                           )}
                         </div>
                       )}
-                      {a.currency && a.currency !== money.currency && a.type !== 'crypto' && a.type !== 'warrant' && <span className="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">{a.currency}</span>}
+                      {a.currency && a.currency !== money.currency && a.type !== 'crypto' && a.type !== 'warrant' && <span className="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-slate-800 border border-slate-700">{a.currency}</span>}
                       {a.note && <div className="text-[10px] text-slate-500 truncate max-w-[220px]">{a.note}</div>}
                     </td>
                     <td className="py-3 px-5 text-right font-mono font-bold text-white">{hkd(value)}</td>
@@ -256,7 +256,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                 const Icon = t.icon;
                 const on = form.type === t.id;
                 return (
-                  <button type="button" key={t.id} onClick={() => set({ type: t.id })} className={`p-2.5 rounded-xl border text-[11px] font-semibold flex flex-col items-center gap-1 cursor-pointer transition-colors ${on ? 'border-[#00f2fe]/60 bg-[#00f2fe]/10 text-white' : 'border-slate-700/60 bg-white/[0.03] text-slate-400 hover:text-white'}`}>
+                  <button type="button" key={t.id} onClick={() => set({ type: t.id })} className={`p-2.5 rounded-xl border text-[11px] font-semibold flex flex-col items-center gap-1 cursor-pointer transition-colors ${on ? 'border-[#00f2fe]/60 bg-[#00f2fe]/10 text-white' : 'border-slate-700/60 bg-white/3 text-slate-400 hover:text-white'}`}>
                     <Icon className="w-4 h-4" style={{ color: t.color }} />{t.label}
                   </button>
                 );
