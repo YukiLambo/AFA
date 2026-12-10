@@ -2433,7 +2433,7 @@ ${JSON.stringify(snapshot)}`;
             
             <div className="glass-panel afa-login-card rounded-3xl p-6 sm:p-8 w-full relative overflow-hidden isolate">
               <LiquidGlass radius={24} options={{ shade: 0.45 }} />
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#00f2fe] to-transparent opacity-60"></div>
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-linear-to-r from-transparent via-[#00f2fe] to-transparent opacity-60"></div>
 
               {authError && (
                 <div className="bg-rose-500/10 border border-rose-500/30 text-rose-400 p-3 rounded-xl text-xs mb-4 text-center">
@@ -2458,7 +2458,7 @@ ${JSON.stringify(snapshot)}`;
                       <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Password</label>
                       <input type="password" required value={userProfile.password || ''} onChange={e => setUserProfile({...userProfile, password: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" placeholder="••••••••" />
                     </div>
-                    <button type="submit" disabled={authActionLoading} className="w-full py-4 mt-2 bg-gradient-to-r from-[#00f2fe] to-[#4facfe] hover:from-cyan-400 hover:to-blue-500 text-[#0a0a0a] rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(0,242,254,0.3)] disabled:opacity-50">
+                    <button type="submit" disabled={authActionLoading} className="w-full py-4 mt-2 bg-linear-to-r from-[#00f2fe] to-[#4facfe] hover:from-cyan-400 hover:to-blue-500 text-[#0a0a0a] rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(0,242,254,0.3)] disabled:opacity-50">
                       {authActionLoading ? 'Signing in…' : 'Sign in'}
                     </button>
                   </form>
@@ -2481,7 +2481,7 @@ ${JSON.stringify(snapshot)}`;
                         <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Full Name</label>
                         <input type="text" placeholder="e.g. Chloe Chan" value={userProfile.name || ''} onChange={e => setUserProfile({...userProfile, name: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" />
                       </div>
-                      <button disabled={!userProfile.name} onClick={() => setOnboardingStep(2)} className="w-full py-4 bg-gradient-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase tracking-widest">Next</button>
+                      <button disabled={!userProfile.name} onClick={() => setOnboardingStep(2)} className="w-full py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase tracking-widest">Next</button>
                     </div>
                   )}
 
@@ -2495,7 +2495,7 @@ ${JSON.stringify(snapshot)}`;
                       </div>
                       <div className="flex gap-3 pt-2">
                         <button onClick={() => setOnboardingStep(1)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.email || (userProfile.password || '').length < 6} onClick={() => setOnboardingStep(3)} className="w-2/3 py-4 bg-gradient-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
+                        <button disabled={!userProfile.email || (userProfile.password || '').length < 6} onClick={() => setOnboardingStep(3)} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
                       </div>
                     </div>
                   )}
@@ -2521,7 +2521,7 @@ ${JSON.stringify(snapshot)}`;
                       </div>
                       <div className="flex gap-3 pt-2">
                         <button onClick={() => setOnboardingStep(2)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.goal} onClick={() => setOnboardingStep(4)} className="w-2/3 py-4 bg-gradient-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
+                        <button disabled={!userProfile.goal} onClick={() => setOnboardingStep(4)} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
                       </div>
                     </div>
                   )}
@@ -2534,7 +2534,7 @@ ${JSON.stringify(snapshot)}`;
                       </div>
                       <div className="flex gap-3 pt-2">
                         <button onClick={() => setOnboardingStep(3)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.targetAmount} onClick={() => setOnboardingStep(5)} className="w-2/3 py-4 bg-gradient-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
+                        <button disabled={!userProfile.targetAmount} onClick={() => setOnboardingStep(5)} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
                       </div>
                     </div>
                   )}
@@ -2551,7 +2551,7 @@ ${JSON.stringify(snapshot)}`;
                       </div>
                       <div className="flex gap-3 pt-4">
                         <button onClick={() => setOnboardingStep(4)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.riskTolerance || authActionLoading} onClick={handleRegister} className="w-2/3 py-4 bg-gradient-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">
+                        <button disabled={!userProfile.riskTolerance || authActionLoading} onClick={handleRegister} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">
                           {authActionLoading ? 'Setting up…' : 'Start using A.F.A.'}
                         </button>
                       </div>
@@ -2584,7 +2584,7 @@ ${JSON.stringify(snapshot)}`;
              {userProfile.profilePic ? (
                <img src={userProfile.profilePic} alt="Avatar" className="w-8 h-8 rounded-full object-cover border border-slate-700" />
              ) : (
-               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#00f2fe] to-blue-600 flex items-center justify-center text-[#0d1117] font-bold text-xs">
+               <div className="w-8 h-8 rounded-full bg-linear-to-tr from-[#00f2fe] to-blue-600 flex items-center justify-center text-[#0d1117] font-bold text-xs">
                   {(userProfile.name || user.email).charAt(0).toUpperCase()}
                </div>
              )}
@@ -2666,7 +2666,7 @@ ${JSON.stringify(snapshot)}`;
           />
 
           {/* HEADER (Main Content Area) */}
-          <header className={`afa-desk-head sticky top-0 z-30 ${fx.enabled ? 'bg-[#0d1117]/80' : 'bg-[#161b22]/90'} backdrop-blur-xl border-b border-slate-800/80 flex items-center justify-between px-6 py-3.5 shadow-sm`}>
+          <header className={`afa-desk-head sticky top-0 z-30 ${fx.enabled ? 'bg-[#0d1117]/80' : 'bg-[#161b22]/90'} backdrop-blur-xl border-b border-slate-800/80 flex items-center justify-between px-6 py-3.5 shadow-xs`}>
              <div className="flex items-center gap-4">
                 <h2 className="text-base font-bold text-white tracking-wide">
                   {activeTab === 'dashboard' ? 'Dashboard' : 
@@ -2693,7 +2693,7 @@ ${JSON.stringify(snapshot)}`;
                      }}
                      onFocus={() => setShowSearchDropdown(true)}
                      placeholder="Search any stock (AAPL, 0700, Tencent), pages, records..." 
-                     className="bg-[#0d1117] border border-slate-800 rounded-full pl-9 pr-8 py-1.5 text-xs text-white focus:outline-none focus:border-[#00f2fe] w-72 font-mono transition-all" 
+                     className="bg-[#0d1117] border border-slate-800 rounded-full pl-9 pr-8 py-1.5 text-xs text-white focus:outline-hidden focus:border-[#00f2fe] w-72 font-mono transition-all" 
                    />
                    {globalSearch && (
                      <button 
@@ -2905,7 +2905,7 @@ ${JSON.stringify(snapshot)}`;
                   const rec = insights.recommendations[0];
                   const bar = rec.priority === 'high' ? '#ea3943' : rec.priority === 'medium' ? '#ffd166' : '#38bdf8';
                   return (
-                    <div className="relative bg-[#161b22] p-5 pl-6 rounded-2xl border border-slate-800/80 shadow-md overflow-hidden md:!mt-0">
+                    <div className="relative bg-[#161b22] p-5 pl-6 rounded-2xl border border-slate-800/80 shadow-md overflow-hidden md:mt-0!">
                       <span className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: bar }} />
                       <div className="flex flex-col md:flex-row md:items-center gap-4">
                         <div className="min-w-0 flex-1">
@@ -2930,7 +2930,7 @@ ${JSON.stringify(snapshot)}`;
                   );
                 })()}
 
-                <div className={`grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 afa-kpis ${transactions.length > 0 && insights.recommendations[0] ? "" : "md:!mt-0"}`}>
+                <div className={`grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 afa-kpis ${transactions.length > 0 && insights.recommendations[0] ? "" : "md:mt-0!"}`}>
                   <div className="col-span-2 md:col-span-1 bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md relative overflow-hidden group">
                     <div className="flex justify-between items-start mb-2">
                        <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5"><Wallet className="w-3.5 h-3.5 text-[#00f2fe]"/> Total Balance</span>
@@ -2974,7 +2974,7 @@ ${JSON.stringify(snapshot)}`;
                               <button 
                                 key={view} 
                                 onClick={() => setCashFlowView(view)}
-                                className={`px-3 py-1 rounded-md transition-all cursor-pointer font-mono ${cashFlowView === view ? 'bg-[#21262d] text-white shadow font-bold' : 'text-slate-400 hover:text-white'}`}
+                                className={`px-3 py-1 rounded-md transition-all cursor-pointer font-mono ${cashFlowView === view ? 'bg-[#21262d] text-white shadow-sm font-bold' : 'text-slate-400 hover:text-white'}`}
                               >
                                 {view}
                               </button>
@@ -3320,7 +3320,7 @@ ${JSON.stringify(snapshot)}`;
                           <td className="py-3 px-5 text-xs text-slate-400">{tx.account || 'Bank Account'}</td>
                           <td className="py-3 px-5">
                             <span 
-                              className="px-2 py-0.5 rounded text-[10px] font-mono font-medium border border-slate-700/60"
+                              className="px-2 py-0.5 rounded-sm text-[10px] font-mono font-medium border border-slate-700/60"
                               style={{ color: CATEGORY_COLORS[tx.category] || '#94a3b8', backgroundColor: `${CATEGORY_COLORS[tx.category]}15` }}
                             >
                               {tx.category}
@@ -3418,7 +3418,7 @@ ${JSON.stringify(snapshot)}`;
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2 mb-1">
                                 <span className="text-[10px] font-mono text-slate-500">#{idx + 1}</span>
-                                <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded border ${tone.badge}`}>{rec.priority}</span>
+                                <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-sm border ${tone.badge}`}>{rec.priority}</span>
                                 <span className="text-[10px] font-mono uppercase text-slate-500">{rec.area}</span>
                               </div>
                               <h4 className="text-sm font-bold text-white">{rec.title}</h4>
@@ -3537,7 +3537,7 @@ ${JSON.stringify(snapshot)}`;
                                       <span className="w-2.5 h-2.5 rounded-full" style={{backgroundColor: CATEGORY_COLORS[habit.category] || '#fff'}}></span>
                                       {habit.category}
                                    </span>
-                                   <span className="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-1 rounded">{habit.count} txns</span>
+                                   <span className="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-1 rounded-sm">{habit.count} txns</span>
                                 </div>
                              ))}
                           </div>
@@ -3715,7 +3715,7 @@ ${JSON.stringify(snapshot)}`;
                             <td className="py-3.5 px-5 font-bold text-white">
                               <div className="flex items-center gap-2">
                                 <span>{item.symbol}</span>
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">{currency}</span>
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-slate-800 text-slate-400 border border-slate-700">{currency}</span>
                               </div>
                               <span className="block text-xs font-normal text-slate-500 mt-0.5">{item.name}</span>
                             </td>
@@ -4062,16 +4062,16 @@ ${JSON.stringify(snapshot)}`;
                             const coversInterest = (Number(d.minPay) || 0) > (Number(d.balance) || 0) * (Number(d.apr) || 0) / 1200;
                             return (
                               <tr key={d.id} className="border-t border-slate-800/80">
-                                <td className="px-3 py-2"><input value={d.name} onChange={e => handleUpdateDebt(d.id, 'name', e.target.value)} className="w-full bg-transparent text-white outline-none focus:bg-[#0d1117] rounded px-1" /></td>
+                                <td className="px-3 py-2"><input value={d.name} onChange={e => handleUpdateDebt(d.id, 'name', e.target.value)} className="w-full bg-transparent text-white outline-hidden focus:bg-[#0d1117] rounded-sm px-1" /></td>
                                 <td className="px-3 py-2">
-                                  <select value={d.type} onChange={e => handleUpdateDebt(d.id, 'type', e.target.value)} className="bg-transparent text-slate-300 text-xs outline-none [&>option]:bg-[#161b22]">
+                                  <select value={d.type} onChange={e => handleUpdateDebt(d.id, 'type', e.target.value)} className="bg-transparent text-slate-300 text-xs outline-hidden [&>option]:bg-[#161b22]">
                                     {DEBT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                                   </select>
                                 </td>
-                                <td className="px-3 py-2"><input type="number" min="0" value={d.balance} onChange={e => handleUpdateDebt(d.id, 'balance', e.target.value)} className="w-28 ml-auto block text-right bg-transparent text-white outline-none focus:bg-[#0d1117] rounded px-1" /></td>
-                                <td className="px-3 py-2"><input type="number" min="0" step="0.1" value={d.apr} onChange={e => handleUpdateDebt(d.id, 'apr', e.target.value)} className="w-16 ml-auto block text-right bg-transparent text-white outline-none focus:bg-[#0d1117] rounded px-1" /></td>
+                                <td className="px-3 py-2"><input type="number" min="0" value={d.balance} onChange={e => handleUpdateDebt(d.id, 'balance', e.target.value)} className="w-28 ml-auto block text-right bg-transparent text-white outline-hidden focus:bg-[#0d1117] rounded-sm px-1" /></td>
+                                <td className="px-3 py-2"><input type="number" min="0" step="0.1" value={d.apr} onChange={e => handleUpdateDebt(d.id, 'apr', e.target.value)} className="w-16 ml-auto block text-right bg-transparent text-white outline-hidden focus:bg-[#0d1117] rounded-sm px-1" /></td>
                                 <td className="px-3 py-2">
-                                  <input type="number" min="0" value={d.minPay} onChange={e => handleUpdateDebt(d.id, 'minPay', e.target.value)} className={`w-24 ml-auto block text-right bg-transparent outline-none focus:bg-[#0d1117] rounded px-1 ${coversInterest || !(d.balance > 0) ? 'text-white' : 'text-amber-400'}`} title={coversInterest ? '' : 'This minimum does not cover the monthly interest'} />
+                                  <input type="number" min="0" value={d.minPay} onChange={e => handleUpdateDebt(d.id, 'minPay', e.target.value)} className={`w-24 ml-auto block text-right bg-transparent outline-hidden focus:bg-[#0d1117] rounded-sm px-1 ${coversInterest || !(d.balance > 0) ? 'text-white' : 'text-amber-400'}`} title={coversInterest ? '' : 'This minimum does not cover the monthly interest'} />
                                 </td>
                                 <td className="px-3 py-2 text-right text-xs font-mono text-emerald-400">{done ? `M${done.month}` : '—'}</td>
                                 <td className="px-3 py-2 text-right">
@@ -4234,7 +4234,7 @@ ${JSON.stringify(snapshot)}`;
                     <h3 className="font-bold text-sm text-white">A.F.A. AI Advisor</h3>
                     <p className="text-[10px] text-slate-500 font-mono truncate">Tailored for {userProfile.name || 'User'} • Goal: {userProfile.goal || 'General Wealth Accumulation'} • Uses your live profile data</p>
                   </div>
-                  {aiEngine && <span className="hidden sm:inline text-[10px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-400 border border-slate-700 uppercase">{aiEngine}</span>}
+                  {aiEngine && <span className="hidden sm:inline text-[10px] font-mono px-2 py-1 rounded-sm bg-slate-800 text-slate-400 border border-slate-700 uppercase">{aiEngine}</span>}
                   <button type="button" onClick={handleClearChat} className="bg-[#21262d] hover:bg-[#30363d] text-white border border-slate-700 px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
                     <RefreshCw className="w-3 h-3" /> New Chat
                   </button>
@@ -4261,7 +4261,7 @@ ${JSON.stringify(snapshot)}`;
                 </div>
 
                 <form onSubmit={handleSendMessage} className="p-3 bg-[#0d1117] flex gap-2">
-                  <input type="text" value={userInput || ''} onChange={(e) => setUserInput(e.target.value)} placeholder={`Ask anything, e.g. Can I afford a ${fmt0(niceAmount(toHome(3000, 'HKD')))} trip this week?`} className="flex-1 min-w-0 px-4 py-2 rounded-xl bg-[#161b22] border border-slate-800 text-xs text-white focus:outline-none focus:border-[#00f2fe]" />
+                  <input type="text" value={userInput || ''} onChange={(e) => setUserInput(e.target.value)} placeholder={`Ask anything, e.g. Can I afford a ${fmt0(niceAmount(toHome(3000, 'HKD')))} trip this week?`} className="flex-1 min-w-0 px-4 py-2 rounded-xl bg-[#161b22] border border-slate-800 text-xs text-white focus:outline-hidden focus:border-[#00f2fe]" />
                   <button type="submit" className="bg-[#00f2fe] hover:bg-cyan-400 text-[#0d1117] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
                     <Send className="w-3.5 h-3.5" /> Send
                   </button>

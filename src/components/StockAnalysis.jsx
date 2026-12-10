@@ -463,7 +463,7 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
             const toneOf = (s) => ({
               Buy: { box: 'border-emerald-500/40 bg-emerald-500/[0.07] text-emerald-300', dot: '#16c784' },
               Accumulate: { box: 'border-teal-400/40 bg-teal-400/[0.07] text-teal-200', dot: '#2dd4bf' },
-              Hold: { box: 'border-slate-500/50 bg-slate-400/[0.06] text-slate-100', dot: '#94a3b8' },
+              Hold: { box: 'border-slate-500/50 bg-slate-400/6 text-slate-100', dot: '#94a3b8' },
               Reduce: { box: 'border-orange-400/40 bg-orange-400/[0.07] text-orange-200', dot: '#fb923c' },
               Sell: { box: 'border-rose-500/40 bg-rose-500/[0.07] text-rose-300', dot: '#ea3943' }
             }[s]);
@@ -486,7 +486,7 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
                         <span className="text-base font-bold uppercase tracking-[0.18em]">{o.signal}</span>
                       </div>
                     </div>
-                    <button onClick={() => setHorizon(h)} className={`text-[10px] font-mono px-2 py-1 rounded border cursor-pointer ${active ? 'border-[#00f2fe]/50 text-[#00f2fe]' : 'border-slate-700 text-slate-500 hover:text-slate-300'}`}>{active ? 'Shown on chart' : 'Show on chart'}</button>
+                    <button onClick={() => setHorizon(h)} className={`text-[10px] font-mono px-2 py-1 rounded-sm border cursor-pointer ${active ? 'border-[#00f2fe]/50 text-[#00f2fe]' : 'border-slate-700 text-slate-500 hover:text-slate-300'}`}>{active ? 'Shown on chart' : 'Show on chart'}</button>
                   </div>
                   <div className="flex gap-1 mt-3">
                     {SIGNAL_SCALE.map(st => (
@@ -568,11 +568,11 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
                     <div className={label}>Position size · {horizon === 'short' ? 'short-term' : 'long-term'} plan</div>
                     <div className="flex items-center gap-1.5 text-slate-400 flex-wrap mt-2">
                       Risk
-                      <select value={riskPct} onChange={e => setRiskPct(Number(e.target.value))} className="bg-[#161b22] border border-slate-700 rounded px-1 py-0.5 text-white text-[11px]">
+                      <select value={riskPct} onChange={e => setRiskPct(Number(e.target.value))} className="bg-[#161b22] border border-slate-700 rounded-sm px-1 py-0.5 text-white text-[11px]">
                         {[0.5, 1, 2].map(r => <option key={r} value={r}>{r}%</option>)}
                       </select>
                       of
-                      <input type="number" min="0" value={sizeBase} onChange={e => setSizeBase(e.target.value)} placeholder={portfolioValue ? Math.round(portfolioValue).toString() : `portfolio ${money.currency}`} className="w-24 bg-[#161b22] border border-slate-700 rounded px-1.5 py-0.5 text-white text-[11px] font-mono" />
+                      <input type="number" min="0" value={sizeBase} onChange={e => setSizeBase(e.target.value)} placeholder={portfolioValue ? Math.round(portfolioValue).toString() : `portfolio ${money.currency}`} className="w-24 bg-[#161b22] border border-slate-700 rounded-sm px-1.5 py-0.5 text-white text-[11px] font-mono" />
                     </div>
                     {sizingBase > 0 && sel.entry > sel.stop ? (() => {
                       const fx = money.toHome(1, quote.currency || 'HKD'); // share currency -> home currency
@@ -627,7 +627,7 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
               <div className={label}>52-week high / low</div>
               <div className="flex justify-between text-sm font-bold font-mono mt-1"><span className="text-rose-300">{fmt(analysis.lo52)}</span><span className="text-emerald-300">{fmt(analysis.hi52)}</span></div>
               <div className="h-1.5 rounded-full bg-slate-800 mt-1.5 relative">
-                <div className="absolute h-full rounded-full bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-400" style={{ width: `${Math.min(100, Math.max(0, ((price - analysis.lo52) / (analysis.hi52 - analysis.lo52 || 1)) * 100))}%` }} />
+                <div className="absolute h-full rounded-full bg-linear-to-r from-rose-400 via-amber-300 to-emerald-400" style={{ width: `${Math.min(100, Math.max(0, ((price - analysis.lo52) / (analysis.hi52 - analysis.lo52 || 1)) * 100))}%` }} />
               </div>
               <div className="text-[10px] text-slate-500 mt-1">{pctTxt(price / analysis.hi52 - 1)} from high</div>
             </div>
@@ -731,7 +731,7 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
                 <ul className="lg:col-span-3 divide-y divide-slate-800/70">
                   {newsSummary.scored.slice(0, 6).map((n, i) => (
                     <li key={n.id || i} className="py-2 flex items-start gap-3">
-                      <span className={`shrink-0 mt-0.5 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${n.sentiment.label === 'Positive' ? 'border-emerald-500/30 text-emerald-300' : n.sentiment.label === 'Negative' ? 'border-rose-500/30 text-rose-300' : 'border-slate-600 text-slate-400'}`}>{n.sentiment.label}</span>
+                      <span className={`shrink-0 mt-0.5 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-sm border ${n.sentiment.label === 'Positive' ? 'border-emerald-500/30 text-emerald-300' : n.sentiment.label === 'Negative' ? 'border-rose-500/30 text-rose-300' : 'border-slate-600 text-slate-400'}`}>{n.sentiment.label}</span>
                       <div className="min-w-0 flex-1">
                         <a href={n.url} target="_blank" rel="noopener noreferrer" className="text-xs text-slate-200 hover:text-white hover:underline leading-snug inline-flex gap-1">{n.title}<ExternalLink className="w-3 h-3 shrink-0 mt-0.5 text-slate-500" /></a>
                         <div className="text-[10px] text-slate-500 font-mono">{n.source}{n.publishedAt ? ` · ${ago(n.publishedAt)}` : ''}{n.sentiment.severe.length ? <span className="text-rose-400"> · flagged: {n.sentiment.severe.join(', ')}</span> : ''}</div>
@@ -805,7 +805,7 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
                               <div className="flex justify-between gap-2"><span className="text-slate-500">2 weeks</span><Cell v={verdict(pt.key, 'short')} /></div>
                               <div className="flex justify-between gap-2"><span className="text-slate-500">6 months</span><Cell v={verdict(pt.key, 'long')} /></div>
                             </div>
-                            <span className={`inline-block mt-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded border ${tag[1]}`}>{tag[0]}</span>
+                            <span className={`inline-block mt-1.5 text-[10px] font-mono px-1.5 py-0.5 rounded-sm border ${tag[1]}`}>{tag[0]}</span>
                           </div>
                         );
                       })}
@@ -830,7 +830,7 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
                               <td className={`py-1.5 pr-3 ${taught > 0 ? 'text-emerald-300/80' : taught < 0 ? 'text-rose-300/80' : 'text-slate-400'}`}>{taughtTxt(taught)}</td>
                               <td className="py-1.5 pr-3 font-mono text-[10px]"><Cell v={verdict(key, 'short')} /></td>
                               <td className="py-1.5 pr-3 font-mono text-[10px]"><Cell v={verdict(key, 'long')} /></td>
-                              <td className="py-1.5"><span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${tag[1]}`}>{tag[0]}</span></td>
+                              <td className="py-1.5"><span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-sm border ${tag[1]}`}>{tag[0]}</span></td>
                             </tr>
                           );
                         })}
