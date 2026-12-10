@@ -7,15 +7,17 @@ import { STOCK_METHODS } from './stockMethods.js';
 import { EVIDENCE_ENTRIES } from './evidence.js';
 import { FINANCE_CONCEPTS } from './personalFinance.js';
 import { APP_FEATURES } from './appFeatures.js';
+import { BOOK_ENTRIES } from './books.js';
 
 export const CATEGORIES = {
   method: 'Stock analysis and prediction methods',
   evidence: 'What A.F.A.\'s research found',
   finance: 'Personal finance',
-  feature: 'App features'
+  feature: 'App features',
+  book: 'What we learned from the books'
 };
 
-export const KNOWLEDGE = [...STOCK_METHODS, ...EVIDENCE_ENTRIES, ...FINANCE_CONCEPTS, ...APP_FEATURES];
+export const KNOWLEDGE = [...STOCK_METHODS, ...EVIDENCE_ENTRIES, ...FINANCE_CONCEPTS, ...APP_FEATURES, ...BOOK_ENTRIES];
 
 const BY_ID = Object.fromEntries(KNOWLEDGE.map(e => [e.id, e]));
 export const getEntry = (id) => BY_ID[id] || null;
@@ -80,6 +82,7 @@ export function knowledgeContext(query, { limit = 4, region = null, maxChars = 3
       `[${e.title}]${e.region ? ` (${e.region} only)` : ''}`,
       e.summary,
       ...(e.detail || []).map(d => `- ${d}`),
+      e.source ? `Source: ${e.source}` : '',
       e.inApp ? `Where in the app: ${e.inApp}` : ''
     ].filter(Boolean).join('\n');
     if (out.length + block.length > maxChars) break;
@@ -93,5 +96,5 @@ export function knowledgeAnswer(query, { region = null } = {}) {
   const [best] = searchKnowledge(query, { limit: 1, region });
   if (!best || best.score < 6) return null;
   const points = (best.detail || []).slice(0, 3).map(d => `• ${d}`).join('\n');
-  return { entry: best, text: `${best.summary}${points ? `\n\n${points}` : ''}${best.inApp ? `\n\nYou'll find it in: ${best.inApp}.` : ''}` };
+  return { entry: best, text: `${best.summary}${points ? `\n\n${points}` : ''}${best.source ? `\n\nSource: ${best.source}.` : ''}${best.inApp ? `\n\nYou'll find it in: ${best.inApp}.` : ''}` };
 }

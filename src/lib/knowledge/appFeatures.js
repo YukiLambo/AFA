@@ -50,6 +50,18 @@ export const APP_FEATURES = [
     code: 'src/components/StockAnalysis.jsx'
   },
   {
+    id: 'feature-price-action', category: 'feature', title: 'Price action panel (trading-book methods)', tab: 'portfolio',
+    tags: ['price action panel', 'price action', 'market structure', 'book setup', 'key zones', 'order blocks', '3ms stage', 'weekly trend', 'range position'],
+    summary: 'A card in Stock Analysis that reads the chart the way the three trading books do: daily and weekly structure, where price sits in its range (premium, discount, OTE), the Miller 3MS stage, key support and resistance zones, ICT order blocks, fair value gaps and liquidity, and any book setup that qualifies today with its entry, stop, target and reward to risk.',
+    detail: [
+      'Each active signal shows what it led to in A.F.A.\'s test (2 weeks and 6 months, versus the index).',
+      'Only signals that passed the test move the 2-week and 6-month outlook, and only by half weight.',
+      'Setups need at least 1:2 reward to risk. The tested setups lost money after costs on average, which the card says next to each one.'
+    ],
+    inApp: 'Investments > Stock Analysis > Price action',
+    code: 'src/lib/priceAction.js, src/components/StockAnalysis.jsx'
+  },
+  {
     id: 'feature-paper-trading', category: 'feature', title: 'Simulated (paper) trading', tab: 'portfolio',
     tags: ['paper trading', 'simulated trading', 'practice', 'virtual money', 'demo account', 'simulation'],
     summary: 'Simulated Trading lets users practise buying and selling at live prices with virtual cash (HK$100,000 to HK$1,000,000), including real trading costs, without touching real money.',

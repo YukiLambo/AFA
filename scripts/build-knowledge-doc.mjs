@@ -25,10 +25,17 @@ for (const [cat, label] of Object.entries(CATEGORIES)) {
   for (const e of list) {
     lines.push(`### <a id="${e.id}"></a>${e.title}${e.region ? ` (${e.region} only)` : ''}`, '', e.summary, '');
     if (e.detail?.length) lines.push(...e.detail.map(d => `- ${d}`), '');
+    if (e.source) lines.push(`_Source: ${e.source}_`, '');
+    if (e.appIdea) lines.push(`**Idea for A.F.A.:** ${e.appIdea}`, '');
     const meta = [e.inApp && `**In the app:** ${e.inApp}`, e.code && `**Code:** \`${e.code}\``].filter(Boolean);
     if (meta.length) lines.push(meta.join(' · '), '');
     lines.push(`<sub>id \`${e.id}\` · search tags: ${(e.tags || []).join(', ')}</sub>`, '');
   }
+}
+const ideas = KNOWLEDGE.filter(e => e.appIdea);
+if (ideas.length) {
+  lines.push('## Ideas for A.F.A. from the books', '', '_Not built yet. Each links to the entry it comes from._', '');
+  lines.push(...ideas.map(e => `- **${e.title}:** ${e.appIdea} ([entry](#${e.id}))`), '');
 }
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, lines.join('\n'));

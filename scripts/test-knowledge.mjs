@@ -7,7 +7,13 @@ const CASES = [
   ['how much tax will I pay', 'hk-salaries-tax'], ['how much should I save each month', 'budget-50-30-20'],
   ['emergency fund', 'emergency-fund'], ['is bitcoin a good investment', 'crypto-basics'],
   ['how do I add an expense', 'feature-transactions'], ['avalanche or snowball?', 'debt-payoff'],
-  ['how accurate are the stock predictions?', ['prediction-overview', 'evidence-summary']]
+  ['how accurate are the stock predictions?', ['prediction-overview', 'evidence-summary']],
+  ['what is the 3MS reversal', 'book-miller-3ms'], ['what is an order block', 'book-ict-pd-arrays'],
+  ['what is a fair value gap', 'book-ict-pd-arrays'], ['what is premium and discount in ICT', 'book-ict-premium-discount'],
+  ['does ICT smart money work?', 'evidence-price-action'], ['what is a liquidity sweep', 'book-ict-liquidity'],
+  ['what are the four levels of wealth', 'book-khoo-wealth-levels'], ['what are the money baskets', 'book-khoo-baskets'],
+  ['think and grow rich six steps', 'book-hill-six-steps'], ['what are round-ups', 'book-wealth-code-features'],
+  ['how do I write a financial plan', 'book-planning-process']
 ];
 let fail = 0;
 const ids = KNOWLEDGE.map(e => e.id);

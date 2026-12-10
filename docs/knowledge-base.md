@@ -5,7 +5,7 @@ _Generated from `src/lib/knowledge/` by `npm run knowledge:doc`. Edit the source
 The AI chat looks up the entries that match each question and uses them for facts and numbers. Research numbers are read
 from the same constants the app uses (`src/lib/horizonModel.js`), so they update when the studies in `research/` are re-run.
 
-70 entries.
+94 entries.
 
 ## Stock analysis and prediction methods (30)
 
@@ -423,7 +423,7 @@ Crypto prices are far more volatile than stocks (Bitcoin's yearly volatility is 
 
 <sub>id `crypto-basics` · search tags: crypto, bitcoin, btc, ethereum, eth, stablecoin, usdt, usdc, coin, digital asset</sub>
 
-## What A.F.A.'s research found (8)
+## What A.F.A.'s research found (9)
 
 - [What A.F.A.'s research found: the short version](#evidence-summary)
 - [Evidence: technical indicators and patterns](#evidence-indicators)
@@ -433,6 +433,7 @@ Crypto prices are far more volatile than stocks (Bitcoin's yearly volatility is 
 - [Evidence: volatility forecasts](#evidence-volatility)
 - [Evidence: trade-plan odds calibration](#evidence-trade-plan)
 - [Research pitfalls A.F.A. corrects for](#evidence-biases)
+- [Do the trading-book methods work? A.F.A.'s test](#evidence-price-action)
 
 ### <a id="evidence-summary"></a>What A.F.A.'s research found: the short version
 
@@ -540,6 +541,26 @@ Backtests flatter results unless they guard against look-ahead bias, survivorshi
 **Code:** `research/README.md`
 
 <sub>id `evidence-biases` · search tags: bias, survivorship, look-ahead, overfitting, data snooping, multiple testing, overlap, newey west, backtest pitfalls</sub>
+
+### <a id="evidence-price-action"></a>Do the trading-book methods work? A.F.A.'s test
+
+A.F.A. coded the three books' methods and tested them on 60 HK + 40 US large caps (Oct 2019 – Nov 2026), measured against the index with a strict multiple-testing check. Only one signal passed: a 55-day breakout on high volume (6-month horizon). The book setups as a whole lost money after costs.
+
+- Breakout on volume (Hale): +0.23% vs the index after 2 weeks, +4.94% after 6 months (hit rate +4.9 points).
+- 3MS bullish reversal at a key zone (Miller): +0.61% vs the index after 2 weeks, +0.99% after 6 months (hit rate +4.6 points).
+- Bullish order block retest (ICT): -0.14% vs the index after 2 weeks, +1.1% after 6 months (hit rate +0.2 points).
+- Sweep of equal lows (ICT): -0.47% vs the index after 2 weeks, -1.73% after 6 months (hit rate -2.8 points).
+- ICT liquidity-sweep longs: 2708 trades, won 21.5% (break-even before costs: 20.1%), average -0.165R after costs (t -3.46).
+- Miller 3MS longs at key zones: 59 trades, won 28.8% (break-even before costs: 26.5%), average +0.085R after costs (t 0.33).
+- ICT order block / gap longs: 144 trades, won 26.4% (break-even before costs: 26.2%), average -0.124R after costs (t -0.84).
+- All book setups, long: 2939 trades, -0.151R each on average after costs.
+- Reading: the methods are a useful way to describe a chart (where the zones and swings are), but they are not a proven edge on daily large-cap stocks. Treat setups as ideas to study, never as signals to follow blindly.
+
+_Source: Frank Miller, "Secrets on Reversal Trading"; "ICT Trading Bible", Part 1; Brian Hale, "The Only Technical Analysis Book You Will Ever Need"_
+
+**In the app:** Stock Analysis > Price action (evidence under each setup and signal) · **Code:** `research/price_action.mjs, research/results/price-action.md`
+
+<sub>id `evidence-price-action` · search tags: price action, does price action work, does ict work, ict smart money, is ict profitable, do trading books work, book methods, ict work, smart money work, 3ms work, order block work, liquidity sweep work, backtest, trading book evidence</sub>
 
 ## Personal finance (20)
 
@@ -808,7 +829,7 @@ A.F.A. sums up your finances in one score and five pillars: Spending, Safety net
 
 <sub>id `financial-health-score` · search tags: health score, financial health, score, pillars, how am i doing, review</sub>
 
-## App features (12)
+## App features (13)
 
 - [What A.F.A. does](#app-overview)
 - [Dashboard](#feature-dashboard)
@@ -816,6 +837,7 @@ A.F.A. sums up your finances in one score and five pillars: Spending, Safety net
 - [Analytics](#feature-analytics)
 - [Investments](#feature-investments)
 - [Stock Analysis](#feature-stock-analysis)
+- [Price action panel (trading-book methods)](#feature-price-action)
 - [Simulated (paper) trading](#feature-paper-trading)
 - [Wealth Planner](#feature-wealth-planner)
 - [Debt Health](#feature-debt-health)
@@ -891,6 +913,18 @@ Stock Analysis looks up any Hong Kong or US stock and shows the chart, 20+ indic
 
 <sub>id `feature-stock-analysis` · search tags: stock analysis, analyse a stock, analyze, indicators, valuation, outlook, trade plan, patterns, chart</sub>
 
+### <a id="feature-price-action"></a>Price action panel (trading-book methods)
+
+A card in Stock Analysis that reads the chart the way the three trading books do: daily and weekly structure, where price sits in its range (premium, discount, OTE), the Miller 3MS stage, key support and resistance zones, ICT order blocks, fair value gaps and liquidity, and any book setup that qualifies today with its entry, stop, target and reward to risk.
+
+- Each active signal shows what it led to in A.F.A.'s test (2 weeks and 6 months, versus the index).
+- Only signals that passed the test move the 2-week and 6-month outlook, and only by half weight.
+- Setups need at least 1:2 reward to risk. The tested setups lost money after costs on average, which the card says next to each one.
+
+**In the app:** Investments > Stock Analysis > Price action · **Code:** `src/lib/priceAction.js, src/components/StockAnalysis.jsx`
+
+<sub>id `feature-price-action` · search tags: price action panel, price action, market structure, book setup, key zones, order blocks, 3ms stage, weekly trend, range position</sub>
+
 ### <a id="feature-paper-trading"></a>Simulated (paper) trading
 
 Simulated Trading lets users practise buying and selling at live prices with virtual cash (HK$100,000 to HK$1,000,000), including real trading costs, without touching real money.
@@ -955,3 +989,365 @@ Settings holds the profile (name, goal, target, risk tolerance, income, dependan
 **In the app:** Settings
 
 <sub>id `feature-settings` · search tags: settings, profile, currency, preferred currency, budget profile, risk tolerance, goal setting</sub>
+
+## What we learned from the books (22)
+
+- [Miller's three-move reversal (3MS)](#book-miller-3ms)
+- [Key support and resistance, and Miller's risk rules](#book-miller-levels-risk)
+- [ICT: dealing range, premium, discount and OTE](#book-ict-premium-discount)
+- [ICT: order blocks, breakers and fair value gaps](#book-ict-pd-arrays)
+- [ICT: liquidity pools, sweeps and market structure shifts](#book-ict-liquidity)
+- [Hale: core indicators and how to combine them](#book-hale-indicators)
+- [Hale: trendlines, chart patterns and breakouts on volume](#book-hale-trendlines-patterns)
+- [Hale: trading styles, trailing stops and the big picture](#book-hale-styles-stops)
+- [Hill: six steps to turn a goal into money](#book-hill-six-steps)
+- [Hill: the principles behind achievement](#book-hill-principles)
+- [Hill: the six basic fears and procrastination](#book-hill-fears)
+- [Khoo: seven steps to financial abundance](#book-khoo-seven-steps)
+- [Khoo: nine habits of self-made millionaires](#book-khoo-habits)
+- [Khoo: how wealthy are you? The four levels of wealth](#book-khoo-wealth-levels)
+- [Khoo: frugality, tracking and getting out of debt](#book-khoo-cash-flow)
+- [Khoo: the four money baskets](#book-khoo-baskets)
+- [Khoo: eight criteria for buying a great business at a great price](#book-khoo-stock-criteria)
+- [The personal financial planning process](#book-planning-process)
+- [Planning each life area: protection, education, retirement and estate](#book-planning-areas)
+- [How digital banks build saving habits](#book-wealth-code-features)
+- [Four kinds of (non-)investors and how to help each](#book-wealth-code-archetypes)
+- [Ways an app can offer wealth building](#book-wealth-code-strategies)
+
+### <a id="book-miller-3ms"></a>Miller's three-move reversal (3MS)
+
+A trend only reverses after three moves: price fails to make a new extreme, then closes through the last swing point (the neckline), then pulls back and holds above (or below) that broken level. Enter on the third move, not on the first sign of weakness.
+
+- Minimum trend: at least one higher high and two higher lows (mirror for a downtrend). Without it there is nothing to reverse.
+- Move 1: the market fails to make a new high (or low). Move 2: a close through the neckline, the swing that created the last extreme. Move 3: a retest that holds the broken neckline.
+- Best at a key support or resistance zone that has been touched several times, ideally one visible on the weekly chart.
+- Stop beyond the extreme; first target at the next key zone. Miller wants at least 1:3 reward to risk.
+- Candles (pin bars, engulfing bars) are confirmation at the zone, not signals on their own.
+
+_Source: Frank Miller, "Secrets on Reversal Trading"_
+
+**In the app:** Stock Analysis > Price action (3MS stage tile and "Book setup today") · **Code:** `src/lib/priceAction.js (msBull/msBear states, reversal3ms setup)`
+
+<sub>id `book-miller-3ms` · search tags: 3ms, three move, reversal, reversal trading, frank miller, trend reversal, neckline, higher low, lower high, double bottom, double top</sub>
+
+### <a id="book-miller-levels-risk"></a>Key support and resistance, and Miller's risk rules
+
+Draw zones, not lines: areas where price turned several times. Trade only from key zones, size every position so a stop costs at most 2% of the account, risk no more than 6% of the account in a month, and take only trades with at least three times as much upside as risk.
+
+- A zone gets stronger with each clean touch and with higher-timeframe agreement (weekly beats daily).
+- Old resistance that breaks often becomes support, and the other way round.
+- Position size = (account × 2%) ÷ (entry − stop). The stop decides the size, not the other way round.
+- With 1:3 trades you can be wrong two times out of three and still roughly break even before costs.
+- Quote: "never risk more than 2%" (Frank Miller, "Secrets on Reversal Trading").
+
+_Source: Frank Miller, "Secrets on Reversal Trading"_
+
+**Idea for A.F.A.:** Paper trading could suggest a position size from the 2% rule and block trades below 1:2 reward to risk.
+
+**In the app:** Stock Analysis > Price action (key zones list) · **Code:** `src/lib/priceAction.js (zones, extremeAtKey)`
+
+<sub>id `book-miller-levels-risk` · search tags: support, resistance, key level, key zone, supply, demand, risk management, 2% rule, position size, reward to risk, risk reward, money management</sub>
+
+### <a id="book-ict-premium-discount"></a>ICT: dealing range, premium, discount and OTE
+
+Take the latest swing range. Above its midpoint (equilibrium) price is at a premium, below it at a discount. ICT buys in discount and sells in premium, with the best entries in the "optimal trade entry" zone, a 62% to 79% retracement of the last leg.
+
+- Work top-down: monthly and weekly charts set the direction, the daily chart sets the range, a lower timeframe times the entry.
+- In an uptrend, wait for a pullback into discount; in a downtrend, a rally into premium.
+- The book describes price as moving between pools of liquidity driven by large ("smart money") traders.
+- It notes a "quarterly shift" roughly every 3 to 4 months, when markets often reverse or pause, so the bigger picture should be reviewed each quarter.
+
+_Source: "ICT Trading Bible", Part 1_
+
+**In the app:** Stock Analysis > Price action (range position tile, OTE band) · **Code:** `src/lib/priceAction.js (range, pd, oteLong/oteShort)`
+
+<sub>id `book-ict-premium-discount` · search tags: ict, inner circle trader, premium, discount, dealing range, ote, optimal trade entry, equilibrium, fibonacci, top down, smart money</sub>
+
+### <a id="book-ict-pd-arrays"></a>ICT: order blocks, breakers and fair value gaps
+
+An order block is the last opposite-colour candle before a strong move that breaks structure; price often returns to it. A fair value gap is a three-candle gap where the middle candle moved so fast that the first and third do not overlap. Both are treated as zones where price may react on a retest.
+
+- Bullish order block: the last down candle before a displacement up through a swing high. Bearish: the mirror.
+- Breaker block: an order block that failed and was broken; it often flips role. Mitigation block: a similar zone after a failed swing.
+- Liquidity void: a long one-sided run with little trading, which price often comes back to fill.
+- A.F.A. codes a gap as at least 0.25 ATR and an order block as a displacement body of at least 1 ATR.
+
+_Source: "ICT Trading Bible", Part 1_
+
+**In the app:** Stock Analysis > Price action (order blocks and gaps list) · **Code:** `src/lib/priceAction.js (fvgs, orderBlocks)`
+
+<sub>id `book-ict-pd-arrays` · search tags: order block, breaker block, mitigation block, fair value gap, fvg, imbalance, liquidity void, displacement, pd array</sub>
+
+### <a id="book-ict-liquidity"></a>ICT: liquidity pools, sweeps and market structure shifts
+
+Stops collect above old highs and below old lows, especially equal highs or lows. ICT expects price to run those stops ("sweep liquidity") and then reverse; the reversal is confirmed by a market structure shift, a close through the last minor swing in the new direction. A failed breakout of this kind is called turtle soup.
+
+- Double tops and bottoms are read as liquidity targets rather than as reliable reversal patterns.
+- Entry after the sweep and the shift, stop beyond the sweep, target the opposite liquidity pool.
+- The book's arithmetic: with 3:1 trades, winning only 30% of the time still leaves a profit (3 wins × 3R minus 7 losses = +2R per 10 trades, before costs).
+
+_Source: "ICT Trading Bible", Part 1_
+
+**In the app:** Stock Analysis > Price action (liquidity above and below) · **Code:** `src/lib/priceAction.js (sweepLow/sweepHigh, mssBull/mssBear, sweep setup)`
+
+<sub>id `book-ict-liquidity` · search tags: liquidity, liquidity pool, liquidity sweep, stop hunt, stop run, equal highs, equal lows, turtle soup, market structure shift, mss, break of structure, bos</sub>
+
+### <a id="book-hale-indicators"></a>Hale: core indicators and how to combine them
+
+Use a few indicators that measure different things (trend, momentum, volume) and act only when they agree. Moving averages define trend, RSI and stochastics measure momentum, Bollinger Bands measure volatility, and volume confirms whether a move has participation.
+
+- Volume RSI applies the RSI formula to up-volume versus down-volume; crossing 50 suggests buyers or sellers taking control.
+- Divergence (price makes a new high, momentum does not) is a warning, not a trade on its own.
+- Indicators lag; they describe what has happened. Price structure comes first.
+- Quote: "the trend is your friend" (popular saying, discussed by Brian Hale, "The Only Technical Analysis Book You Will Ever Need").
+
+_Source: Brian Hale, "The Only Technical Analysis Book You Will Ever Need"_
+
+**In the app:** Stock Analysis > Indicators & patterns; Price action (volume RSI) · **Code:** `src/lib/indicators.js; src/lib/priceAction.js (volumeRsi)`
+
+<sub>id `book-hale-indicators` · search tags: brian hale, technical analysis, indicator, moving average, rsi, macd, bollinger, stochastic, volume rsi, on balance volume, confluence</sub>
+
+### <a id="book-hale-trendlines-patterns"></a>Hale: trendlines, chart patterns and breakouts on volume
+
+A trendline joins at least two swing lows (or highs); a close through it signals the trend may be weakening. Classic patterns (head and shoulders, triangles, flags, cup and handle) are most useful when the breakout comes on clearly higher volume.
+
+- A.F.A. tests a 55-day high or low broken on at least 1.5 times average volume.
+- Measured-move targets: the pattern's height projected from the breakout point.
+- False breakouts are common; wait for a close, and use a stop back inside the pattern.
+
+_Source: Brian Hale, "The Only Technical Analysis Book You Will Ever Need"_
+
+**In the app:** Stock Analysis > Price action (active signals: trendline break, breakout on volume) · **Code:** `src/lib/priceAction.js (trendlineBreakUp/Down, breakoutVolUp, breakdownVolDown)`
+
+<sub>id `book-hale-trendlines-patterns` · search tags: trendline, trend line, chart pattern, breakout, breakdown, head and shoulders, triangle, flag, cup and handle, channel, volume breakout</sub>
+
+### <a id="book-hale-styles-stops"></a>Hale: trading styles, trailing stops and the big picture
+
+Pick a style that fits your time: day trading (minutes to hours), swing trading (days to weeks) or position trading (months). Protect every trade with a stop and trail it behind new swing points as the trade works. Watch the macro backdrop: an inverted yield curve preceded the 2008 recession.
+
+- Cut losses quickly and let winners run; a trailing stop does both mechanically.
+- Longer styles need fewer decisions and pay less in costs, which matters for small accounts.
+- Keep a journal of every trade to learn which setups actually work for you.
+
+_Source: Brian Hale, "The Only Technical Analysis Book You Will Ever Need"_
+
+**Idea for A.F.A.:** Paper trading could add a trailing-stop order type and a trade journal with win rate by setup.
+
+<sub>id `book-hale-styles-stops` · search tags: trading style, day trading, swing trading, position trading, trailing stop, stop loss, cut losses, yield curve, inverted yield curve, recession</sub>
+
+### <a id="book-hill-six-steps"></a>Hill: six steps to turn a goal into money
+
+Hill's method for any money goal: (1) fix the exact amount, (2) decide what you will give in return, (3) set a definite date, (4) make a plan and start at once, (5) write it all in one short statement, (6) read that statement aloud twice a day, morning and night.
+
+- Vague wishes ("plenty of money") do not work; the amount and the date must be exact.
+- Start the plan now, whether or not you feel ready.
+- Quote: "Fix in your mind the exact amount of money you desire." (Napoleon Hill, "Think and Grow Rich" (workbook edition, Fotinos and Gold)).
+
+_Source: Napoleon Hill, "Think and Grow Rich" (workbook edition, Fotinos and Gold)_
+
+**Idea for A.F.A.:** Goal set-up could ask for amount, date and "what I will do", save it as a one-line goal statement, and show it in the morning and evening nudge.
+
+<sub>id `book-hill-six-steps` · search tags: think and grow rich, napoleon hill, desire, definite goal, goal setting, six steps, written goal, affirmation, burning desire</sub>
+
+### <a id="book-hill-principles"></a>Hill: the principles behind achievement
+
+Hill's thirteen steps run from desire through faith, autosuggestion (repeating your goal with feeling), specialised knowledge, imagination, organised planning, decision, persistence and the "Master Mind" (a small group that supports your plan), to the subconscious mind, the brain and the "sixth sense".
+
+- Specialised knowledge only pays when it is organised into a plan and used.
+- Decide quickly and change your mind slowly; most failures decide slowly and change often.
+- Persistence is a habit you can build: a definite goal, a plan, a mind closed to discouragement, and supportive friends.
+- The Master Mind: two or more people working in harmony towards a definite purpose.
+
+_Source: Napoleon Hill, "Think and Grow Rich" (workbook edition, Fotinos and Gold)_
+
+**Idea for A.F.A.:** An accountability buddy or small savings circle (shared goal progress) is a modern Master Mind.
+
+<sub>id `book-hill-principles` · search tags: think and grow rich, faith, autosuggestion, auto-suggestion, specialized knowledge, imagination, organized planning, decision, persistence, master mind, mastermind, subconscious</sub>
+
+### <a id="book-hill-fears"></a>Hill: the six basic fears and procrastination
+
+Hill names six fears that hold people back: poverty, criticism, ill health, loss of love, old age and death. The fear of poverty shows up as indifference, indecision, doubt, worry, over-caution and procrastination, and he treats it as a state of mind you can change.
+
+- Procrastination, the opposite of decision, is the common enemy he asks the reader to beat first.
+- The workbook asks you to list your own symptoms and replace each with a specific action.
+
+_Source: Napoleon Hill, "Think and Grow Rich" (workbook edition, Fotinos and Gold)_
+
+**Idea for A.F.A.:** When a user keeps postponing a planned step (no savings transfer this month), the chat could name the pattern gently and offer one small action.
+
+<sub>id `book-hill-fears` · search tags: fear, six fears, fear of poverty, procrastination, indecision, doubt, money mindset, self sabotage</sub>
+
+### <a id="book-khoo-seven-steps"></a>Khoo: seven steps to financial abundance
+
+Khoo's formula: (1) a millionaire mindset, (2) clear financial goals, (3) a written financial plan, (4) massively increase income, (5) manage money and cut expenses, (6) grow money through investing and compounding, (7) protect it with insurance and legal structures.
+
+- Income and spending are both levers; most people only think about one.
+- Raising income: create more value, ask for the raise, build a side business or online income.
+- Protection comes last in the list but is required before the plan is complete.
+
+_Source: Adam Khoo, "Secrets of Self-Made Millionaires"_
+
+**Idea for A.F.A.:** The action plan could be grouped under these seven steps so users see which step they are on.
+
+<sub>id `book-khoo-seven-steps` · search tags: adam khoo, self-made millionaire, seven steps, financial plan, wealth plan, millionaire mindset, increase income</sub>
+
+### <a id="book-khoo-habits"></a>Khoo: nine habits of self-made millionaires
+
+The nine habits: always exceed expectations, be proactive, take 100% responsibility, delay gratification, do what you love, act with integrity, be fully committed, turn failure into learning, and respect money.
+
+- Delayed gratification is the money habit at the centre: invest first, spend what is left.
+- He contrasts the poor habit "spend > invest" with the rich habit "invest > spend".
+
+_Source: Adam Khoo, "Secrets of Self-Made Millionaires"_
+
+**Idea for A.F.A.:** A habit tracker could reward streaks such as "invested before spending" or "no impulse buys this week".
+
+<sub>id `book-khoo-habits` · search tags: adam khoo, habits, millionaire habits, delayed gratification, responsibility, proactive, integrity, commitment, failure</sub>
+
+### <a id="book-khoo-wealth-levels"></a>Khoo: how wealthy are you? The four levels of wealth
+
+Khoo measures wealth in time: liquid assets ÷ (monthly expenses − passive income) = how many months you could live without working. Level 1, stability: 6 months of expenses in cash plus life and hospital cover. Level 2, security: passive income covers basic expenses. Level 3, freedom: it covers your current lifestyle. Level 4, abundance: it covers your dream lifestyle.
+
+- Liquid assets exclude your home, car and compulsory retirement funds (CPF, 401k, MPF).
+- Passive income: dividends, interest, rent, royalties, business profit that continues without your work.
+- Each level has its own target number and date; work out the monthly saving needed to reach it.
+
+_Source: Adam Khoo, "Secrets of Self-Made Millionaires"_
+
+**Idea for A.F.A.:** A "wealth in months" metric and a four-level ladder on the dashboard, each level with a target and a projected date.
+
+<sub>id `book-khoo-wealth-levels` · search tags: adam khoo, level of wealth, four levels, financial stability, financial security, financial freedom, financial abundance, passive income, runway, months of freedom</sub>
+
+### <a id="book-khoo-cash-flow"></a>Khoo: frugality, tracking and getting out of debt
+
+Self-made millionaires live well below their means. Unmanaged, spending rises to match income. Track every dollar daily (about 15 minutes), review a monthly income statement, cut 20–30% of spending that adds little to your life, avoid consumer debt, and pay credit cards in full every month.
+
+- Three debt steps: no new consumer debt apart from home and transport; pay cards in full; put an extra 10% of income towards loan principal.
+- Avoid debt above about 6% interest; card and overdraft debt at 2% a month is 24% a year.
+- Used properly (paid in full), cards give an interest-free period, rewards and an automatic spending record.
+- Quote: "If you cannot save ten cents out of a dollar, you will not save $100,000 out of a million." (Adam Khoo, "Secrets of Self-Made Millionaires").
+
+_Source: Adam Khoo, "Secrets of Self-Made Millionaires"_
+
+**Idea for A.F.A.:** A lifestyle-inflation alert when spending grows faster than income, and a "15 minutes a day" review streak.
+
+<sub>id `book-khoo-cash-flow` · search tags: adam khoo, frugal, live below your means, track expenses, expense tracking, consumer debt, credit card debt, minimum payment, cut expenses, lifestyle inflation</sub>
+
+### <a id="book-khoo-baskets"></a>Khoo: the four money baskets
+
+Save 15–20% of income and split it into four baskets: security (cash, deposits, insurance, extra loan repayment), growth (index funds and good mutual funds), high growth (a portfolio of 10–12 carefully chosen stocks) and luxury (for enjoyment). Fill the security basket with 3–6 months of expenses before investing.
+
+- Younger savers and those with more knowledge can put more into the growth baskets.
+- Leave growth money untouched for 5–10 years so compounding can work; hold through market drops.
+- His rule: reinvest 80% of investment returns and move 20% of the returns (never the capital) to the luxury basket.
+- Caution: the book's target returns (8.6–25% a year) are optimistic; A.F.A.'s own research found no reliable way to pick stocks that beat the index.
+
+_Source: Adam Khoo, "Secrets of Self-Made Millionaires"_
+
+**Idea for A.F.A.:** Savings "pockets" named after the four baskets, with the security basket filled first and the luxury basket funded only from gains.
+
+<sub>id `book-khoo-baskets` · search tags: adam khoo, money baskets, asset allocation, security basket, growth basket, luxury basket, save 15%, savings allocation, reinvest</sub>
+
+### <a id="book-khoo-stock-criteria"></a>Khoo: eight criteria for buying a great business at a great price
+
+Buy a business, not a ticker: (1) consistently rising sales and earnings, (2) a lasting competitive advantage, (3) clear future growth drivers, (4) conservative debt (long-term debt under 3–4 times net profit), (5) return on equity above 15% consistently, (6) low capital spending needed to stay in business, (7) honest, capable management, and (8) a price below intrinsic value.
+
+- Intrinsic value = operating cash flow projected 10 years at its past growth rate, discounted to today, divided by shares.
+- If a great company is too expensive, wait for bad news to push the price below value.
+- Sell when a criterion breaks for good or the price far exceeds value, not because of a fixed % gain or loss.
+- The market is driven by fear and greed in the short run; decide by criteria, not emotion.
+
+_Source: Adam Khoo, "Secrets of Self-Made Millionaires"_
+
+**Idea for A.F.A.:** Stock Analysis could show this as an 8-point checklist (several items are already computed: growth, ROE, debt, valuation gap).
+
+<sub>id `book-khoo-stock-criteria` · search tags: adam khoo, warren buffett, value investing, stock picking, intrinsic value, economic moat, roe, return on equity, debt to earnings, capex, margin of safety</sub>
+
+### <a id="book-planning-process"></a>The personal financial planning process
+
+A full plan follows set steps: gather data and check financial health, list goals and rank them, project cash flow year by year, then plan each area (protection, retirement, big purchases, education, holidays, tax, investment, debt and housing, estate), and review the plan regularly, for example every six months.
+
+- The case study ranks goals: protection first, then retirement, then the rest in order of date and importance.
+- Cash flow is projected for every year until retirement, with income growth, tax and inflation, so you can see the years when money is tight.
+- Each goal gets its own cost, date, inflation rate and funding method.
+
+_Source: Personal Financial Planning case study (Malaysia, 2013)_
+
+**Idea for A.F.A.:** A guided "build my plan" wizard that walks through these areas and schedules a six-monthly review reminder.
+
+<sub>id `book-planning-process` · search tags: financial planning, financial plan, write a financial plan, make a financial plan, planning process, goal priority, financial health check, cash flow plan, review, life goals</sub>
+
+### <a id="book-planning-areas"></a>Planning each life area: protection, education, retirement and estate
+
+Each area gets a number. Protection: enough life cover that dependants could live on it, plus medical and critical-illness cover that rises with medical costs. Education: future cost using a higher education inflation (about 6% a year in the case). Retirement: the monthly income wanted, inflated to the retirement year, against what compulsory savings will provide. Estate: a will and nominations so assets pass smoothly.
+
+- Medical costs rise faster than general prices, so cover should be reviewed and increased over time.
+- Retirement in the case relies on compulsory savings (Malaysia's EPF, similar to Hong Kong's MPF) plus their dividends.
+- Big purchases such as a car are planned with the loan cost, insurance and running costs, not just the price.
+
+_Source: Personal Financial Planning case study (Malaysia, 2013)_
+
+**Idea for A.F.A.:** Education and retirement calculators that use separate inflation rates, and an "insurance gap" check based on income and dependants.
+
+<sub>id `book-planning-areas` · search tags: insurance planning, life insurance, medical insurance, critical illness, education fund, retirement planning, epf, estate planning, will, car purchase</sub>
+
+### <a id="book-wealth-code-features"></a>How digital banks build saving habits
+
+Neobanks turn saving into an automatic habit: round-ups move spare change from each card payment into savings (or investments), "pockets" ring-fence money for named goals, and save-on-payday rules move money before it can be spent. Discovery Bank's Vitality Money scores five controllable behaviours, such as having enough savings, managing short-term debt and planning for retirement, and rewards improvement.
+
+- Examples in the e-book include N26 and Chime round-ups, Revolut Pockets and Acorns, which invests the round-ups.
+- The point is to move customers from spending, to saving, to investing, inside the same app.
+
+_Source: Synpulse, "Cracking the Wealth Code"_
+
+**Idea for A.F.A.:** Round-up savings, goal pockets and a save-on-payday rule; A.F.A.'s financial health score already mirrors the "behaviour score" idea and could reward month-on-month improvement.
+
+<sub>id `book-wealth-code-features` · search tags: neobank, digital bank, virtual bank, round up, round-ups, savings pockets, goal pockets, automatic saving, save when paid, financial health score, vitality money</sub>
+
+### <a id="book-wealth-code-archetypes"></a>Four kinds of (non-)investors and how to help each
+
+Customers sit on two axes, knowledge and willingness to invest. Informed non-investors (know a lot, choose not to) need low-risk products. Uninformed non-investors need education and small first steps. Uninformed but willing customers need simple tools and guidance and are the easiest to help. Informed, willing investors need a better product and service than they already use.
+
+- Signals of readiness: steady saving and an emergency fund, idle cash, use of budgeting tools and calculators, reading educational content, and responses to tips.
+- Life events such as marriage or buying a home change goals and readiness.
+
+_Source: Synpulse, "Cracking the Wealth Code"_
+
+**Idea for A.F.A.:** Place each user on this grid from data A.F.A. already has (savings rate, emergency fund, quiz or chat activity) and tailor what the chat suggests next.
+
+<sub>id `book-wealth-code-archetypes` · search tags: investor type, archetype, investment readiness, willingness to invest, financial knowledge, segment, nudges, first investment</sub>
+
+### <a id="book-wealth-code-strategies"></a>Ways an app can offer wealth building
+
+Three strategies: offer wealth products inside the app, build integrated journeys from saving to investing, and use education plus behavioural nudges (such as reminders to review a portfolio). Five business models: robo-advice, fund-based savings, a fund supermarket, trading-led apps and crypto.
+
+- Education works best when it is short, personal and tied to the user's own behaviour.
+- Reminders to rebalance or review keep long-term investors on track.
+
+_Source: Synpulse, "Cracking the Wealth Code"_
+
+**Idea for A.F.A.:** A.F.A. fits the "education plus nudges" strategy: link each nudge to a short knowledge entry and a next step (save, pay down, invest).
+
+<sub>id `book-wealth-code-strategies` · search tags: wealth management, robo advisor, robo-advisor, fund supermarket, micro investing, investment journey, financial education, behavioural nudge</sub>
+
+## Ideas for A.F.A. from the books
+
+_Not built yet. Each links to the entry it comes from._
+
+- **Key support and resistance, and Miller's risk rules:** Paper trading could suggest a position size from the 2% rule and block trades below 1:2 reward to risk. ([entry](#book-miller-levels-risk))
+- **Hale: trading styles, trailing stops and the big picture:** Paper trading could add a trailing-stop order type and a trade journal with win rate by setup. ([entry](#book-hale-styles-stops))
+- **Hill: six steps to turn a goal into money:** Goal set-up could ask for amount, date and "what I will do", save it as a one-line goal statement, and show it in the morning and evening nudge. ([entry](#book-hill-six-steps))
+- **Hill: the principles behind achievement:** An accountability buddy or small savings circle (shared goal progress) is a modern Master Mind. ([entry](#book-hill-principles))
+- **Hill: the six basic fears and procrastination:** When a user keeps postponing a planned step (no savings transfer this month), the chat could name the pattern gently and offer one small action. ([entry](#book-hill-fears))
+- **Khoo: seven steps to financial abundance:** The action plan could be grouped under these seven steps so users see which step they are on. ([entry](#book-khoo-seven-steps))
+- **Khoo: nine habits of self-made millionaires:** A habit tracker could reward streaks such as "invested before spending" or "no impulse buys this week". ([entry](#book-khoo-habits))
+- **Khoo: how wealthy are you? The four levels of wealth:** A "wealth in months" metric and a four-level ladder on the dashboard, each level with a target and a projected date. ([entry](#book-khoo-wealth-levels))
+- **Khoo: frugality, tracking and getting out of debt:** A lifestyle-inflation alert when spending grows faster than income, and a "15 minutes a day" review streak. ([entry](#book-khoo-cash-flow))
+- **Khoo: the four money baskets:** Savings "pockets" named after the four baskets, with the security basket filled first and the luxury basket funded only from gains. ([entry](#book-khoo-baskets))
+- **Khoo: eight criteria for buying a great business at a great price:** Stock Analysis could show this as an 8-point checklist (several items are already computed: growth, ROE, debt, valuation gap). ([entry](#book-khoo-stock-criteria))
+- **The personal financial planning process:** A guided "build my plan" wizard that walks through these areas and schedules a six-monthly review reminder. ([entry](#book-planning-process))
+- **Planning each life area: protection, education, retirement and estate:** Education and retirement calculators that use separate inflation rates, and an "insurance gap" check based on income and dependants. ([entry](#book-planning-areas))
+- **How digital banks build saving habits:** Round-up savings, goal pockets and a save-on-payday rule; A.F.A.'s financial health score already mirrors the "behaviour score" idea and could reward month-on-month improvement. ([entry](#book-wealth-code-features))
+- **Four kinds of (non-)investors and how to help each:** Place each user on this grid from data A.F.A. already has (savings rate, emergency fund, quiz or chat activity) and tailor what the chat suggests next. ([entry](#book-wealth-code-archetypes))
+- **Ways an app can offer wealth building:** A.F.A. fits the "education plus nudges" strategy: link each nudge to a short knowledge entry and a next step (save, pay down, invest). ([entry](#book-wealth-code-strategies))
