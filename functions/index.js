@@ -48,7 +48,7 @@ export const aiChat = onCall({
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${DEEPSEEK_API_KEY.value()}` },
     body: JSON.stringify({
       model: 'deepseek-chat',
-      messages: [{ role: 'system', content: systemPrompt(body.snapshot, body.snapshotJson) }, ...body.messages],
+      messages: [{ role: 'system', content: systemPrompt(body.snapshot, body.snapshotJson, body.knowledgeNotes) }, ...body.messages],
       temperature: 0.6,
       max_tokens: LIMITS.maxTokens,
       stream: false,

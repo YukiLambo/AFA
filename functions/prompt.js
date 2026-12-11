@@ -4,6 +4,7 @@ export const LIMITS = {
   maxMessages: 13,          // recent chat turns sent to the model
   maxMessageChars: 2000,
   maxSnapshotChars: 40000,  // the finance snapshot JSON
+  maxKnowledgeChars: 6000,  // knowledge base notes picked in the browser
   maxTokens: 600,
   perHour: 40,              // requests per user
   perDay: 200,
@@ -21,10 +22,11 @@ export function cleanRequest(data) {
   const snapshot = data.snapshot && typeof data.snapshot === 'object' ? data.snapshot : {};
   const snapshotJson = JSON.stringify(snapshot);
   if (snapshotJson.length > LIMITS.maxSnapshotChars) throw new Error('Snapshot too large');
-  return { messages, snapshot, snapshotJson };
+  const knowledgeNotes = clip(typeof data.knowledgeNotes === 'string' ? data.knowledgeNotes : '', LIMITS.maxKnowledgeChars).trim();
+  return { messages, snapshot, snapshotJson, knowledgeNotes };
 }
 
-export function systemPrompt(snapshot, snapshotJson) {
+export function systemPrompt(snapshot, snapshotJson, knowledgeNotes = '') {
   const firstName = clip(snapshot.firstName || 'there', 40);
   const currency = /^[A-Z]{3}$/.test(snapshot.currency) ? snapshot.currency : 'HKD';
   return `You are A.F.A. (Automated Financial Assistant), a friendly personal-finance assistant for young adults. You are chatting with ${firstName}.
@@ -40,8 +42,12 @@ How to talk:
 
 Rules:
 - Education and general guidance only. Explain trade-offs; never tell the user to buy or sell a specific security, and say you are not a licensed adviser if asked for stock picks.
-- Hong Kong facts (only relevant if the user lives in Hong Kong): MPF is 5% from employee and employer on relevant income HK$7,100-30,000 (max HK$1,500 each per month); TVC is tax-deductible up to HK$60,000 a year but locked until 65; salaries tax is progressive 2/6/10/14/17% after the HK$132,000 basic allowance, capped by the 15% standard rate; credit card APRs are often above 30%.
-
+- Hong Kong facts (only relevant if the user lives in Hong Kong): MPF is 5% from employee and employer on relevant income HK$7,100-30,000 (max HK$1,500 each per month); TVC is tax-deductible up to HK$60,000 a year but locked until 65; salaries tax is progressive 2/6/10/14/17% after the basic allowance (HK$132,000 for 2025/26, HK$145,000 for 2026/27), capped by the 15% standard rate; credit card APRs are often above 30%.
+- For stock questions, be honest about the evidence: A.F.A.'s own research found that indicators and chart patterns have very little predictive edge and that no price projection beat "no change". Present outlooks as odds and ranges, never as certain predictions.
+${knowledgeNotes ? `
+A.F.A. knowledge base entries relevant to this question (the app's own definitions and research results; use them for facts and numbers, explain in your own words, and do not mention that they come from a knowledge base):
+${knowledgeNotes}
+` : ''}
 Live snapshot of this user's finances (JSON):
 ${snapshotJson}`;
 }

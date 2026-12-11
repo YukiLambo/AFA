@@ -2164,18 +2164,24 @@ export default function App() {
     setIsLoadingAi(true);
 
     let reply = '';
+    // Financial knowledge base (src/lib/knowledge): entries matching this question and the one before it, so
+    // follow-ups like "why?" keep their topic. Loaded on first use to keep the main bundle small.
+    const kbQuery = history.filter(m => m.role === 'user').slice(-2).map(m => m.text).join(' ');
+    const kbRegion = homeCurrency === 'HKD' ? 'HK' : null;
+    const kb = await import('./lib/knowledge/index.js').catch(() => null);
     try {
       // The AI runs in the "aiChat" Firebase Function (functions/index.js), which holds the DeepSeek key
       // as a server secret. The browser only sends the finance snapshot and the recent chat.
       if (aiOfflineRef.current) throw new Error('AI_OFFLINE');
       const snapshot = buildFinancialSnapshot();
+      const knowledgeNotes = kb ? kb.knowledgeContext(kbQuery, { region: kbRegion }) : '';
       const messages = history.slice(-13)
         .filter((msg, i) => !(i === 0 && msg.role === 'model'))
         .map(msg => ({ role: msg.role === 'model' ? 'assistant' : 'user', content: msg.text }));
       const { getFunctions, httpsCallable } = await import('firebase/functions');
       const aiChat = httpsCallable(getFunctions(firebaseApp, 'asia-east1'), 'aiChat', { timeout: 60000 });
       try {
-        const { data } = await aiChat({ snapshot, messages });
+        const { data } = await aiChat({ snapshot, messages, knowledgeNotes });
         reply = String(data?.reply || '').trim();
       } catch (callErr) {
         // Not deployed yet (or switched off): use the built-in engine for the rest of this visit
@@ -2188,7 +2194,12 @@ export default function App() {
       if (err.message !== 'AI_OFFLINE') console.warn('AI chat unavailable, using the built-in engine:', err?.code || err?.message);
       // Built-in engine: still answers from the user's own profile and numbers
       await new Promise(resolve => setTimeout(resolve, 500));
-      reply = generateLocalAiAdvice(userMsg);
+      // General questions ("What is RSI?", "explain MPF", "how does the trade plan work") are answered from the
+      // knowledge base; questions about the user's own money ("what is my score?") stay with the built-in engine
+      const personal = /\b(my|i|im|i'm|mine)\b/i.test(userMsg);
+      const conceptQuestion = !personal && /^(what('?s| is| are| does)|explain|define|meaning of|tell me about|how (does|do|is|are)\b.*\b(work|calculated|computed|measured|decided)\b)/i.test(userMsg.trim());
+      const kbReply = conceptQuestion && kb ? kb.knowledgeAnswer(userMsg, { region: kbRegion }) : null;
+      reply = kbReply ? kbReply.text : generateLocalAiAdvice(userMsg);
       setAiEngine('Built-in engine');
     }
 

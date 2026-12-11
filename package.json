@@ -9,7 +9,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "knowledge:doc": "node scripts/build-knowledge-doc.mjs",
+    "knowledge:test": "node scripts/test-knowledge.mjs"
   },
   "dependencies": {
     "@ui-sdk/core": "^0.1.0-beta.13",

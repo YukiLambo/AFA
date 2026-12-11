@@ -13,6 +13,7 @@ import { sma, bollinger, annualVolatility, periodReturn, sharpe, maxDrawdown, lo
 // and a valuation calculator (P/E, earnings and cash-flow DCF, dividend discount, peer multiples). Educational only.
 
 import { PLAN_CALIB } from '../lib/horizonModel'; // calibrated trade-plan odds (research/calibration.mjs)
+import { analyzePriceAction, PA_STATES, PA_SETUP_NAMES, PA_EVIDENCE, paVerdict, setupEvidence } from '../lib/priceAction'; // book methods (research/price_action.mjs)
 
 // Sector presets for the valuation calculator (typical long-run assumptions, editable)
 const PRESETS = {
@@ -292,11 +293,20 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
   };
   // Short-term (2 weeks) and long-term (6 months) outlook from the real-market study (lib/horizonModel.js)
   const [horizon, setHorizon] = useState('short');
+  // Price action from the trading books (Miller's market structure, ICT levels, Hale's trend and volume checks)
+  const priceAction = useMemo(() => {
+    if (!analysis || !quote || !rows || rows.length < 120) return null;
+    const R = rows.slice();
+    const last = R[R.length - 1];
+    if (quote.price) R[R.length - 1] = { ...last, close: quote.price, high: Math.max(last.high, quote.price), low: Math.min(last.low, quote.price) };
+    return analyzePriceAction(R, { market: /\.HK$/.test(quote.symbol) ? 'HK' : 'US' })?.last || null;
+  }, [analysis, rows, quote]);
   const outlook = useMemo(() => (analysis && quote ? horizonOutlook({
     rows, price: quote.price,
     valScore: valuationScore(quote.price, fairRange),
-    severe: news.status === 'ok' && newsSummary.severe.length > 0
-  }) : null), [analysis, rows, quote, fairRange, newsSummary, news.status]);
+    severe: news.status === 'ok' && newsSummary.severe.length > 0,
+    priceAction
+  }) : null), [analysis, rows, quote, fairRange, newsSummary, news.status, priceAction]);
   useEffect(() => { const o = outlook && outlook[horizon]; setPlanLevels(o ? [o.stop, o.target, o.entry] : null); }, [outlook, horizon]);
   const cur = quote?.currency === 'USD' ? 'US$' : 'HK$';
   const mos = valuation.fair && price ? (valuation.fair - price) / valuation.fair : null;
@@ -743,6 +753,106 @@ export default function StockAnalysis({ initialSymbol = '0700.HK', fetchQuote, f
               </div>
             )}
           </div>
+
+          {/* Price action: the methods from the trading books, each labelled with what it was really followed by */}
+          {priceAction && (() => {
+            const pa = priceAction;
+            const p2 = (v) => `${cur}${fmt(v, v < 1 ? 3 : 2)}`;
+            const Ev = ({ v }) => {
+              if (!v) return <span className="text-slate-600">Not tested</span>;
+              if (!v.dir) return <span className="text-slate-500" title={evText(v)}>No reliable edge</span>;
+              return <span className={v.dir > 0 ? 'text-emerald-300' : 'text-rose-300'} title={`${v.agree} of 4 market/period tests agreed`}>{v.dir > 0 ? '▲' : '▼'} {evText(v).replace(' vs the index,', ' ·').replace(' often ahead of it', '')}</span>;
+            };
+            const trendTxt = (d) => (d > 0 ? 'Uptrend' : d < 0 ? 'Downtrend' : 'No clear trend');
+            const trendCls = (d) => (d > 0 ? 'text-emerald-300' : d < 0 ? 'text-rose-300' : 'text-slate-300');
+            const pdPct = pa.pd === null ? null : Math.round(pa.pd * 100);
+            const zoneTxt = pa.pd === null ? '—' : pa.pd < 0 ? 'Below the range' : pa.pd > 1 ? 'Above the range' : pa.pd < 0.5 ? `Discount (${pdPct}%)` : `Premium (${pdPct}%)`;
+            const ms = pa.bull.stage >= pa.bear.stage ? { ...pa.bull, dir: 1 } : { ...pa.bear, dir: -1 };
+            const msTxt = ms.stage === 0 ? 'No reversal forming' : `${ms.dir > 0 ? 'Bullish' : 'Bearish'} · step ${ms.stage} of 3`;
+            const shown = pa.states.filter(k => PA_STATES[k] && PA_STATES[k][1] !== 0 && !['structUp', 'structDown', 'weeklyUp', 'weeklyDown'].includes(k));
+            const st = pa.setup, se = setupEvidence(st);
+            const passed = [...new Set([...(PA_EVIDENCE.fdrPass.short || []), ...(PA_EVIDENCE.fdrPass.long || [])])].map(k => PA_STATES[k]?.[0]).filter(Boolean);
+            return (
+              <div className={card}>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <h4 className="text-sm font-bold text-white flex items-center gap-2"><Crosshair className="w-4 h-4 text-[#00f2fe]" /> Price action (trading-book methods)</h4>
+                  <span className="text-[10px] text-slate-500">Miller's market structure · ICT premium/discount, order blocks, gaps and liquidity · Hale's trend and volume checks</span>
+                </div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                  <div className="px-3 py-2.5 rounded-xl bg-[#0d1117] border border-slate-800"><div className={label}>Daily structure</div><div className={`text-sm font-bold mt-1 ${trendCls(pa.trend)}`}>{trendTxt(pa.trend)}</div><div className="text-[10px] text-slate-500 mt-0.5">Higher highs and lows, or lower ones</div></div>
+                  <div className="px-3 py-2.5 rounded-xl bg-[#0d1117] border border-slate-800"><div className={label}>Weekly trend</div><div className={`text-sm font-bold mt-1 ${trendCls(pa.weeklyTrend)}`}>{trendTxt(pa.weeklyTrend)}</div><div className="text-[10px] text-slate-500 mt-0.5">{pa.weeklyTrend && pa.weeklyTrend === pa.trend ? 'Agrees with the daily chart' : 'Timeframes not aligned'}</div></div>
+                  <div className="px-3 py-2.5 rounded-xl bg-[#0d1117] border border-slate-800"><div className={label}>Range position</div><div className="text-sm font-bold mt-1 text-white">{zoneTxt}</div><div className="text-[10px] text-slate-500 mt-0.5">{pa.range ? `Range ${p2(pa.range.low)}–${p2(pa.range.high)} · equilibrium ${p2(pa.range.eq)}` : 'No swing range yet'}</div></div>
+                  <div className="px-3 py-2.5 rounded-xl bg-[#0d1117] border border-slate-800"><div className={label}>3MS reversal</div><div className={`text-sm font-bold mt-1 ${ms.stage ? (ms.dir > 0 ? 'text-emerald-300' : 'text-rose-300') : 'text-slate-300'}`}>{msTxt}</div><div className="text-[10px] text-slate-500 mt-0.5">{ms.stage ? `Neckline ${p2(ms.neckline.price)}${ms.stage >= 2 ? ' (broken)' : ''}` : 'Needs: no new extreme, neckline break, second swing'}</div></div>
+                </div>
+
+                <div className={`mt-3 px-3 py-3 rounded-xl border ${st ? (st.dir > 0 ? 'border-emerald-500/30 bg-emerald-500/[0.05]' : 'border-rose-500/30 bg-rose-500/[0.05]') : 'border-slate-800 bg-[#0d1117]'}`}>
+                  <div className={label}>Book setup today</div>
+                  {st ? (
+                    <>
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
+                        <span className={`text-sm font-bold ${st.dir > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{PA_SETUP_NAMES[st.kind]} · {st.dir > 0 ? 'long' : 'short / avoid buying'}</span>
+                        <span className="text-[11px] font-mono text-slate-300">entry {p2(st.entry)} · stop {p2(st.stop)} · target {p2(st.target)} · reward:risk {st.rr.toFixed(1)}</span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 mt-1 leading-snug">{st.why}{st.costR >= 0.01 ? ` Trading costs take about ${(st.costR * 100).toFixed(0)}% of the amount at risk.` : ''}</p>
+                      {se && <p className="text-[11px] text-slate-400 mt-1 leading-snug">Traded this way on {PA_EVIDENCE.universe} ({PA_EVIDENCE.period}): {se.n} trades, target reached first in {se.win}% (it needs {se.breakeven}% to break even), average {se.avgR >= 0 ? '+' : ''}{se.avgR}R after costs. <span className={se.avgR > 0.15 && se.tR >= 2 ? 'text-emerald-300' : 'text-amber-200'}>{se.avgR > 0.15 && se.tR >= 2 ? 'A measurable edge.' : 'No proven edge: treat it as a way to plan risk, not a forecast.'}</span></p>}
+                    </>
+                  ) : <p className="text-[11px] text-slate-400 mt-1">No setup meets the books' rules today. A setup needs a confirmed Miller reversal, an ICT order block or gap retest in line with the weekly trend, or a liquidity sweep, with at least 1:2 reward to risk. The books' advice is to wait rather than force a trade.</p>}
+                </div>
+
+                <div className="mt-4">
+                  <div className={label}>Signals active today</div>
+                  {shown.length === 0 ? <p className="text-[11px] text-slate-500 mt-1.5">None of the {Object.keys(PA_STATES).length} price-action signals is active.</p> : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 mt-2">
+                      {shown.map(k => {
+                        const [name, taught, idea] = PA_STATES[k];
+                        return (
+                          <div key={k} className="px-3 py-2.5 rounded-xl bg-[#0d1117] border border-slate-800">
+                            <div className="flex items-center justify-between gap-2"><span className="text-xs font-bold text-white">{name}</span><span className={`text-[10px] font-mono ${taught > 0 ? 'text-emerald-300/80' : 'text-rose-300/80'}`}>{taught > 0 ? 'bullish' : 'bearish'} in the books</span></div>
+                            <p className="text-[10px] text-slate-500 mt-1 leading-snug">{idea}</p>
+                            <div className="mt-1.5 text-[10px] font-mono space-y-0.5">
+                              <div className="flex justify-between gap-2"><span className="text-slate-500">2 weeks</span><Ev v={paVerdict(k, 'short')} /></div>
+                              <div className="flex justify-between gap-2"><span className="text-slate-500">6 months</span><Ev v={paVerdict(k, 'long')} /></div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 text-[11px]">
+                  <div>
+                    <div className={label}>Key support / resistance zones</div>
+                    <ul className="mt-1.5 space-y-1">
+                      {pa.zones.length ? [...pa.zones].sort((x, y) => y.mid - x.mid).map((z, i) => <li key={i} className="flex justify-between gap-2"><span className={z.lo <= pa.price && z.hi >= pa.price ? 'text-amber-200' : z.mid < pa.price ? 'text-emerald-300/90' : 'text-rose-300/90'}>{z.lo <= pa.price && z.hi >= pa.price ? 'Price inside' : z.mid < pa.price ? 'Support' : 'Resistance'} {p2(z.lo)}{z.hi > z.lo ? `–${fmt(z.hi, z.hi < 1 ? 3 : 2)}` : ''}</span><span className="text-slate-500 font-mono">{z.touches} touches{z.weekly ? ' · weekly' : ''}</span></li>) : <li className="text-slate-500">None nearby</li>}
+                    </ul>
+                  </div>
+                  <div>
+                    <div className={label}>Order blocks and fair value gaps</div>
+                    <ul className="mt-1.5 space-y-1">
+                      {pa.orderBlocks.map((b, i) => <li key={`ob${i}`} className={b.dir > 0 ? 'text-emerald-300/90' : 'text-rose-300/90'}>{b.dir > 0 ? 'Bullish' : 'Bearish'} order block {p2(b.low)}–{fmt(b.high)} <span className="text-slate-500">({b.date})</span></li>)}
+                      {pa.fvgs.map((g, i) => <li key={`fv${i}`} className={g.dir > 0 ? 'text-emerald-300/90' : 'text-rose-300/90'}>{g.dir > 0 ? 'Up' : 'Down'} gap {p2(g.bottom)}–{fmt(g.top)} <span className="text-slate-500">({g.date}{g.touched ? ', retested' : ''})</span></li>)}
+                      {!pa.orderBlocks.length && !pa.fvgs.length && <li className="text-slate-500">None open in the last 60 sessions</li>}
+                    </ul>
+                  </div>
+                  <div>
+                    <div className={label}>Liquidity (old highs and lows)</div>
+                    <ul className="mt-1.5 space-y-1">
+                      {pa.liquidity.above.map((l, i) => <li key={`a${i}`} className="text-slate-300">Above: {p2(l.price)} <span className="text-slate-500">({l.date})</span></li>)}
+                      {pa.liquidity.below.map((l, i) => <li key={`b${i}`} className="text-slate-300">Below: {p2(l.price)} <span className="text-slate-500">({l.date})</span></li>)}
+                      {pa.range?.oteLong && pa.pd >= 0 && pa.pd <= 1 && <li className="text-slate-400">Long entry zone (62–79% pullback): {p2(pa.range.oteLong[0])}–{fmt(pa.range.oteLong[1])}</li>}
+                      {pa.range?.oteShort && pa.pd >= 0 && pa.pd <= 1 && <li className="text-slate-400">Short entry zone (62–79% bounce): {p2(pa.range.oteShort[0])}–{fmt(pa.range.oteShort[1])}</li>}
+                    </ul>
+                  </div>
+                </div>
+
+                <p className="text-[10px] text-slate-500 mt-4 leading-snug">
+                  Summarised from Frank Miller's <i>Secrets on Reversal Trading</i>, ICT mentorship notes and Brian Hale's <i>The Only Technical Analysis Book You Will Ever Need</i>, applied to daily and weekly bars. Tested on {PA_EVIDENCE.universe}, {PA_EVIDENCE.period}, against the index: {passed.length ? `only ${passed.join(', ')} passed the false-discovery test, so only ${passed.length === 1 ? 'it feeds' : 'they feed'} the outlook above` : 'no signal passed the false-discovery test, so none feeds the outlook'}. Liquidity-sweep trades lost money after costs (average {PA_EVIDENCE.setups['sweep+']?.avgR}R long).
+                </p>
+              </div>
+            );
+          })()}
 
           {/* Indicators and patterns: current reading and what that reading was actually followed by */}
           {outlook && (() => {
