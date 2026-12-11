@@ -398,7 +398,7 @@ const CATEGORY_COLORS = {
   'Freelance': '#38bdf8',
   'Interest': '#93c5fd',
   'Gift': '#f9a8d4',
-  'Investment': '#00f2fe',
+  'Investment': '#31b4ab',
   'Utilities': '#8b5cf6',
   'Other': '#94a3b8',
   // Added with the new recorder
@@ -432,14 +432,14 @@ const CATEGORY_COLORS = {
 
 // Palette for charts whose items are not categories (payment methods, asset classes...)
 // Dashboard blocks that get the liquid-glass treatment
-const GLASS_PANEL_SELECTOR = '.afa-content [class~="bg-[#161b22]"]:not(.absolute):not(.fixed)';
+const GLASS_PANEL_SELECTOR = '.afa-content [class~="bg-[#1f2021]"]:not(.absolute):not(.fixed)';
 
 const ALLOCATION_COLORS = {
-  'Stocks': '#00f2fe', 'Funds': '#38bdf8', 'Crypto': '#f7931a', 'Bonds': '#a78bfa', 'Cash & Deposits': '#34d399',
+  'Stocks': '#31b4ab', 'Funds': '#38bdf8', 'Crypto': '#f7931a', 'Bonds': '#a78bfa', 'Cash & Deposits': '#34d399',
   'Gold': '#facc15', 'Property': '#fb7185', 'Insurance, MPF & Other': '#94a3b8', 'Warrants & CBBCs': '#f43f5e'
 };
 
-const CHART_PALETTE = ['#00f2fe', '#8b5cf6', '#ff4fd8', '#2dd4bf', '#ffd166', '#4f8cff', '#ff6b8b', '#a3e635', '#c084fc', '#38bdf8'];
+const CHART_PALETTE = ['#31b4ab', '#8b5cf6', '#ff4fd8', '#2dd4bf', '#ffd166', '#4f8cff', '#ff6b8b', '#a3e635', '#c084fc', '#38bdf8'];
 const colorFor = (name, index) => CATEGORY_COLORS[name] || CHART_PALETTE[index % CHART_PALETTE.length];
 
 // Flat bar fills (no glow): url(#afaBar0) ... url(#afaBar9), plus the portfolio bars.
@@ -453,8 +453,8 @@ const CHART_GRADIENT_DEFS = (
       </linearGradient>
     ))}
     <linearGradient id="afaBarPortfolio" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stopColor="#00f2fe" stopOpacity={0.95} />
-      <stop offset="100%" stopColor="#00f2fe" stopOpacity={0.95} />
+      <stop offset="0%" stopColor="#31b4ab" stopOpacity={0.95} />
+      <stop offset="100%" stopColor="#31b4ab" stopOpacity={0.95} />
     </linearGradient>
   </defs>
 );
@@ -516,8 +516,8 @@ const AppIcon = ({ className = "w-9 h-9", animateStroke = false }) => (
     `}</style>
     <defs>
       <linearGradient id="iconGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
-        <stop offset="0%" stopColor="#00f2fe" />
-        <stop offset="100%" stopColor="#4facfe" />
+        <stop offset="0%" stopColor="#31b4ab" />
+        <stop offset="100%" stopColor="#31b4ab" />
       </linearGradient>
       <filter id="glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">
         <feGaussianBlur stdDeviation="5" result="blur" />
@@ -538,8 +538,8 @@ const AppIcon = ({ className = "w-9 h-9", animateStroke = false }) => (
     <path className="right-leg" d="M 50 25 L 72 72" stroke="url(#iconGrad)" strokeWidth="10" strokeLinecap="round" />
     
     <circle className="cyber-node" cx="50" cy="25" r="7" fill="#ffffff" style={{ animationDelay: '0.8s', transformOrigin: '50px 25px' }} />
-    <circle className="cyber-node" cx="28" cy="72" r="5.5" fill="#00f2fe" style={{ animationDelay: '1.0s', transformOrigin: '28px 72px' }} />
-    <circle className="cyber-node" cx="72" cy="72" r="5.5" fill="#00f2fe" style={{ animationDelay: '1.2s', transformOrigin: '72px 72px' }} />
+    <circle className="cyber-node" cx="28" cy="72" r="5.5" fill="#31b4ab" style={{ animationDelay: '1.0s', transformOrigin: '28px 72px' }} />
+    <circle className="cyber-node" cx="72" cy="72" r="5.5" fill="#31b4ab" style={{ animationDelay: '1.2s', transformOrigin: '72px 72px' }} />
   </svg>
 );
 
@@ -1709,7 +1709,7 @@ export default function App() {
       name,
       value,
       percentage: totalSpent > 0 ? ((value / totalSpent) * 100).toFixed(1) : 0,
-      fill: CATEGORY_COLORS[name] || '#00f2fe'
+      fill: CATEGORY_COLORS[name] || '#31b4ab'
     })).sort((a, b) => b.value - a.value);
   }, [transactions]);
 
@@ -1734,14 +1734,14 @@ export default function App() {
           <title>A.F.A. Comprehensive Financial & Anomaly Audit Report</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 40px; color: #0f172a; line-height: 1.5; background: #ffffff; }
-            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #00f2fe; padding-bottom: 12px; margin-bottom: 24px; }
+            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #31b4ab; padding-bottom: 12px; margin-bottom: 24px; }
             .logo { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #0f172a; }
             .subtitle { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; }
             .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
             .meta-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
             .meta-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #64748b; }
             .meta-val { font-size: 18px; font-weight: 800; color: #0284c7; margin-top: 4px; }
-            .section-title { font-size: 14px; font-weight: 800; text-transform: uppercase; border-left: 4px solid #00f2fe; padding-left: 8px; margin: 24px 0 12px 0; color: #0f172a; }
+            .section-title { font-size: 14px; font-weight: 800; text-transform: uppercase; border-left: 4px solid #31b4ab; padding-left: 8px; margin: 24px 0 12px 0; color: #0f172a; }
             table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
             th { background: #f1f5f9; text-align: left; padding: 8px; font-size: 10px; text-transform: uppercase; color: #475569; }
             .alert-box { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 12px; margin-bottom: 12px; font-size: 12px; color: #991b1b; }
@@ -1849,7 +1849,7 @@ export default function App() {
       const val = item.shares * item.currentPrice * rate;
       data[item.category] = (data[item.category] || 0) + val;
     });
-    return Object.entries(data).map(([name, value]) => ({ name, value, fill: CATEGORY_COLORS[name] || '#00f2fe' }));
+    return Object.entries(data).map(([name, value]) => ({ name, value, fill: CATEGORY_COLORS[name] || '#31b4ab' }));
   }, [portfolio, money]);
 
   // Real closing prices (see portfolioHistory effect); today's bar always equals the live valuation
@@ -2314,12 +2314,12 @@ export default function App() {
 
   return (
     <MoneyContext.Provider value={money}>
-    <div className={`flex h-screen bg-[#0d1117] text-slate-100 font-sans selection:bg-[#00f2fe]/30 selection:text-cyan-300 overflow-hidden ${fx.enabled ? 'afa-fx' : ''}`}>
+    <div className={`flex h-screen bg-[#141516] text-zinc-100 font-sans selection:bg-[#31b4ab]/30 selection:text-teal-300 overflow-hidden ${fx.enabled ? 'afa-fx' : ''}`}>
       
       <style>{`
         @keyframes fadeUpStagger {
-          0% { opacity: 0; transform: translateY(30px) scale(0.95); text-shadow: 0 0 0 rgba(0, 242, 254, 0); }
-          100% { opacity: 1; transform: translateY(0) scale(1); text-shadow: 0 0 25px rgba(0, 242, 254, 0.8); }
+          0% { opacity: 0; transform: translateY(30px) scale(0.95); text-shadow: 0 0 0 rgba(49, 180, 171, 0); }
+          100% { opacity: 1; transform: translateY(0) scale(1); text-shadow: 0 0 25px rgba(49, 180, 171, 0.8); }
         }
         @keyframes slideInRight {
           0% { opacity: 0; transform: translateX(40px) scale(0.98); filter: blur(8px); }
@@ -2332,36 +2332,30 @@ export default function App() {
         .anim-slide-in { animation: slideInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .dashboard-enter { animation: dashboardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         
+        /* Panels and fields use Master UI's Obsidian material (src/styles/app.tailwind.css) */
         .glass-panel {
-          background: rgba(22, 27, 34, 0.85);
-          backdrop-filter: blur(40px);
-          -webkit-backdrop-filter: blur(40px);
-          border: 1px solid rgba(255, 255, 255, 0.07);
-          box-shadow: 0 16px 32px 0 rgba(0, 0, 0, 0.6);
+          background: linear-gradient(180deg, var(--color-surface-raised), var(--color-surface-raised-low)) var(--color-surface-raised-low);
+          box-shadow: var(--shadow-lifted);
         }
-        
-        .glass-input {
-          background: rgba(13, 17, 23, 0.8);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          transition: all 0.3s ease;
+        /* selects keep the class: same inset face as Master UI's .input */
+        select.glass-input {
+          background-color: var(--color-surface-inset);
+          border: 0;
+          box-shadow: var(--shadow-pressed);
+          transition: box-shadow .15s ease;
         }
-        .glass-input:focus {
-          border-color: #00f2fe;
-          background: rgba(13, 17, 23, 1);
-          box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
-          outline: none;
-        }
+        select.glass-input:focus { outline: 2px solid var(--color-focus); outline-offset: 1px; }
         /* Liquid effects mode: let the animated backdrop show through */
-        .afa-fx .afa-login-card { background: rgba(22, 27, 34, 0.35); }
-        .afa-fx .afa-content [class~="bg-[#161b22]"]:not(.absolute):not(.fixed) {
-          background-color: rgba(22, 27, 34, 0.8);
+        .afa-fx .afa-login-card { background: rgba(31, 32, 33, 0.35); }
+        .afa-fx .afa-content [class~="bg-[#1f2021]"]:not(.absolute):not(.fixed) {
+          background-color: rgba(31, 32, 33, 0.8);
           box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -14px rgba(0, 0, 0, 0.7);
         }
         /* Liquid glass blocks: the WebGL layer paints the refraction underneath, CSS adds edge light */
-        .afa-glass-on .afa-fx .afa-content [class~="bg-[#161b22]"]:not(.absolute):not(.fixed) {
-          background: linear-gradient(140deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.012) 42%, rgba(0, 242, 254, 0.035));
+        .afa-glass-on .afa-fx .afa-content [class~="bg-[#1f2021]"]:not(.absolute):not(.fixed) {
+          background: linear-gradient(140deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.012) 42%, rgba(49, 180, 171, 0.035));
           border-color: rgba(160, 225, 255, 0.18) !important;
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(0, 242, 254, 0.04), 0 22px 44px -20px rgba(0, 0, 0, 0.75);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(49, 180, 171, 0.04), 0 22px 44px -20px rgba(0, 0, 0, 0.75);
         }
         /* Phones: room for the bottom tab bar, compact KPI tiles */
         @media (max-width: 767px) {
@@ -2394,7 +2388,7 @@ export default function App() {
       {user && !showSplash && <LiquidGlassLayer selector={GLASS_PANEL_SELECTOR} clipSelector=".afa-content" />}
 
       {/* Ambient Lights */}
-      <div className="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#00f2fe]/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+      <div className="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#31b4ab]/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
       {/* OPENING SCREEN: the 3D glass logo, then log in. The marketing pages are on the website (src/Site.jsx). */}
       {showSplash && <AppSplash onEnter={() => setShowSplash(false)} />}
@@ -2412,7 +2406,7 @@ export default function App() {
             
             <div className="glass-panel afa-login-card rounded-3xl p-6 sm:p-8 w-full relative overflow-hidden isolate">
               <LiquidGlass radius={24} options={{ shade: 0.45 }} />
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-linear-to-r from-transparent via-[#00f2fe] to-transparent opacity-60"></div>
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-linear-to-r from-transparent via-[#31b4ab] to-transparent opacity-60"></div>
 
               {authError && (
                 <div className="bg-rose-500/10 border border-rose-500/30 text-rose-400 p-3 rounded-xl text-xs mb-4 text-center">
@@ -2423,26 +2417,26 @@ export default function App() {
               {authMode === 'login' && (
                 <div className="space-y-5 anim-slide-in">
                   <div className="text-center mb-6">
-                    <h2 className="text-2xl font-black text-white tracking-wider">Welcome Back</h2>
-                    <p className="text-[11px] text-cyan-300/90 mt-2 font-mono tracking-wide leading-relaxed px-3 italic">
+                    <h2 className="text-2xl font-semibold text-white tracking-wider">Welcome Back</h2>
+                    <p className="text-[11px] text-teal-300/90 mt-2 font-mono tracking-wide leading-relaxed px-3 italic">
                       {loginQuote || "“An investment in knowledge pays the best interest.” — Benjamin Franklin"}
                     </p>
                   </div>
                   <form onSubmit={handleLogin} className="space-y-4">
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Email</label>
-                      <input type="email" required value={userProfile.email || ''} onChange={e => setUserProfile({...userProfile, email: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" placeholder="Enter your email" />
+                      <label className="block text-[11px] text-teal-300 mb-1.5">Email</label>
+                      <input type="email" required value={userProfile.email || ''} onChange={e => setUserProfile({...userProfile, email: e.target.value})} className="input w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" placeholder="Enter your email" />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Password</label>
-                      <input type="password" required value={userProfile.password || ''} onChange={e => setUserProfile({...userProfile, password: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" placeholder="••••••••" />
+                      <label className="block text-[11px] text-teal-300 mb-1.5">Password</label>
+                      <input type="password" required value={userProfile.password || ''} onChange={e => setUserProfile({...userProfile, password: e.target.value})} className="input w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" placeholder="••••••••" />
                     </div>
-                    <button type="submit" disabled={authActionLoading} className="w-full py-4 mt-2 bg-linear-to-r from-[#00f2fe] to-[#4facfe] hover:from-cyan-400 hover:to-blue-500 text-[#0a0a0a] rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(0,242,254,0.3)] disabled:opacity-50">
+                    <button type="submit" disabled={authActionLoading} className="btn btn-brand w-full py-4 mt-2 rounded-xl text-xs font-semibold disabled:opacity-50">
                       {authActionLoading ? 'Signing in…' : 'Sign in'}
                     </button>
                   </form>
-                  <p className="text-center text-xs text-slate-400 mt-5">
-                    New to A.F.A.? <button onClick={() => { setAuthMode('register'); setOnboardingStep(1); setAuthError(''); }} className="text-[#00f2fe] font-bold">Create an account</button>
+                  <p className="text-center text-xs text-zinc-400 mt-5">
+                    New to A.F.A.? <button onClick={() => { setAuthMode('register'); setOnboardingStep(1); setAuthError(''); }} className="text-[#31b4ab] font-bold">Create an account</button>
                   </p>
                 </div>
               )}
@@ -2450,31 +2444,31 @@ export default function App() {
               {authMode === 'register' && (
                 <div>
                   <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-sm font-bold text-white tracking-widest uppercase">Create your account</h2>
-                    <span className="text-[10px] font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-1 rounded-full">Step {onboardingStep}/5</span>
+                    <h2 className="text-sm font-bold text-white">Create your account</h2>
+                    <span className="text-[10px] font-mono text-teal-300 bg-teal-500/10 border border-teal-500/20 px-2.5 py-1 rounded-full">Step {onboardingStep}/5</span>
                   </div>
 
                   {onboardingStep === 1 && (
                     <div className="space-y-5 anim-slide-in">
                       <div>
-                        <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Full Name</label>
-                        <input type="text" placeholder="e.g. Chloe Chan" value={userProfile.name || ''} onChange={e => setUserProfile({...userProfile, name: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" />
+                        <label className="block text-[11px] text-teal-300 mb-1.5">Full Name</label>
+                        <input type="text" placeholder="e.g. Chloe Chan" value={userProfile.name || ''} onChange={e => setUserProfile({...userProfile, name: e.target.value})} className="input w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" />
                       </div>
-                      <button disabled={!userProfile.name} onClick={() => setOnboardingStep(2)} className="w-full py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase tracking-widest">Next</button>
+                      <button disabled={!userProfile.name} onClick={() => setOnboardingStep(2)} className="btn btn-brand w-full py-4 rounded-xl text-xs font-semibold">Next</button>
                     </div>
                   )}
 
                   {onboardingStep === 2 && (
                     <div className="space-y-4 anim-slide-in">
                       <div>
-                        <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Email Address</label>
-                        <input type="email" placeholder="you@example.com" value={userProfile.email || ''} onChange={e => setUserProfile({...userProfile, email: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white mb-4" />
-                        <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Password (6+ characters)</label>
-                        <input type="password" placeholder="Min 6 characters" value={userProfile.password || ''} onChange={e => setUserProfile({...userProfile, password: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" />
+                        <label className="block text-[11px] text-teal-300 mb-1.5">Email Address</label>
+                        <input type="email" placeholder="you@example.com" value={userProfile.email || ''} onChange={e => setUserProfile({...userProfile, email: e.target.value})} className="input w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white mb-4" />
+                        <label className="block text-[11px] text-teal-300 mb-1.5">Password (6+ characters)</label>
+                        <input type="password" placeholder="Min 6 characters" value={userProfile.password || ''} onChange={e => setUserProfile({...userProfile, password: e.target.value})} className="input w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" />
                       </div>
                       <div className="flex gap-3 pt-2">
-                        <button onClick={() => setOnboardingStep(1)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.email || (userProfile.password || '').length < 6} onClick={() => setOnboardingStep(3)} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
+                        <button onClick={() => setOnboardingStep(1)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-zinc-300">Back</button>
+                        <button disabled={!userProfile.email || (userProfile.password || '').length < 6} onClick={() => setOnboardingStep(3)} className="w-2/3 py-4 bg-[#31b4ab] hover:bg-[#45c2b9] text-[#0a0a0a] rounded-xl text-xs font-semibold">Next</button>
                       </div>
                     </div>
                   )}
@@ -2482,8 +2476,8 @@ export default function App() {
                   {onboardingStep === 3 && (
                     <div className="space-y-4 anim-slide-in">
                       <div>
-                        <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Your main goal</label>
-                        <select value={userProfile.goal || ''} onChange={e => setUserProfile({...userProfile, goal: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white [&>option]:bg-slate-900">
+                        <label className="block text-[11px] text-teal-300 mb-1.5">Your main goal</label>
+                        <select value={userProfile.goal || ''} onChange={e => setUserProfile({...userProfile, goal: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white [&>option]:bg-zinc-900">
                           <option value="">Choose a goal</option>
                           <option value="Property Down Payment">Property Down Payment</option>
                           <option value="Early Retirement (FIRE)">Early Retirement (FIRE)</option>
@@ -2492,15 +2486,15 @@ export default function App() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Your currency</label>
-                        <select value={homeCurrency} onChange={e => handleChangeCurrency(e.target.value)} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white [&>option]:bg-slate-900">
+                        <label className="block text-[11px] text-teal-300 mb-1.5">Your currency</label>
+                        <select value={homeCurrency} onChange={e => handleChangeCurrency(e.target.value)} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white [&>option]:bg-zinc-900">
                           {CURRENCIES.map(c => <option key={c.code} value={c.code}>{c.code} · {c.name}</option>)}
                         </select>
-                        <p className="text-[10px] text-slate-500 mt-1.5">Budgets and totals are shown in this currency. You can change it later in your profile.</p>
+                        <p className="text-[10px] text-zinc-500 mt-1.5">Budgets and totals are shown in this currency. You can change it later in your profile.</p>
                       </div>
                       <div className="flex gap-3 pt-2">
-                        <button onClick={() => setOnboardingStep(2)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.goal} onClick={() => setOnboardingStep(4)} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
+                        <button onClick={() => setOnboardingStep(2)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-zinc-300">Back</button>
+                        <button disabled={!userProfile.goal} onClick={() => setOnboardingStep(4)} className="btn btn-brand w-2/3 py-4 rounded-xl text-xs font-semibold">Next</button>
                       </div>
                     </div>
                   )}
@@ -2508,29 +2502,29 @@ export default function App() {
                   {onboardingStep === 4 && (
                     <div className="space-y-4 anim-slide-in">
                       <div>
-                        <label className="block text-[10px] font-mono uppercase tracking-widest text-cyan-300 mb-1.5">Target amount ({homeCurrency})</label>
-                        <input type="number" placeholder={`e.g. ${niceAmount(toHome(500000, 'HKD'))}`} value={userProfile.targetAmount || ''} onChange={e => setUserProfile({...userProfile, targetAmount: e.target.value})} className="w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" />
+                        <label className="block text-[11px] text-teal-300 mb-1.5">Target amount ({homeCurrency})</label>
+                        <input type="number" placeholder={`e.g. ${niceAmount(toHome(500000, 'HKD'))}`} value={userProfile.targetAmount || ''} onChange={e => setUserProfile({...userProfile, targetAmount: e.target.value})} className="input w-full px-4 py-3.5 glass-input rounded-xl text-sm text-white" />
                       </div>
                       <div className="flex gap-3 pt-2">
-                        <button onClick={() => setOnboardingStep(3)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.targetAmount} onClick={() => setOnboardingStep(5)} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">Next</button>
+                        <button onClick={() => setOnboardingStep(3)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-zinc-300">Back</button>
+                        <button disabled={!userProfile.targetAmount} onClick={() => setOnboardingStep(5)} className="btn btn-brand w-2/3 py-4 rounded-xl text-xs font-semibold">Next</button>
                       </div>
                     </div>
                   )}
 
                   {onboardingStep === 5 && (
                     <div className="space-y-4 anim-slide-in">
-                      <p className="text-xs text-slate-300">How much can your investments rise and fall before you worry?</p>
+                      <p className="text-xs text-zinc-300">How much can your investments rise and fall before you worry?</p>
                       <div className="space-y-2.5">
                         {['Conservative (Bonds & DIS)', 'Moderate (Balanced Tech & Value)', 'Aggressive (High-Beta Equities)'].map(risk => (
-                          <button key={risk} onClick={() => setUserProfile({...userProfile, riskTolerance: risk})} className={`w-full p-3.5 rounded-xl border text-left text-xs font-medium ${userProfile.riskTolerance === risk ? 'bg-cyan-500/20 border-[#00f2fe] text-cyan-300' : 'bg-black/20 border-white/10 text-slate-300'}`}>
+                          <button key={risk} onClick={() => setUserProfile({...userProfile, riskTolerance: risk})} className={`w-full p-3.5 rounded-xl border text-left text-xs font-medium ${userProfile.riskTolerance === risk ? 'bg-teal-500/20 border-[#31b4ab] text-teal-300' : 'bg-black/20 border-white/10 text-zinc-300'}`}>
                             {risk}
                           </button>
                         ))}
                       </div>
                       <div className="flex gap-3 pt-4">
-                        <button onClick={() => setOnboardingStep(4)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-slate-300">Back</button>
-                        <button disabled={!userProfile.riskTolerance || authActionLoading} onClick={handleRegister} className="w-2/3 py-4 bg-linear-to-r from-[#00f2fe] to-[#4facfe] text-[#0a0a0a] rounded-xl text-xs font-black uppercase">
+                        <button onClick={() => setOnboardingStep(4)} className="w-1/3 bg-white/5 py-4 rounded-xl text-xs text-zinc-300">Back</button>
+                        <button disabled={!userProfile.riskTolerance || authActionLoading} onClick={handleRegister} className="btn btn-brand w-2/3 py-4 rounded-xl text-xs font-semibold">
                           {authActionLoading ? 'Setting up…' : 'Start using A.F.A.'}
                         </button>
                       </div>
@@ -2545,38 +2539,38 @@ export default function App() {
 
       {/* SIDEBAR NAVIGATION (Desktop) */}
       {user && !showSplash && (
-        <aside className={`w-60 ${fx.enabled ? 'bg-[#161b22]/30' : 'bg-[#161b22]'} border-r border-slate-800/80 flex-col z-40 hidden md:flex shrink-0 shadow-xl relative isolate`}>
+        <aside className={`w-60 ${fx.enabled ? 'bg-[#1f2021]/30' : 'bg-[#1f2021]'} border-r border-zinc-800/80 flex-col z-40 hidden md:flex shrink-0 shadow-xl relative isolate`}>
           <LiquidGlass radius={0} options={{ tintOpacity: 0.08, highlight: 0.08, shade: 0.3 }} />
-          <div className="p-4 px-5 border-b border-slate-800/50">
+          <div className="p-4 px-5 border-b border-zinc-800/50">
              <div className="flex items-center gap-3">
                 <LiquidLogo size={32}>
                   <AppIcon className="w-8 h-8 shrink-0" />
                 </LiquidLogo>
                 <div className="flex flex-col min-w-0">
-                   <h1 translate="no" className="notranslate text-lg font-black tracking-wider text-white leading-none">A.F.A.</h1>
-                   <p className="text-[10px] text-cyan-400/80 font-medium tracking-tight uppercase mt-1.5 whitespace-nowrap leading-none">Automated Financial Assistant</p>
+                   <h1 translate="no" className="notranslate text-lg font-semibold tracking-wider text-white leading-none">A.F.A.</h1>
+                   <p className="text-[11px] text-teal-400/80 font-medium tracking-tight mt-1.5 whitespace-nowrap leading-none">Automated Financial Assistant</p>
                 </div>
              </div>
           </div>
 
-          <div onClick={() => setShowProfileModal(true)} className="p-3 flex items-center gap-2.5 mx-3 mt-4 bg-[#0d1117] rounded-xl border border-slate-800/80 cursor-pointer hover:border-[#00f2fe]/40 transition-all group">
+          <div onClick={() => setShowProfileModal(true)} className="p-3 flex items-center gap-2.5 mx-3 mt-4 bg-[#141516] rounded-xl border border-zinc-800/80 cursor-pointer hover:border-[#31b4ab]/40 transition-all group">
              {userProfile.profilePic ? (
-               <img src={userProfile.profilePic} alt="Avatar" className="w-8 h-8 rounded-full object-cover border border-slate-700" />
+               <img src={userProfile.profilePic} alt="Avatar" className="w-8 h-8 rounded-full object-cover border border-zinc-700" />
              ) : (
-               <div className="w-8 h-8 rounded-full bg-linear-to-tr from-[#00f2fe] to-blue-600 flex items-center justify-center text-[#0d1117] font-bold text-xs">
+               <div className="w-8 h-8 rounded-full bg-linear-to-tr from-[#31b4ab] to-blue-600 flex items-center justify-center text-[#141516] font-bold text-xs">
                   {(userProfile.name || user.email).charAt(0).toUpperCase()}
                </div>
              )}
              <div className="overflow-hidden flex-1">
-                <p className="text-xs font-bold text-white truncate group-hover:text-[#00f2fe] transition-colors">{userProfile.name || 'User'}</p>
-                <p className="text-[10px] text-slate-500 truncate">{user.email}</p>
+                <p className="text-xs font-bold text-white truncate group-hover:text-[#31b4ab] transition-colors">{userProfile.name || 'User'}</p>
+                <p className="text-[10px] text-zinc-500 truncate">{user.email}</p>
              </div>
           </div>
 
           <div className="flex-1 px-3 py-4 space-y-6 overflow-y-auto no-scrollbar text-xs font-medium">
             
             <div className="space-y-1">
-              <p className="px-3 text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Main Menu</p>
+              <p className="px-3 text-[11px] text-zinc-500 mb-2">Main Menu</p>
               {[
                 { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
                 { id: 'report', label: 'Analytics', icon: ShieldAlert },
@@ -2591,11 +2585,11 @@ export default function App() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`w-full flex items-center space-x-3 py-2.5 px-3 rounded-xl transition-all cursor-pointer ${
                       isActive 
-                        ? 'bg-[#00f2fe]/10 text-[#00f2fe] font-bold' 
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                        ? 'bg-[#31b4ab]/10 text-[#31b4ab] font-bold' 
+                        : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/5'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#00f2fe]' : 'text-slate-500'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#31b4ab]' : 'text-zinc-500'}`} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -2603,7 +2597,7 @@ export default function App() {
             </div>
 
             <div className="space-y-1">
-              <p className="px-3 text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">Planning & Tools</p>
+              <p className="px-3 text-[11px] text-zinc-500 mb-2">Planning & Tools</p>
               {[
                 { id: 'simulator', label: 'Wealth Planner', icon: Sliders },
                 { id: 'debt', label: 'Debt Health', icon: CreditCard },
@@ -2618,11 +2612,11 @@ export default function App() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`w-full flex items-center space-x-3 py-2.5 px-3 rounded-xl transition-all cursor-pointer ${
                       isActive 
-                        ? 'bg-[#00f2fe]/10 text-[#00f2fe] font-bold' 
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                        ? 'bg-[#31b4ab]/10 text-[#31b4ab] font-bold' 
+                        : 'text-zinc-400 hover:text-zinc-200 hover:bg-white/5'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#00f2fe]' : 'text-slate-500'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#31b4ab]' : 'text-zinc-500'}`} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -2635,7 +2629,7 @@ export default function App() {
 
       {/* MAIN CONTENT WRAPPER */}
       {user && !showSplash && (
-        <div className={`afa-content flex-1 flex flex-col relative h-full overflow-y-auto overflow-x-hidden dashboard-enter ${fx.enabled ? 'bg-transparent' : 'bg-[#0d1117]'}`}>
+        <div className={`afa-content flex-1 flex flex-col relative h-full overflow-y-auto overflow-x-hidden dashboard-enter ${fx.enabled ? 'bg-transparent' : 'bg-[#141516]'}`}>
           
           {/* Phones: compact top bar with side drawer */}
           <MobileStyles />
@@ -2645,7 +2639,7 @@ export default function App() {
           />
 
           {/* HEADER (Main Content Area) */}
-          <header className={`afa-desk-head sticky top-0 z-30 ${fx.enabled ? 'bg-[#0d1117]/80' : 'bg-[#161b22]/90'} backdrop-blur-xl border-b border-slate-800/80 flex items-center justify-between px-6 py-3.5 shadow-xs`}>
+          <header className={`afa-desk-head sticky top-0 z-30 ${fx.enabled ? 'bg-[#141516]/80' : 'bg-[#1f2021]/90'} backdrop-blur-xl border-b border-zinc-800/80 flex items-center justify-between px-6 py-3.5 shadow-xs`}>
              <div className="flex items-center gap-4">
                 <h2 className="text-base font-bold text-white tracking-wide">
                   {activeTab === 'dashboard' ? 'Dashboard' : 
@@ -2662,7 +2656,7 @@ export default function App() {
              <div className="flex items-center gap-4">
                 {/* LIVE SEARCH BAR WITH POP-OVER RESULT PANEL */}
                 <div className="hidden sm:flex relative">
-                   <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                   <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
                    <input 
                      type="text" 
                      value={globalSearch || ''}
@@ -2672,12 +2666,12 @@ export default function App() {
                      }}
                      onFocus={() => setShowSearchDropdown(true)}
                      placeholder="Search any stock (AAPL, 0700, Tencent), pages, records..." 
-                     className="bg-[#0d1117] border border-slate-800 rounded-full pl-9 pr-8 py-1.5 text-xs text-white focus:outline-hidden focus:border-[#00f2fe] w-72 font-mono transition-all" 
+                     className="bg-[#141516] border border-zinc-800 rounded-full pl-9 pr-8 py-1.5 text-xs text-white focus:outline-hidden focus:border-[#31b4ab] w-72 font-mono transition-all" 
                    />
                    {globalSearch && (
                      <button 
                        onClick={() => { setGlobalSearch(''); setShowSearchDropdown(false); }}
-                       className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                       className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white"
                      >
                        <X className="w-3.5 h-3.5" />
                      </button>
@@ -2685,16 +2679,16 @@ export default function App() {
 
                    {/* Live Search Results Dropdown */}
                    {showSearchDropdown && globalSearch.trim() !== '' && (
-                     <div className="absolute top-full left-0 mt-2 w-80 sm:w-96 bg-[#161b22] border border-slate-700 shadow-2xl rounded-2xl z-50 p-3 max-h-96 overflow-y-auto no-scrollbar">
-                        <div className="flex justify-between items-center px-2 pb-2 mb-2 border-b border-slate-800">
-                           <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">Search Results</span>
-                           <button onClick={() => setShowSearchDropdown(false)} className="text-[10px] text-slate-500 hover:text-white">Close</button>
+                     <div className="absolute top-full left-0 mt-2 w-80 sm:w-96 bg-[#1f2021] border border-zinc-700 shadow-2xl rounded-2xl z-50 p-3 max-h-96 overflow-y-auto no-scrollbar">
+                        <div className="flex justify-between items-center px-2 pb-2 mb-2 border-b border-zinc-800">
+                           <span className="text-[11px] text-zinc-400">Search Results</span>
+                           <button onClick={() => setShowSearchDropdown(false)} className="text-[10px] text-zinc-500 hover:text-white">Close</button>
                         </div>
 
                         {/* Matching Modules/Pages */}
                         {searchNavMatches.length > 0 && (
                           <div className="mb-3">
-                             <div className="text-[10px] font-mono text-[#00f2fe] uppercase px-2 mb-1">Modules & Pages</div>
+                             <div className="text-[11px] text-[#31b4ab] px-2 mb-1">Modules & Pages</div>
                              {searchNavMatches.map(t => {
                                const Icon = t.icon;
                                return (
@@ -2705,13 +2699,13 @@ export default function App() {
                                      setShowSearchDropdown(false);
                                      setGlobalSearch('');
                                    }}
-                                   className="flex items-center justify-between p-2 hover:bg-slate-800/60 rounded-xl cursor-pointer group transition-colors"
+                                   className="flex items-center justify-between p-2 hover:bg-zinc-800/60 rounded-xl cursor-pointer group transition-colors"
                                  >
                                    <div className="flex items-center gap-2">
-                                     <Icon className="w-3.5 h-3.5 text-[#00f2fe]" />
-                                     <span className="text-xs font-bold text-white group-hover:text-[#00f2fe]">{t.label}</span>
+                                     <Icon className="w-3.5 h-3.5 text-[#31b4ab]" />
+                                     <span className="text-xs font-bold text-white group-hover:text-[#31b4ab]">{t.label}</span>
                                    </div>
-                                   <ChevronRight className="w-3 h-3 text-slate-500 group-hover:text-white" />
+                                   <ChevronRight className="w-3 h-3 text-zinc-500 group-hover:text-white" />
                                  </div>
                                );
                              })}
@@ -2721,7 +2715,7 @@ export default function App() {
                         {/* Matching Portfolio Assets */}
                         {searchPortfolioMatches.length > 0 && (
                           <div className="mb-3">
-                             <div className="text-[10px] font-mono text-emerald-400 uppercase px-2 mb-1">Portfolio Assets</div>
+                             <div className="text-[11px] text-emerald-400 px-2 mb-1">Portfolio Assets</div>
                              {searchPortfolioMatches.map(p => (
                                <div 
                                  key={p.id}
@@ -2729,11 +2723,11 @@ export default function App() {
                                    setActiveTab('portfolio');
                                    setShowSearchDropdown(false);
                                  }}
-                                 className="flex items-center justify-between p-2 hover:bg-slate-800/60 rounded-xl cursor-pointer group transition-colors"
+                                 className="flex items-center justify-between p-2 hover:bg-zinc-800/60 rounded-xl cursor-pointer group transition-colors"
                                >
                                  <div>
                                    <span className="text-xs font-bold text-white group-hover:text-emerald-400">{p.symbol}</span>
-                                   <span className="text-[10px] text-slate-400 block">{p.name}</span>
+                                   <span className="text-[10px] text-zinc-400 block">{p.name}</span>
                                  </div>
                                  <span className="text-xs font-mono font-bold text-emerald-400">{fmt0((p.shares * p.currentPrice * toHome(1, p.currency || 'HKD')))}</span>
                                </div>
@@ -2744,7 +2738,7 @@ export default function App() {
                         {/* Live market lookup: any HK / US stock, with its live price */}
                         {(isSearchingMarket || marketMatches.length > 0) && (
                           <div className="mb-3">
-                             <div className="text-[10px] font-mono text-amber-400 uppercase px-2 mb-1 flex items-center gap-1.5">
+                             <div className="text-[11px] text-amber-400 px-2 mb-1 flex items-center gap-1.5">
                                <span>Live Market</span>
                                {isSearchingMarket && <Loader2 className="w-3 h-3 animate-spin" />}
                              </div>
@@ -2758,12 +2752,12 @@ export default function App() {
                                      if (owned) { setActiveTab('portfolio'); setShowSearchDropdown(false); }
                                      else openAddStockFromQuote(quote);
                                    }}
-                                   className="flex items-center justify-between gap-3 p-2 hover:bg-slate-800/60 rounded-xl cursor-pointer group transition-colors"
+                                   className="flex items-center justify-between gap-3 p-2 hover:bg-zinc-800/60 rounded-xl cursor-pointer group transition-colors"
                                  >
                                    <div className="min-w-0">
                                      <span className="text-xs font-bold text-white group-hover:text-amber-400">{quote.symbol}</span>
-                                     <span className="text-[10px] text-slate-400 block truncate">{quote.name}</span>
-                                     <span className="text-[10px] font-mono text-slate-600 block">{owned ? 'In your portfolio' : 'Click to add to portfolio'}</span>
+                                     <span className="text-[10px] text-zinc-400 block truncate">{quote.name}</span>
+                                     <span className="text-[10px] font-mono text-zinc-600 block">{owned ? 'In your portfolio' : 'Click to add to portfolio'}</span>
                                    </div>
                                    <div className="text-right shrink-0">
                                      <span className="text-xs font-mono font-bold text-white block">{money.fmtIn(quote.price, quote.currency)}</span>
@@ -2778,7 +2772,7 @@ export default function App() {
                         {/* Matching Ledger Transactions */}
                         {searchTransactionMatches.length > 0 && (
                           <div>
-                             <div className="text-[10px] font-mono text-cyan-300 uppercase px-2 mb-1">Transactions</div>
+                             <div className="text-[11px] text-teal-300 px-2 mb-1">Transactions</div>
                              {searchTransactionMatches.map(tx => (
                                <div 
                                  key={tx.id}
@@ -2786,13 +2780,13 @@ export default function App() {
                                    setActiveTab('ledger');
                                    setShowSearchDropdown(false);
                                  }}
-                                 className="flex items-center justify-between p-2 hover:bg-slate-800/60 rounded-xl cursor-pointer group transition-colors"
+                                 className="flex items-center justify-between p-2 hover:bg-zinc-800/60 rounded-xl cursor-pointer group transition-colors"
                                >
                                  <div>
-                                   <span className="text-xs font-bold text-white group-hover:text-[#00f2fe]">{tx.description}</span>
-                                   <span className="text-[10px] text-slate-500 block font-mono">{tx.date} • {tx.category}</span>
+                                   <span className="text-xs font-bold text-white group-hover:text-[#31b4ab]">{tx.description}</span>
+                                   <span className="text-[10px] text-zinc-500 block font-mono">{tx.date} • {tx.category}</span>
                                  </div>
-                                 <span className={`text-xs font-mono font-bold ${tx.type === 'income' ? 'text-[#00f2fe]' : 'text-slate-300'}`}>
+                                 <span className={`text-xs font-mono font-bold ${tx.type === 'income' ? 'text-[#31b4ab]' : 'text-zinc-300'}`}>
                                    {tx.type === 'income' ? '+' : '-'}{fmtAuto(Number(tx.amount))}
                                  </span>
                                </div>
@@ -2801,7 +2795,7 @@ export default function App() {
                         )}
 
                         {searchNavMatches.length === 0 && searchPortfolioMatches.length === 0 && searchTransactionMatches.length === 0 && marketMatches.length === 0 && !isSearchingMarket && (
-                          <div className="p-4 text-center text-xs text-slate-500 font-mono">
+                          <div className="p-4 text-center text-xs text-zinc-500 font-mono">
                             No stock, record or page found for "{globalSearch}".
                           </div>
                         )}
@@ -2814,40 +2808,40 @@ export default function App() {
                     onClick={() => fx.setEnabled(!fx.enabled)}
                     title={fx.enabled ? 'Turn visual effects off' : 'Turn visual effects on'}
                     aria-pressed={fx.enabled}
-                    className={`p-1 transition-colors cursor-pointer ${fx.enabled ? 'text-[#00f2fe]' : 'text-slate-400 hover:text-white'}`}
+                    className={`p-1 transition-colors cursor-pointer ${fx.enabled ? 'text-[#31b4ab]' : 'text-zinc-400 hover:text-white'}`}
                   >
                     <Sparkles className="w-4 h-4" />
                   </button>
                 )}
 
                 <div className="relative">
-                  <button onClick={() => setShowAlerts(!showAlerts)} className="relative text-slate-400 hover:text-white transition-colors cursor-pointer p-1">
+                  <button onClick={() => setShowAlerts(!showAlerts)} className="relative text-zinc-400 hover:text-white transition-colors cursor-pointer p-1">
                      <Bell className="w-4 h-4" />
                      {systemAlerts.length > 0 && <span className="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full"></span>}
                   </button>
 
                   {showAlerts && (
-                    <div className="absolute right-0 mt-3 w-80 bg-[#161b22] border border-slate-700 rounded-xl shadow-2xl z-50 overflow-hidden">
-                      <div className="p-3 border-b border-slate-800 bg-[#0d1117] flex justify-between items-center">
+                    <div className="absolute right-0 mt-3 w-80 bg-[#1f2021] border border-zinc-700 rounded-xl shadow-2xl z-50 overflow-hidden">
+                      <div className="p-3 border-b border-zinc-800 bg-[#141516] flex justify-between items-center">
                         <span className="text-xs font-bold text-white">System Alerts</span>
-                        <button onClick={() => setShowBudgetModal(true)} className="text-[10px] font-mono text-[#00f2fe] hover:underline flex items-center gap-1">
+                        <button onClick={() => setShowBudgetModal(true)} className="text-[10px] font-mono text-[#31b4ab] hover:underline flex items-center gap-1">
                           <Sliders className="w-3 h-3" /> Adjust Limit
                         </button>
                       </div>
                       <div className="max-h-64 overflow-y-auto">
                         {systemAlerts.length === 0 ? (
-                          <div className="p-4 text-center text-xs text-slate-500">No active alerts.</div>
+                          <div className="p-4 text-center text-xs text-zinc-500">No active alerts.</div>
                         ) : (
                           systemAlerts.map((a, i) => (
-                            <div key={i} className="p-3 border-b border-slate-800/50 hover:bg-slate-800/30">
+                            <div key={i} className="p-3 border-b border-zinc-800/50 hover:bg-zinc-800/30">
                                <div className="text-[10px] font-bold mb-1 flex items-center justify-between">
                                  <div className="flex items-center gap-1">
                                    {a.type === 'danger' ? <AlertTriangle className="w-3 h-3 text-rose-500"/> : (a.type === 'warning' ? <AlertTriangle className="w-3 h-3 text-amber-500" /> : <CheckCircle2 className="w-3 h-3 text-emerald-500"/>)}
                                    <span className={a.type === 'danger' ? 'text-rose-400' : (a.type === 'warning' ? 'text-amber-400' : 'text-emerald-400')}>{a.title}</span>
                                  </div>
                                </div>
-                               <div className="text-[10px] text-slate-400 leading-relaxed">{a.message}</div>
-                               <button onClick={() => { setShowAlerts(false); setShowBudgetModal(true); }} className="mt-2 text-[10px] font-mono text-[#00f2fe] hover:underline">
+                               <div className="text-[10px] text-zinc-400 leading-relaxed">{a.message}</div>
+                               <button onClick={() => { setShowAlerts(false); setShowBudgetModal(true); }} className="mt-2 text-[10px] font-mono text-[#31b4ab] hover:underline">
                                  Modify limit settings →
                                </button>
                             </div>
@@ -2858,15 +2852,15 @@ export default function App() {
                   )}
                 </div>
                 
-                <div onClick={() => setShowProfileModal(true)} className="flex items-center gap-2 cursor-pointer bg-[#0d1117] px-3 py-1.5 rounded-xl border border-slate-800 hover:border-[#00f2fe]/40 transition-colors">
+                <div onClick={() => setShowProfileModal(true)} className="flex items-center gap-2 cursor-pointer bg-[#141516] px-3 py-1.5 rounded-xl border border-zinc-800 hover:border-[#31b4ab]/40 transition-colors">
                    {userProfile.profilePic ? (
                      <img src={userProfile.profilePic} alt="Avatar" className="w-6 h-6 rounded-full object-cover" />
                    ) : (
-                     <div className="w-6 h-6 rounded-full bg-[#00f2fe] text-[#0d1117] font-bold text-[10px] flex items-center justify-center">
+                     <div className="w-6 h-6 rounded-full bg-[#31b4ab] text-[#141516] font-bold text-[10px] flex items-center justify-center">
                        {(userProfile.name || user.email).charAt(0).toUpperCase()}
                      </div>
                    )}
-                   <span className="text-xs font-bold text-slate-200 hidden sm:inline">{userProfile.name || 'User'}</span>
+                   <span className="text-xs font-bold text-zinc-200 hidden sm:inline">{userProfile.name || 'User'}</span>
                 </div>
              </div>
           </header>
@@ -2884,22 +2878,22 @@ export default function App() {
                   const rec = insights.recommendations[0];
                   const bar = rec.priority === 'high' ? '#ea3943' : rec.priority === 'medium' ? '#ffd166' : '#38bdf8';
                   return (
-                    <div className="relative bg-[#161b22] p-5 pl-6 rounded-2xl border border-slate-800/80 shadow-md overflow-hidden md:mt-0!">
+                    <div className="relative bg-[#1f2021] p-5 pl-6 rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden md:mt-0!">
                       <span className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: bar }} />
                       <div className="flex flex-col md:flex-row md:items-center gap-4">
                         <div className="min-w-0 flex-1">
-                          <p className="text-[11px] font-semibold text-slate-400 flex items-center gap-1.5 mb-1"><Lightbulb className="w-3.5 h-3.5" style={{ color: bar }} /> Your next step</p>
+                          <p className="text-[11px] font-semibold text-zinc-400 flex items-center gap-1.5 mb-1"><Lightbulb className="w-3.5 h-3.5" style={{ color: bar }} /> Your next step</p>
                           <h3 className="text-base font-bold text-white">{rec.title}</h3>
-                          <p className="text-sm text-slate-400 mt-1 leading-relaxed">{rec.finding}</p>
+                          <p className="text-sm text-zinc-400 mt-1 leading-relaxed">{rec.finding}</p>
                         </div>
                         <div className="flex gap-2 shrink-0">
                           {insights.recommendations.length > 1 && (
-                            <button onClick={() => setActiveTab('report')} className="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 cursor-pointer">
+                            <button onClick={() => setActiveTab('report')} className="text-xs font-semibold px-3 py-2 rounded-xl border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 cursor-pointer">
                               See all {insights.recommendations.length}
                             </button>
                           )}
                           {rec.cta && (
-                            <button onClick={() => runRecommendation(rec)} className="text-xs font-semibold px-3 py-2 rounded-xl border border-[#00f2fe]/30 bg-[#00f2fe]/10 text-[#00f2fe] hover:bg-[#00f2fe]/20 cursor-pointer flex items-center gap-1">
+                            <button onClick={() => runRecommendation(rec)} className="btn text-xs font-semibold px-3 py-2 rounded-xl cursor-pointer flex items-center gap-1">
                               {rec.cta.label} <ChevronRight className="w-3.5 h-3.5" />
                             </button>
                           )}
@@ -2910,34 +2904,34 @@ export default function App() {
                 })()}
 
                 <div className={`grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 afa-kpis ${transactions.length > 0 && insights.recommendations[0] ? "" : "md:mt-0!"}`}>
-                  <div className="col-span-2 md:col-span-1 bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md relative overflow-hidden group">
+                  <div className="col-span-2 md:col-span-1 bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md relative overflow-hidden group">
                     <div className="flex justify-between items-start mb-2">
-                       <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5"><Wallet className="w-3.5 h-3.5 text-[#00f2fe]"/> Total Balance</span>
+                       <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5"><Wallet className="w-3.5 h-3.5 text-[#31b4ab]"/> Total Balance</span>
                     </div>
-                    <div className="text-2xl font-black text-white mt-1">
+                    <div className="text-2xl font-semibold text-white mt-1">
                        {fmt((portfolioTotalValue + (netSavings > 0 ? netSavings : 0)))}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">Cash saved plus investments</p>
+                    <p className="text-[11px] text-zinc-500 mt-1">Cash saved plus investments</p>
                   </div>
 
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md relative overflow-hidden group">
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md relative overflow-hidden group">
                     <div className="flex justify-between items-start mb-2">
-                       <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5 text-blue-400"/> Income in {monthSummary.monthName}</span>
+                       <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5"><TrendingUp className="w-3.5 h-3.5 text-blue-400"/> Income in {monthSummary.monthName}</span>
                     </div>
-                    <div className="text-2xl font-black text-white mt-1">
+                    <div className="text-2xl font-semibold text-white mt-1">
                        {fmt(monthSummary.income)}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1">{fmtAuto(Math.round(totalIncome))} in total</p>
+                    <p className="text-[11px] text-zinc-500 mt-1">{fmtAuto(Math.round(totalIncome))} in total</p>
                   </div>
 
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md relative overflow-hidden group">
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md relative overflow-hidden group">
                     <div className="flex justify-between items-start mb-2">
-                       <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5"><ArrowDownRight className="w-3.5 h-3.5 text-rose-400"/> Spent in {monthSummary.monthName}</span>
+                       <span className="text-[11px] font-mono text-zinc-400 flex items-center gap-1.5"><ArrowDownRight className="w-3.5 h-3.5 text-rose-400"/> Spent in {monthSummary.monthName}</span>
                     </div>
-                    <div className="text-2xl font-black text-white mt-1">
+                    <div className="text-2xl font-semibold text-white mt-1">
                        {fmt(monthSummary.spent)}
                     </div>
-                    <p className={`text-[11px] mt-1 ${monthSummary.changePct === null ? 'text-slate-500' : monthSummary.changePct > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                    <p className={`text-[11px] mt-1 ${monthSummary.changePct === null ? 'text-zinc-500' : monthSummary.changePct > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
                       {monthSummary.changePct === null ? 'Nothing to compare with last month yet' : `${monthSummary.changePct > 0 ? '↑' : '↓'} ${Math.abs(monthSummary.changePct)}% vs the same days last month`}
                     </p>
                   </div>
@@ -2945,15 +2939,15 @@ export default function App() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                   {/* CASH FLOW OVERVIEW CHART */}
-                  <div className="lg:col-span-2 bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md flex flex-col">
+                  <div className="lg:col-span-2 bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md flex flex-col">
                      <div className="flex justify-between items-center mb-6">
-                        <h3 className="text-xs font-bold text-white uppercase tracking-wider">Cash Flow Overview</h3>
-                        <div className="flex bg-[#0d1117] rounded-lg border border-slate-800 p-0.5 text-[10px]">
+                        <h3 className="text-xs font-bold text-white">Cash Flow Overview</h3>
+                        <div className="flex bg-[#141516] rounded-lg border border-zinc-800 p-0.5 text-[10px]">
                            {['Daily', 'Weekly', 'Monthly'].map((view) => (
                               <button 
                                 key={view} 
                                 onClick={() => setCashFlowView(view)}
-                                className={`px-3 py-1 rounded-md transition-all cursor-pointer font-mono ${cashFlowView === view ? 'bg-[#21262d] text-white shadow-sm font-bold' : 'text-slate-400 hover:text-white'}`}
+                                className={`px-3 py-1 rounded-md transition-all cursor-pointer font-mono ${cashFlowView === view ? 'bg-[#242526] text-white shadow-sm font-bold' : 'text-zinc-400 hover:text-white'}`}
                               >
                                 {view}
                               </button>
@@ -2966,38 +2960,38 @@ export default function App() {
                           {cashFlowView === 'Monthly' ? (
                           /* Monthly totals are separate amounts, so bars show them honestly (a curve would invent values between months) */
                           <BarChart data={cashFlowData} barGap={4}>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#21262d" opacity={0.6} />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#242526" opacity={0.6} />
                             <XAxis dataKey="name" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                             <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
                             <Tooltip
                                cursor={{ fill: 'rgba(255,255,255,0.04)' }}
                                formatter={(v, n) => [`${fmtAuto(Math.round(Number(v)))}`, n]}
-                               contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
+                               contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
                                itemStyle={{ color: '#fff' }}
                             />
-                            <Bar dataKey="income" name="Income" fill="#00f2fe" fillOpacity={0.85} radius={[4, 4, 0, 0]} maxBarSize={28} />
+                            <Bar dataKey="income" name="Income" fill="#31b4ab" fillOpacity={0.85} radius={[4, 4, 0, 0]} maxBarSize={28} />
                             <Bar dataKey="expense" name="Expenses" fill="#f59e0b" fillOpacity={0.85} radius={[4, 4, 0, 0]} maxBarSize={28} />
                           </BarChart>
                           ) : (
                           <AreaChart data={cashFlowData}>
                             <defs>
                               <linearGradient id="incomeColor" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#00f2fe" stopOpacity={0.3}/>
-                                <stop offset="95%" stopColor="#00f2fe" stopOpacity={0}/>
+                                <stop offset="5%" stopColor="#31b4ab" stopOpacity={0.14}/>
+                                <stop offset="95%" stopColor="#31b4ab" stopOpacity={0.14}/>
                               </linearGradient>
                               <linearGradient id="expenseColor" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.3}/>
-                                <stop offset="95%" stopColor="#f59e0b" stopOpacity={0}/>
+                                <stop offset="5%" stopColor="#f59e0b" stopOpacity={0.14}/>
+                                <stop offset="95%" stopColor="#f59e0b" stopOpacity={0.14}/>
                               </linearGradient>
                             </defs>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#21262d" opacity={0.6} />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#242526" opacity={0.6} />
                             <XAxis dataKey="name" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                             <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
                             <Tooltip 
-                               contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '12px' }} 
+                               contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '12px' }} 
                                itemStyle={{ color: '#fff' }}
                             />
-                            <Area type="monotone" dataKey="income" stroke="#00f2fe" strokeWidth={2.5} fillOpacity={1} fill="url(#incomeColor)" name="Income" />
+                            <Area type="monotone" dataKey="income" stroke="#31b4ab" strokeWidth={2.5} fillOpacity={1} fill="url(#incomeColor)" name="Income" />
                             <Area type="monotone" dataKey="expense" stroke="#f59e0b" strokeWidth={2.5} fillOpacity={1} fill="url(#expenseColor)" name="Expenses" />
                           </AreaChart>
                           )}
@@ -3006,9 +3000,9 @@ export default function App() {
                   </div>
 
                   {/* Financial Health Index replacement */}
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md flex flex-col justify-center items-center">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-2 self-start w-full">Budget Score</h3>
-                    <p className="text-[10px] text-slate-400 mb-6 text-left w-full">50/30/20 & Rent Burden Evaluation</p>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md flex flex-col justify-center items-center">
+                    <h3 className="text-xs font-bold text-white mb-2 self-start w-full">Budget Score</h3>
+                    <p className="text-[10px] text-zinc-400 mb-6 text-left w-full">50/30/20 & Rent Burden Evaluation</p>
                     
                     <div className="relative w-48 h-28 flex flex-col items-center justify-end">
                       <svg viewBox="-10 -15 220 115" className="w-full h-full overflow-visible">
@@ -3025,15 +3019,15 @@ export default function App() {
                           <circle cx="100" cy="90" r="8" fill="#1e293b" />
                         </g>
                       </svg>
-                      <div className="absolute bottom-2 text-xl font-black text-white">{healthScore.toFixed(0)} / 100</div>
+                      <div className="absolute bottom-2 text-xl font-semibold text-white">{healthScore.toFixed(0)} / 100</div>
                     </div>
                     <div className="mt-4 w-full space-y-2">
                        <div className="flex justify-between text-[10px] font-mono">
-                         <span className="text-slate-400">Savings Rate:</span>
+                         <span className="text-zinc-400">Savings Rate:</span>
                          <span className={savingsRatio >= 20 ? 'text-emerald-400' : 'text-rose-400'}>{savingsRatio.toFixed(1)}%</span>
                        </div>
                        <div className="flex justify-between text-[10px] font-mono">
-                         <span className="text-slate-400">Rent Burden:</span>
+                         <span className="text-zinc-400">Rent Burden:</span>
                          <span className={rentBurdenRatio <= 35 ? 'text-emerald-400' : 'text-rose-400'}>{rentBurdenRatio.toFixed(1)}%</span>
                        </div>
                     </div>
@@ -3041,15 +3035,15 @@ export default function App() {
                 </div>
 
                 {/* NEW DASHBOARD CHARTS */}
-                <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md mb-6">
-                  <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Account Balance Over Time</h3>
+                <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md mb-6">
+                  <h3 className="text-xs font-bold text-white mb-4">Account Balance Over Time</h3>
                   <div className="h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={balanceOverTime}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#21262d" opacity={0.6} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#242526" opacity={0.6} />
                         <XAxis dataKey="date" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} minTickGap={32} />
                         <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
-                        <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                        <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
                         <Line type="monotone" dataKey="balance" stroke="#3b82f6" strokeWidth={3} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
@@ -3057,16 +3051,16 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Payment Methods</h3>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <h3 className="text-xs font-bold text-white mb-4">Payment Methods</h3>
                     <div className="h-48 w-full">
-                      {paymentMethodsData.length === 0 ? <div className="text-xs text-slate-500 h-full flex items-center justify-center">No payment data</div> : 
+                      {paymentMethodsData.length === 0 ? <div className="text-xs text-zinc-500 h-full flex items-center justify-center">No payment data</div> : 
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={paymentMethodsData}>
                           {CHART_GRADIENT_DEFS}
                           <XAxis dataKey="name" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                           <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
-                          <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                          <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
                           <Bar dataKey="amount" radius={[6, 6, 0, 0]} maxBarSize={72}>
                             {paymentMethodsData.map((entry, index) => <Cell key={`pay-${index}`} fill={`url(#afaBar${index % CHART_PALETTE.length})`} />)}
                           </Bar>
@@ -3075,16 +3069,16 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Receiving Methods</h3>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <h3 className="text-xs font-bold text-white mb-4">Receiving Methods</h3>
                     <div className="h-48 w-full">
-                      {receivingMethodsData.length === 0 ? <div className="text-xs text-slate-500 h-full flex items-center justify-center">No receiving data</div> : 
+                      {receivingMethodsData.length === 0 ? <div className="text-xs text-zinc-500 h-full flex items-center justify-center">No receiving data</div> : 
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={receivingMethodsData}>
                           {CHART_GRADIENT_DEFS}
                           <XAxis dataKey="name" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                           <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
-                          <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                          <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
                           <Bar dataKey="amount" radius={[6, 6, 0, 0]} maxBarSize={72}>
                             {receivingMethodsData.map((entry, index) => <Cell key={`recv-${index}`} fill={`url(#afaBar${(index + 3) % CHART_PALETTE.length})`} />)}
                           </Bar>
@@ -3095,10 +3089,10 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Expenses per Category</h3>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <h3 className="text-xs font-bold text-white mb-4">Expenses per Category</h3>
                     <div className="h-64 w-full">
-                      {categoryBreakdown.length === 0 ? <div className="text-xs text-slate-500 h-full flex items-center justify-center">No expense data</div> : 
+                      {categoryBreakdown.length === 0 ? <div className="text-xs text-zinc-500 h-full flex items-center justify-center">No expense data</div> : 
                       <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                           <Pie data={categoryBreakdown} cx="50%" cy="50%" innerRadius={55} outerRadius={85} dataKey="value" paddingAngle={3} cornerRadius={6} label={renderPieLabel} labelLine={false}>
@@ -3106,16 +3100,16 @@ export default function App() {
                               <Cell key={`cell-${index}`} fill={colorFor(entry.name, index)} stroke="none" />
                             ))}
                           </Pie>
-                          <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                          <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
                         </PieChart>
                       </ResponsiveContainer>}
                     </div>
                   </div>
 
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Income per Category</h3>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <h3 className="text-xs font-bold text-white mb-4">Income per Category</h3>
                     <div className="h-64 w-full">
-                      {incomeCategoryData.length === 0 ? <div className="text-xs text-slate-500 h-full flex items-center justify-center">No income data</div> : 
+                      {incomeCategoryData.length === 0 ? <div className="text-xs text-zinc-500 h-full flex items-center justify-center">No income data</div> : 
                       <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                           <Pie data={incomeCategoryData} cx="50%" cy="50%" innerRadius={55} outerRadius={85} dataKey="value" paddingAngle={3} cornerRadius={6} label={renderPieLabel} labelLine={false}>
@@ -3123,7 +3117,7 @@ export default function App() {
                               <Cell key={`cell-${index}`} fill={colorFor(entry.name, index)} stroke="none" />
                             ))}
                           </Pie>
-                          <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
+                          <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '11px' }} />
                         </PieChart>
                       </ResponsiveContainer>}
                     </div>
@@ -3131,18 +3125,18 @@ export default function App() {
                 </div>
 
                 {/* TRANSACTION HISTORY SECTION */}
-                <div className="bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden">
-                  <div className="p-4 px-5 border-b border-slate-800 flex justify-between items-center bg-[#161b22]">
-                     <h3 className="text-xs font-bold text-white uppercase tracking-wider">Transaction History</h3>
+                <div className="bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden">
+                  <div className="p-4 px-5 border-b border-zinc-800 flex justify-between items-center bg-[#1f2021]">
+                     <h3 className="text-xs font-bold text-white">Transaction History</h3>
                      <div className="flex items-center gap-2">
-                        <button onClick={() => setShowAddTxModal(true)} className="px-3 py-1.5 bg-[#00f2fe] text-[#0d1117] rounded-lg text-xs font-bold flex items-center gap-1 hover:bg-cyan-400 transition-colors cursor-pointer">
+                        <button onClick={() => setShowAddTxModal(true)} className="btn btn-brand px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer">
                            <Plus className="w-3 h-3"/> Add
                         </button>
                      </div>
                   </div>
                   <div className="overflow-x-auto">
-                     <table className="w-full text-left text-xs text-slate-300">
-                        <thead className="bg-[#0d1117] text-slate-500 uppercase font-mono text-[10px] border-b border-slate-800">
+                     <table className="w-full text-left text-xs text-zinc-300">
+                        <thead className="bg-[#141516] text-zinc-500 text-[11px] border-b border-zinc-800">
                            <tr>
                               <th className="py-3 px-5 font-medium">Description</th>
                               <th className="py-3 px-5 font-medium">Account</th>
@@ -3151,27 +3145,27 @@ export default function App() {
                               <th className="py-3 px-5 font-medium text-right">Amount</th>
                            </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/50">
+                        <tbody className="divide-y divide-zinc-800/50">
                            {filteredTransactions.length === 0 && (
-                             <tr><td colSpan="5" className="py-8 text-center text-slate-600">No matching transactions.</td></tr>
+                             <tr><td colSpan="5" className="py-8 text-center text-zinc-600">No matching transactions.</td></tr>
                            )}
                            {filteredTransactions.slice(0, 5).map((tx, idx) => (
-                              <tr key={tx.id || idx} className="hover:bg-slate-800/20 transition-colors group">
+                              <tr key={tx.id || idx} className="hover:bg-zinc-800/20 transition-colors group">
                                  <td className="py-3 px-5 font-medium text-white flex items-center gap-2">
-                                    <div className="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center shrink-0 text-[10px]" style={{color: CATEGORY_COLORS[tx.category] || '#fff'}}>
+                                    <div className="w-6 h-6 rounded-full bg-zinc-800 flex items-center justify-center shrink-0 text-[10px]" style={{color: CATEGORY_COLORS[tx.category] || '#fff'}}>
                                        {tx.category.charAt(0)}
                                     </div>
                                     {tx.description}
                                  </td>
-                                 <td className="py-3 px-5 font-mono text-slate-400">{tx.account || 'Bank Account'}</td>
+                                 <td className="py-3 px-5 font-mono text-zinc-400">{tx.account || 'Bank Account'}</td>
                                  <td className="py-3 px-5">
                                     <span className="flex items-center gap-1.5 font-mono text-[11px]">
                                        <span className="w-1.5 h-1.5 rounded-full" style={{backgroundColor: CATEGORY_COLORS[tx.category] || '#94a3b8'}}></span>
                                        {tx.category}
                                     </span>
                                  </td>
-                                 <td className="py-3 px-5 text-slate-500 font-mono text-[11px]">{tx.date}</td>
-                                 <td className={`py-3 px-5 text-right font-mono font-bold ${tx.type === 'income' ? 'text-[#00f2fe]' : 'text-white'}`}>
+                                 <td className="py-3 px-5 text-zinc-500 font-mono text-[11px]">{tx.date}</td>
+                                 <td className={`py-3 px-5 text-right font-mono font-bold ${tx.type === 'income' ? 'text-[#31b4ab]' : 'text-white'}`}>
                                     {tx.type === 'income' ? '+' : '-'}{fmt(Number(tx.amount))}
                                  </td>
                               </tr>
@@ -3180,8 +3174,8 @@ export default function App() {
                      </table>
                   </div>
                   {filteredTransactions.length > 5 && (
-                     <div className="p-3 border-t border-slate-800 bg-[#0d1117] text-center">
-                        <button onClick={() => setActiveTab('ledger')} className="text-[10px] text-slate-400 hover:text-white uppercase font-mono tracking-widest cursor-pointer">View All Data →</button>
+                     <div className="p-3 border-t border-zinc-800 bg-[#141516] text-center">
+                        <button onClick={() => setActiveTab('ledger')} className="text-[11px] text-zinc-400 hover:text-white cursor-pointer">View All Data →</button>
                      </div>
                   )}
                 </div>
@@ -3192,18 +3186,18 @@ export default function App() {
             {/* INTEGRATED LEDGER & AUDIT TAB */}
             {activeTab === 'ledger' && (
               <div className="space-y-6 anim-slide-in">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
                   <div>
                     <h2 className="text-base font-bold text-white flex items-center gap-2">
-                      <Wallet className="w-4 h-4 text-[#00f2fe]" /> Transactions
+                      <Wallet className="w-4 h-4 text-[#31b4ab]" /> Transactions
                     </h2>
-                    <p className="text-xs text-slate-400 mt-0.5">Everything you spend and receive. Add a record yourself or let Apple Pay add them.</p>
+                    <p className="text-xs text-zinc-400 mt-0.5">Everything you spend and receive. Add a record yourself or let Apple Pay add them.</p>
                   </div>
                   
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={() => setShowAddTxModal(true)}
-                      className="bg-[#00f2fe] text-[#0d1117] px-4 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer shadow-md hover:bg-cyan-400 transition-colors"
+                      className="btn btn-brand px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" /> Add Record
                     </button>
@@ -3214,15 +3208,15 @@ export default function App() {
                 <ApplePayCard sync={applePay} />
 
                 {/* Repeating transactions */}
-                <div className="bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden">
-                  <div className="px-5 py-3 bg-[#0d1117] border-b border-slate-800 flex justify-between items-center">
-                    <span className="text-xs font-mono uppercase text-[#00f2fe] flex items-center gap-2"><RefreshCw className="w-3.5 h-3.5" /> Repeating Transactions</span>
-                    <span className="text-[10px] text-slate-500 font-mono">{recurringRules.filter(r => r.active).length} active</span>
+                <div className="bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden">
+                  <div className="px-5 py-3 bg-[#141516] border-b border-zinc-800 flex justify-between items-center">
+                    <span className="text-xs text-[#31b4ab] flex items-center gap-2"><RefreshCw className="w-3.5 h-3.5" /> Repeating Transactions</span>
+                    <span className="text-[10px] text-zinc-500 font-mono">{recurringRules.filter(r => r.active).length} active</span>
                   </div>
                   {recurringRules.length === 0 ? (
-                    <p className="px-5 py-5 text-xs text-slate-500">Nothing repeats yet. When you add a record, tap <span className="text-slate-300 font-semibold">Repeat</span> to log it automatically every week, month or year (e.g. your salary or a weekly Octopus top-up).</p>
+                    <p className="px-5 py-5 text-xs text-zinc-500">Nothing repeats yet. When you add a record, tap <span className="text-zinc-300 font-semibold">Repeat</span> to log it automatically every week, month or year (e.g. your salary or a weekly Octopus top-up).</p>
                   ) : (
-                    <ul className="divide-y divide-slate-800/60">
+                    <ul className="divide-y divide-zinc-800/60">
                       {recurringRules.map(rule => {
                         const t = rule.template || {};
                         const Icon = categoryIcon(t.category);
@@ -3232,13 +3226,13 @@ export default function App() {
                             <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${color}22`, color }}><Icon className="w-4 h-4" /></span>
                             <div className="min-w-0 flex-1">
                               <div className="text-sm font-semibold text-white truncate">{t.description}</div>
-                              <div className="text-[11px] text-slate-500 font-mono">
+                              <div className="text-[11px] text-zinc-500 font-mono">
                                 {repeatLabel(rule.frequency)} · {t.account || 'Bank Account'} · {rule.active ? `next ${rule.nextDate}` : (rule.endDate && rule.nextDate > rule.endDate ? 'ended' : 'paused')}{rule.endDate ? ` · until ${rule.endDate}` : ''}
                               </div>
                             </div>
-                            <span className={`font-mono font-bold text-sm whitespace-nowrap ${t.type === 'income' ? 'text-[#00f2fe]' : 'text-slate-200'}`}>{t.type === 'income' ? '+' : '-'} {fmt(Number(t.amount || 0))}</span>
-                            <button onClick={() => handleToggleRecurring(rule)} className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white cursor-pointer">{rule.active ? 'Pause' : 'Resume'}</button>
-                            <button onClick={() => handleDeleteRecurring(rule)} aria-label="Stop repeating" title="Stop repeating (past records stay)" className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                            <span className={`font-mono font-bold text-sm whitespace-nowrap ${t.type === 'income' ? 'text-[#31b4ab]' : 'text-zinc-200'}`}>{t.type === 'income' ? '+' : '-'} {fmt(Number(t.amount || 0))}</span>
+                            <button onClick={() => handleToggleRecurring(rule)} className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-zinc-700 text-zinc-300 hover:text-white cursor-pointer">{rule.active ? 'Pause' : 'Resume'}</button>
+                            <button onClick={() => handleDeleteRecurring(rule)} aria-label="Stop repeating" title="Stop repeating (past records stay)" className="text-zinc-500 hover:text-rose-400 p-1 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                           </li>
                         );
                       })}
@@ -3246,35 +3240,35 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden">
-                  <div className="px-5 py-3 bg-[#0d1117] border-b border-slate-800 flex justify-between items-center">
-                    <span className="text-xs font-mono uppercase text-[#00f2fe]">History</span>
-                    <span className="text-[10px] text-slate-500 font-mono">{filteredTransactions.length} Records</span>
+                <div className="bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden">
+                  <div className="px-5 py-3 bg-[#141516] border-b border-zinc-800 flex justify-between items-center">
+                    <span className="text-xs text-[#31b4ab]">History</span>
+                    <span className="text-[10px] text-zinc-500 font-mono">{filteredTransactions.length} Records</span>
                   </div>
 
                   {/* Phones: one card per record */}
-                  <div className="md:hidden divide-y divide-slate-800/60">
+                  <div className="md:hidden divide-y divide-zinc-800/60">
                     {filteredTransactions.length === 0 && (
-                      <p className="py-8 px-5 text-center text-xs text-slate-600">No transactions yet. Tap + to record one.</p>
+                      <p className="py-8 px-5 text-center text-xs text-zinc-600">No transactions yet. Tap + to record one.</p>
                     )}
                     {filteredTransactions.map(tx => (
                       <div key={tx.id} className="flex items-center gap-3 px-4 py-3">
                         <span className="w-2 h-9 rounded-full shrink-0" style={{ backgroundColor: CATEGORY_COLORS[tx.category] || '#94a3b8' }} />
                         <div className="flex-1 min-w-0">
-                          <div className="text-sm font-semibold text-white truncate flex items-center gap-1.5">{tx.description}{tx.recurringId && <RefreshCw className="w-3 h-3 text-[#00f2fe]/70 shrink-0" aria-label="Repeating" />}</div>
-                          <div className="text-[11px] text-slate-500 truncate">{tx.category} · {tx.account || 'Bank Account'} · {tx.date}</div>
+                          <div className="text-sm font-semibold text-white truncate flex items-center gap-1.5">{tx.description}{tx.recurringId && <RefreshCw className="w-3 h-3 text-[#31b4ab]/70 shrink-0" aria-label="Repeating" />}</div>
+                          <div className="text-[11px] text-zinc-500 truncate">{tx.category} · {tx.account || 'Bank Account'} · {tx.date}</div>
                         </div>
-                        <div className={`text-sm font-mono font-bold whitespace-nowrap ${tx.type === 'income' ? 'text-[#00f2fe]' : 'text-slate-200'}`}>
+                        <div className={`text-sm font-mono font-bold whitespace-nowrap ${tx.type === 'income' ? 'text-[#31b4ab]' : 'text-zinc-200'}`}>
                           {tx.type === 'income' ? '+' : '-'}{fmt(Number(tx.amount))}
                         </div>
-                        <button onClick={() => handleDeleteTransaction(tx.id)} aria-label="Delete record" className="text-slate-600 hover:text-rose-400 p-2 -mr-2 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                        <button onClick={() => handleDeleteTransaction(tx.id)} aria-label="Delete record" className="text-zinc-600 hover:text-rose-400 p-2 -mr-2 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     ))}
                   </div>
 
                   <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full text-left text-sm text-slate-300 min-w-[640px]">
-                    <thead className="bg-[#161b22] border-b border-slate-800 text-slate-500 uppercase text-[10px] font-mono">
+                  <table className="w-full text-left text-sm text-zinc-300 min-w-[640px]">
+                    <thead className="bg-[#1f2021] border-b border-zinc-800 text-zinc-500 text-[11px]">
                       <tr>
                         <th className="py-3 px-5">Date</th>
                         <th className="py-3 px-5">Description</th>
@@ -3284,32 +3278,32 @@ export default function App() {
                         <th className="py-3 px-5 text-center">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-zinc-800/60">
                       {filteredTransactions.length === 0 && (
                         <tr>
-                          <td colSpan="6" className="py-8 text-center text-xs text-slate-600">No transactions recorded yet. Click "Add Record" to start logging cash flows.</td>
+                          <td colSpan="6" className="py-8 text-center text-xs text-zinc-600">No transactions recorded yet. Click "Add Record" to start logging cash flows.</td>
                         </tr>
                       )}
                       {filteredTransactions.map(tx => (
-                        <tr key={tx.id} className="hover:bg-slate-800/20 transition-colors">
-                          <td className="py-3 px-5 text-xs font-mono text-slate-500">{tx.date}</td>
+                        <tr key={tx.id} className="hover:bg-zinc-800/20 transition-colors">
+                          <td className="py-3 px-5 text-xs font-mono text-zinc-500">{tx.date}</td>
                           <td className="py-3 px-5 font-semibold text-white">
-                            <span className="inline-flex items-center gap-1.5">{tx.description}{tx.recurringId && <RefreshCw className="w-3 h-3 text-[#00f2fe]/70" aria-label="Repeating" />}</span>
+                            <span className="inline-flex items-center gap-1.5">{tx.description}{tx.recurringId && <RefreshCw className="w-3 h-3 text-[#31b4ab]/70" aria-label="Repeating" />}</span>
                           </td>
-                          <td className="py-3 px-5 text-xs text-slate-400">{tx.account || 'Bank Account'}</td>
+                          <td className="py-3 px-5 text-xs text-zinc-400">{tx.account || 'Bank Account'}</td>
                           <td className="py-3 px-5">
                             <span 
-                              className="px-2 py-0.5 rounded-sm text-[10px] font-mono font-medium border border-slate-700/60"
+                              className="px-2 py-0.5 rounded-sm text-[10px] font-mono font-medium border border-zinc-700/60"
                               style={{ color: CATEGORY_COLORS[tx.category] || '#94a3b8', backgroundColor: `${CATEGORY_COLORS[tx.category]}15` }}
                             >
                               {tx.category}
                             </span>
                           </td>
-                          <td className={`py-3 px-5 text-right font-mono font-bold ${tx.type === 'income' ? 'text-[#00f2fe]' : 'text-slate-200'}`}>
+                          <td className={`py-3 px-5 text-right font-mono font-bold ${tx.type === 'income' ? 'text-[#31b4ab]' : 'text-zinc-200'}`}>
                             {tx.type === 'income' ? '+' : '-'} {fmt(Number(tx.amount))}
                           </td>
                           <td className="py-3 px-5 text-center">
-                            <button onClick={() => handleDeleteTransaction(tx.id)} className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer transition-colors"><Trash2 className="w-4 h-4" /></button>
+                            <button onClick={() => handleDeleteTransaction(tx.id)} className="text-zinc-500 hover:text-rose-400 p-1 cursor-pointer transition-colors"><Trash2 className="w-4 h-4" /></button>
                           </td>
                         </tr>
                       ))}
@@ -3325,11 +3319,11 @@ export default function App() {
             {activeTab === 'report' && (
               <div className="space-y-6 anim-slide-in">
                 {/* PERSONAL ACTION PLAN (src/lib/insights.js) */}
-                <div className="bg-[#161b22] p-6 rounded-3xl border border-slate-800/80 shadow-md space-y-6">
+                <div className="bg-[#1f2021] p-6 rounded-3xl border border-zinc-800/80 shadow-md space-y-6">
                   <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                     <div>
-                      <h2 className="text-base font-bold text-white flex items-center gap-2"><Lightbulb className="w-4 h-4 text-[#00f2fe]" /> Your Personal Action Plan</h2>
-                      <p className="text-xs text-slate-400 mt-0.5">Built from your profile, your last 90 days of transactions, your assets and your debts. Updates as you record.</p>
+                      <h2 className="text-base font-bold text-white flex items-center gap-2"><Lightbulb className="w-4 h-4 text-[#31b4ab]" /> Your Personal Action Plan</h2>
+                      <p className="text-xs text-zinc-400 mt-0.5">Built from your profile, your last 90 days of transactions, your assets and your debts. Updates as you record.</p>
                       <div className="flex flex-wrap gap-2 mt-3">
                         {[
                           insights.snapshot.age ? `Age ${insights.snapshot.age}` : 'Age not set',
@@ -3337,24 +3331,24 @@ export default function App() {
                           userProfile.goal || 'No goal set',
                           insights.snapshot.income > 0 ? `${fmtAuto(Math.round(insights.snapshot.income))}/month income` : 'Income not set',
                           `${insights.snapshot.dependants} dependant${insights.snapshot.dependants === 1 ? '' : 's'}`
-                        ].map(t => <span key={t} className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#0d1117] border border-slate-800 text-slate-300">{t}</span>)}
-                        <button onClick={() => setShowProfileModal(true)} className="text-[10px] font-mono px-2.5 py-1 rounded-full text-[#00f2fe] hover:underline cursor-pointer">Edit profile →</button>
-                        <button onClick={() => { setActiveTab('advisor'); handleSendMessage(null, 'What should I do? Explain my top priorities from my action plan.'); }} className="text-[10px] font-mono px-2.5 py-1 rounded-full border border-[#00f2fe]/30 text-[#00f2fe] hover:bg-[#00f2fe]/10 cursor-pointer flex items-center gap-1"><Bot className="w-3 h-3" /> Ask A.F.A. AI to explain</button>
+                        ].map(t => <span key={t} className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#141516] border border-zinc-800 text-zinc-300">{t}</span>)}
+                        <button onClick={() => setShowProfileModal(true)} className="text-[10px] font-mono px-2.5 py-1 rounded-full text-[#31b4ab] hover:underline cursor-pointer">Edit profile →</button>
+                        <button onClick={() => { setActiveTab('advisor'); handleSendMessage(null, 'What should I do? Explain my top priorities from my action plan.'); }} className="text-[10px] font-mono px-2.5 py-1 rounded-full border border-[#31b4ab]/30 text-[#31b4ab] hover:bg-[#31b4ab]/10 cursor-pointer flex items-center gap-1"><Bot className="w-3 h-3" /> Ask A.F.A. AI to explain</button>
                       </div>
                     </div>
                     <div className="flex items-center gap-4 shrink-0">
                       <div className="relative w-20 h-20">
                         <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">
-                          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#21262d" strokeWidth="3" />
+                          <circle cx="18" cy="18" r="15.9" fill="none" stroke="#242526" strokeWidth="3" />
                           <circle cx="18" cy="18" r="15.9" fill="none" stroke={insights.overall >= 70 ? '#16c784' : insights.overall >= 45 ? '#ffd166' : '#ea3943'} strokeWidth="3" strokeLinecap="round" strokeDasharray={`${insights.overall} 100`} pathLength="100" />
                         </svg>
-                        <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="text-xl font-black text-white">{insights.overall}</span><span className="text-[10px] font-mono text-slate-500 uppercase">score</span></div>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center"><span className="text-xl font-semibold text-white">{insights.overall}</span><span className="text-[11px] text-zinc-500">score</span></div>
                       </div>
                       <div className="space-y-1.5 w-44">
                         {insights.pillars.map(pl => (
                           <div key={pl.id} title={pl.note}>
-                            <div className="flex justify-between text-[10px] font-mono"><span className="text-slate-400">{pl.label}</span><span className="text-slate-300">{pl.score}</span></div>
-                            <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div className="h-full rounded-full" style={{ width: `${pl.score}%`, backgroundColor: pl.score >= 70 ? '#16c784' : pl.score >= 45 ? '#ffd166' : '#ea3943' }} /></div>
+                            <div className="flex justify-between text-[10px] font-mono"><span className="text-zinc-400">{pl.label}</span><span className="text-zinc-300">{pl.score}</span></div>
+                            <div className="h-1.5 rounded-full bg-zinc-800 overflow-hidden"><div className="h-full rounded-full" style={{ width: `${pl.score}%`, backgroundColor: pl.score >= 70 ? '#16c784' : pl.score >= 45 ? '#ffd166' : '#ea3943' }} /></div>
                           </div>
                         ))}
                       </div>
@@ -3369,19 +3363,19 @@ export default function App() {
                       ['Emergency fund', `${insights.snapshot.emergencyMonths.toFixed(1)} mo`, `target ${insights.snapshot.emergencyTargetMonths} months`],
                       ['Net worth', `${netWorth < 0 ? '−' : ''}${fmtAuto(Math.abs(Math.round(netWorth)))}`, insights.snapshot.debtTotal > 0 ? `after ${fmtAuto(Math.round(insights.snapshot.debtTotal))} debt` : 'no debt']
                     ].map(([k, v, sub]) => (
-                      <div key={k} className="p-3 rounded-2xl bg-[#0d1117] border border-slate-800">
-                        <div className="text-[10px] font-mono uppercase text-slate-500">{k}</div>
+                      <div key={k} className="p-3 rounded-2xl bg-[#141516] border border-zinc-800">
+                        <div className="text-[11px] text-zinc-500">{k}</div>
                         <div className="text-lg font-bold text-white mt-0.5">{v}</div>
-                        <div className="text-[10px] text-slate-500">{sub}</div>
+                        <div className="text-[10px] text-zinc-500">{sub}</div>
                       </div>
                     ))}
                   </div>
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-mono uppercase text-[#00f2fe] flex items-center gap-2"><ListChecks className="w-3.5 h-3.5" /> What to do next · {insights.recommendations.length} recommendation{insights.recommendations.length === 1 ? '' : 's'}</h3>
+                      <h3 className="text-xs text-[#31b4ab] flex items-center gap-2"><ListChecks className="w-3.5 h-3.5" /> What to do next · {insights.recommendations.length} recommendation{insights.recommendations.length === 1 ? '' : 's'}</h3>
                       {insights.recommendations.length > 4 && (
-                        <button onClick={() => setShowAllRecs(v => !v)} className="text-[10px] font-mono text-[#00f2fe] hover:underline cursor-pointer">{showAllRecs ? 'Show top 4' : `Show all ${insights.recommendations.length}`}</button>
+                        <button onClick={() => setShowAllRecs(v => !v)} className="text-[10px] font-mono text-[#31b4ab] hover:underline cursor-pointer">{showAllRecs ? 'Show top 4' : `Show all ${insights.recommendations.length}`}</button>
                       )}
                     </div>
                     {insights.recommendations.length === 0 && (
@@ -3391,26 +3385,26 @@ export default function App() {
                       const tone = rec.priority === 'high' ? { badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30', bar: '#ea3943' } : rec.priority === 'medium' ? { badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30', bar: '#ffd166' } : { badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30', bar: '#38bdf8' };
                       const go = () => runRecommendation(rec);
                       return (
-                        <div key={rec.id} className="relative p-4 pl-5 rounded-2xl bg-[#0d1117] border border-slate-800 overflow-hidden">
+                        <div key={rec.id} className="relative p-4 pl-5 rounded-2xl bg-[#141516] border border-zinc-800 overflow-hidden">
                           <span className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: tone.bar }} />
                           <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2 mb-1">
-                                <span className="text-[10px] font-mono text-slate-500">#{idx + 1}</span>
-                                <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-sm border ${tone.badge}`}>{rec.priority}</span>
-                                <span className="text-[10px] font-mono uppercase text-slate-500">{rec.area}</span>
+                                <span className="text-[10px] font-mono text-zinc-500">#{idx + 1}</span>
+                                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-sm border ${tone.badge}`}>{rec.priority}</span>
+                                <span className="text-[11px] text-zinc-500">{rec.area}</span>
                               </div>
                               <h4 className="text-sm font-bold text-white">{rec.title}</h4>
-                              <p className="text-xs text-slate-400 mt-1 leading-relaxed">{rec.finding}</p>
+                              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{rec.finding}</p>
                               <ol className="mt-2 space-y-1">
                                 {rec.actions.map((a, i) => (
-                                  <li key={i} className="text-xs text-slate-200 flex gap-2"><span className="text-[#00f2fe] font-mono shrink-0">{i + 1}.</span><span>{a}</span></li>
+                                  <li key={i} className="text-xs text-zinc-200 flex gap-2"><span className="text-[#31b4ab] font-mono shrink-0">{i + 1}.</span><span>{a}</span></li>
                                 ))}
                               </ol>
                               {rec.impact && <p className="text-[11px] text-emerald-400 mt-2 font-medium">{rec.impact}</p>}
                             </div>
                             {rec.cta && (
-                              <button onClick={go} className="shrink-0 self-start text-[10px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl border border-[#00f2fe]/30 bg-[#00f2fe]/10 text-[#00f2fe] hover:bg-[#00f2fe]/20 cursor-pointer flex items-center gap-1">
+                              <button onClick={go} className="btn shrink-0 self-start text-[11px] font-bold px-3 py-2 rounded-xl cursor-pointer flex items-center gap-1">
                                 {rec.cta.label} <ChevronRight className="w-3 h-3" />
                               </button>
                             )}
@@ -3419,29 +3413,29 @@ export default function App() {
                       );
                     })}
                   </div>
-                  <p className="text-[10px] text-slate-600 leading-relaxed">Rules of thumb used: 50/30/20 budgeting, a 3–6 month emergency fund, housing ≤ 30% of income, paying debts above ~10% APR before investing, and a growth-asset share matched to your risk profile and age. Educational guidance, not regulated financial advice.</p>
+                  <p className="text-[10px] text-zinc-600 leading-relaxed">Rules of thumb used: 50/30/20 budgeting, a 3–6 month emergency fund, housing ≤ 30% of income, paying debts above ~10% APR before investing, and a growth-asset share matched to your risk profile and age. Educational guidance, not regulated financial advice.</p>
                 </div>
 
-                <div className="bg-[#161b22] p-6 rounded-3xl border border-slate-800/80 shadow-md space-y-6">
+                <div className="bg-[#1f2021] p-6 rounded-3xl border border-zinc-800/80 shadow-md space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <h2 className="text-base font-bold text-white flex items-center gap-2">
-                        <ShieldAlert className="w-4 h-4 text-[#00f2fe]" /> Analytics & Target Audit
+                        <ShieldAlert className="w-4 h-4 text-[#31b4ab]" /> Analytics & Target Audit
                       </h2>
-                      <p className="text-xs text-slate-400 mt-0.5">Deep dive into anomalies, budget limits, and threshold alerts.</p>
+                      <p className="text-xs text-zinc-400 mt-0.5">Deep dive into anomalies, budget limits, and threshold alerts.</p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => setShowBudgetModal(true)}
-                        className="bg-[#00f2fe]/10 hover:bg-[#00f2fe]/20 text-[#00f2fe] border border-[#00f2fe]/30 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all"
+                        className="btn px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
                       >
                         <Sliders className="w-4 h-4" /> Adjust Budget & Limits
                       </button>
 
                       <button
                         onClick={handlePrintPdfReport}
-                        className="bg-[#21262d] hover:bg-[#30363d] text-white border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all"
+                        className="bg-[#242526] hover:bg-[#2e2f31] text-white border border-zinc-700 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all"
                       >
                         <Download className="w-4 h-4" /> Download Report (PDF)
                       </button>
@@ -3451,8 +3445,8 @@ export default function App() {
                   {systemAlerts.length > 0 ? (
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
-                        <h3 className="text-xs font-mono uppercase text-[#00f2fe]">System Detected Warnings & Alerts</h3>
-                        <button onClick={() => setShowBudgetModal(true)} className="text-[10px] font-mono text-[#00f2fe] hover:underline flex items-center gap-1">
+                        <h3 className="text-xs text-[#31b4ab]">System Detected Warnings & Alerts</h3>
+                        <button onClick={() => setShowBudgetModal(true)} className="text-[10px] font-mono text-[#31b4ab] hover:underline flex items-center gap-1">
                           <Edit2 className="w-3 h-3" /> Change weekly limit (Current: {fmtAuto(Number(userProfile.weeklyMaxSpend || budgetDefaults.weeklyMaxSpend))})
                         </button>
                       </div>
@@ -3478,7 +3472,7 @@ export default function App() {
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4" /> All spending is within normal target parameters!
                       </div>
-                      <button onClick={() => setShowBudgetModal(true)} className="text-[10px] font-mono text-[#00f2fe] hover:underline">
+                      <button onClick={() => setShowBudgetModal(true)} className="text-[10px] font-mono text-[#31b4ab] hover:underline">
                         Adjust limits →
                       </button>
                     </div>
@@ -3487,47 +3481,47 @@ export default function App() {
                   {/* Analytics Breakdown */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                     {/* Weekend Spending */}
-                    <div className="bg-[#0d1117] p-5 rounded-2xl border border-slate-800">
+                    <div className="bg-[#141516] p-5 rounded-2xl border border-zinc-800">
                        <h3 className="text-sm font-bold text-white mb-4">Weekend vs Weekday Ratio</h3>
                        <div className="flex items-center gap-4 sm:gap-6">
                           <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0">
                              <svg viewBox="0 0 36 36" className="w-full h-full transform -rotate-90">
-                                <path className="text-slate-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="3" />
-                                <path className="text-[#00f2fe]" strokeDasharray={`${anomalyAnalysis.weekendRatio}, 100`} d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="3" />
+                                <path className="text-zinc-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="3" />
+                                <path className="text-[#31b4ab]" strokeDasharray={`${anomalyAnalysis.weekendRatio}, 100`} d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="3" />
                              </svg>
                              <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">{anomalyAnalysis.weekendRatio}%</div>
                           </div>
                           <div className="min-w-0">
-                             <p className="text-xs text-slate-400 mb-1">Weekend Spending Total</p>
-                             <p className="text-xl font-bold text-[#00f2fe]">{fmt(anomalyAnalysis.weekendTotal)}</p>
-                             <p className="text-[10px] text-slate-500 mt-2 leading-relaxed">High weekend ratios often indicate impulsive leisure and entertainment spending.</p>
+                             <p className="text-xs text-zinc-400 mb-1">Weekend Spending Total</p>
+                             <p className="text-xl font-bold text-[#31b4ab]">{fmt(anomalyAnalysis.weekendTotal)}</p>
+                             <p className="text-[10px] text-zinc-500 mt-2 leading-relaxed">High weekend ratios often indicate impulsive leisure and entertainment spending.</p>
                           </div>
                        </div>
                     </div>
 
                     {/* Frequent Categories */}
-                    <div className="bg-[#0d1117] p-5 rounded-2xl border border-slate-800">
+                    <div className="bg-[#141516] p-5 rounded-2xl border border-zinc-800">
                        <h3 className="text-sm font-bold text-white mb-4">High-Frequency Habits</h3>
                        {anomalyAnalysis.frequencyHabits.length > 0 ? (
                           <div className="space-y-3">
                              {anomalyAnalysis.frequencyHabits.map((habit, idx) => (
-                                <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-slate-800/30">
-                                   <span className="text-xs font-medium text-slate-300 flex items-center gap-2">
+                                <div key={idx} className="flex items-center justify-between p-2 rounded-lg bg-zinc-800/30">
+                                   <span className="text-xs font-medium text-zinc-300 flex items-center gap-2">
                                       <span className="w-2.5 h-2.5 rounded-full" style={{backgroundColor: CATEGORY_COLORS[habit.category] || '#fff'}}></span>
                                       {habit.category}
                                    </span>
-                                   <span className="text-xs font-mono text-slate-400 bg-slate-800 px-2 py-1 rounded-sm">{habit.count} txns</span>
+                                   <span className="text-xs font-mono text-zinc-400 bg-zinc-800 px-2 py-1 rounded-sm">{habit.count} txns</span>
                                 </div>
                              ))}
                           </div>
                        ) : (
-                          <div className="text-xs text-slate-500 h-full flex items-center justify-center">No high-frequency spending habits detected.</div>
+                          <div className="text-xs text-zinc-500 h-full flex items-center justify-center">No high-frequency spending habits detected.</div>
                        )}
                     </div>
                   </div>
 
                   {/* Anomalies List */}
-                  <div className="bg-[#0d1117] p-5 rounded-2xl border border-slate-800 mt-6">
+                  <div className="bg-[#141516] p-5 rounded-2xl border border-zinc-800 mt-6">
                      <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 text-rose-400" />
                         Anomalous High-Value Outflows
@@ -3538,7 +3532,7 @@ export default function App() {
                               <div key={tx.id} className="flex justify-between items-center p-3 bg-rose-500/5 rounded-xl border border-rose-500/20">
                                  <div>
                                     <p className="text-xs font-bold text-white">{tx.description}</p>
-                                    <p className="text-[10px] text-slate-500 font-mono mt-0.5">{tx.date} • {tx.category}</p>
+                                    <p className="text-[10px] text-zinc-500 font-mono mt-0.5">{tx.date} • {tx.category}</p>
                                  </div>
                                  <div className="text-sm font-bold text-rose-400 font-mono">
                                     -{fmt(Number(tx.amount))}
@@ -3546,7 +3540,7 @@ export default function App() {
                               </div>
                            ))
                         ) : (
-                           <div className="text-xs text-slate-500 py-4 text-center border border-dashed border-slate-800 rounded-xl">No spending outliers detected above the statistical baseline.</div>
+                           <div className="text-xs text-zinc-500 py-4 text-center border border-dashed border-zinc-800 rounded-xl">No spending outliers detected above the statistical baseline.</div>
                         )}
                      </div>
                   </div>
@@ -3560,17 +3554,17 @@ export default function App() {
               <div className="space-y-6 anim-slide-in">
                 {/* Real portfolio or simulated trading */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex flex-wrap p-1 rounded-2xl bg-[#161b22] border border-slate-800/80 self-start">
+                  <div className="flex flex-wrap p-1 rounded-2xl bg-[#1f2021] border border-zinc-800/80 self-start">
                     {[['real', 'My Assets', Wallet], ['simulation', 'Simulated Trading', FlaskConical], ['analysis', 'Stock Analysis', LineChartIcon], ['news', 'Market News', Newspaper]].map(([id, label, Icon]) => (
-                      <button key={id} onClick={() => setPortfolioView(id)} className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wide flex items-center gap-2 cursor-pointer transition-all ${portfolioView === id ? 'bg-[#00f2fe] text-[#0d1117]' : 'text-slate-400 hover:text-white'}`}>
+                      <button key={id} onClick={() => setPortfolioView(id)} className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wide flex items-center gap-2 cursor-pointer transition-all ${portfolioView === id ? 'bg-[#31b4ab] text-[#141516]' : 'text-zinc-400 hover:text-white'}`}>
                         <Icon className="w-3.5 h-3.5" /> {label}
                       </button>
                     ))}
                   </div>
-                  <p className="text-[11px] text-slate-500">{portfolioView === 'real' ? 'Your real holdings and other assets, with live prices.' : portfolioView === 'analysis' ? 'Indicators, risk statistics and valuation for any HK or US stock.' : portfolioView === 'news' ? 'Live headlines; stories about your holdings are tagged.' : 'Virtual money only. Your real assets are not affected.'}</p>
+                  <p className="text-[11px] text-zinc-500">{portfolioView === 'real' ? 'Your real holdings and other assets, with live prices.' : portfolioView === 'analysis' ? 'Indicators, risk statistics and valuation for any HK or US stock.' : portfolioView === 'news' ? 'Live headlines; stories about your holdings are tagged.' : 'Virtual money only. Your real assets are not affected.'}</p>
                 </div>
 
-                <Suspense fallback={<div className="flex items-center justify-center gap-2 py-16 text-xs text-slate-500"><Loader2 className="w-4 h-4 animate-spin" /> Loading…</div>}>
+                <Suspense fallback={<div className="flex items-center justify-center gap-2 py-16 text-xs text-zinc-500"><Loader2 className="w-4 h-4 animate-spin" /> Loading…</div>}>
                 {portfolioView === 'simulation' && (
                   <PaperTrading account={paperAccount} onChange={handleSavePaperAccount} fetchQuote={fetchLiveStockQuote} searchSymbols={searchMarketSymbols}
                     presetSymbol={tradePreset} onAnalyse={(sym) => { setAnalysisSymbol(sym); setPortfolioView('analysis'); }} />
@@ -3586,17 +3580,17 @@ export default function App() {
 
                 {portfolioView === 'real' && (<>
                 {/* Net worth across everything the user owns and owes */}
-                <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
+                <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
-                      <span className="text-xs font-mono uppercase text-slate-500">Total Net Worth</span>
-                      <div className={`text-3xl font-black mt-1 ${netWorth >= 0 ? 'text-white' : 'text-rose-400'}`}>{netWorth < 0 ? '−' : ''}{fmtAuto(Math.abs(Math.round(netWorth)))}</div>
-                      <p className="text-[10px] text-slate-500 mt-0.5">Cash in your ledger + stocks + other assets − debts</p>
+                      <span className="text-xs text-zinc-500">Total Net Worth</span>
+                      <div className={`text-3xl font-semibold mt-1 ${netWorth >= 0 ? 'text-white' : 'text-rose-400'}`}>{netWorth < 0 ? '−' : ''}{fmtAuto(Math.abs(Math.round(netWorth)))}</div>
+                      <p className="text-[10px] text-zinc-500 mt-0.5">Cash in your ledger + stocks + other assets − debts</p>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                      {[['Cash', liquidCash, 'text-emerald-300'], ['Stocks', portfolioTotalValue, 'text-[#00f2fe]'], ['Other assets', otherAssetsTotal, 'text-violet-300'], ['Debts', -(debtAmount + creditCardOwed), 'text-rose-300']].map(([k, v, c]) => (
-                        <div key={k} className="px-3 py-2 rounded-xl bg-[#0d1117] border border-slate-800">
-                          <div className="text-[10px] font-mono uppercase text-slate-500">{k}</div>
+                      {[['Cash', liquidCash, 'text-emerald-300'], ['Stocks', portfolioTotalValue, 'text-[#31b4ab]'], ['Other assets', otherAssetsTotal, 'text-violet-300'], ['Debts', -(debtAmount + creditCardOwed), 'text-rose-300']].map(([k, v, c]) => (
+                        <div key={k} className="px-3 py-2 rounded-xl bg-[#141516] border border-zinc-800">
+                          <div className="text-[11px] text-zinc-500">{k}</div>
                           <div className={`font-bold font-mono ${c}`}>{v < 0 ? '−' : ''}{fmtAuto(Math.abs(Math.round(v)))}</div>
                         </div>
                       ))}
@@ -3604,7 +3598,7 @@ export default function App() {
                   </div>
                   {insights.snapshot.allocation.length > 0 && (
                     <div className="mt-4">
-                      <div className="flex h-2.5 rounded-full overflow-hidden bg-slate-800">
+                      <div className="flex h-2.5 rounded-full overflow-hidden bg-zinc-800">
                         {insights.snapshot.allocation.map((a, i) => {
                           const total = insights.snapshot.allocation.reduce((sum, x) => sum + x.value, 0);
                           return <div key={a.name} style={{ width: `${(a.value / total) * 100}%`, backgroundColor: ALLOCATION_COLORS[a.name] || CHART_PALETTE[i % CHART_PALETTE.length] }} title={`${a.name}: ${fmtAuto(Math.round(a.value))}`} />;
@@ -3614,7 +3608,7 @@ export default function App() {
                         {insights.snapshot.allocation.map((a, i) => {
                           const total = insights.snapshot.allocation.reduce((sum, x) => sum + x.value, 0);
                           return (
-                            <span key={a.name} className="text-[10px] font-mono text-slate-400 flex items-center gap-1.5">
+                            <span key={a.name} className="text-[10px] font-mono text-zinc-400 flex items-center gap-1.5">
                               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: ALLOCATION_COLORS[a.name] || CHART_PALETTE[i % CHART_PALETTE.length] }} />
                               {a.name} {((a.value / total) * 100).toFixed(0)}%
                             </span>
@@ -3626,26 +3620,26 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <span className="text-xs font-mono uppercase text-slate-500">Total Market Valuation</span>
-                    <div className="text-2xl font-black text-white mt-1">{fmt(portfolioTotalValue)}</div>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <span className="text-xs text-zinc-500">Total Market Valuation</span>
+                    <div className="text-2xl font-semibold text-white mt-1">{fmt(portfolioTotalValue)}</div>
                   </div>
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <span className="text-xs font-mono uppercase text-slate-500">Cost Basis</span>
-                    <div className="text-2xl font-black text-slate-300 mt-1">{fmt(portfolioTotalCost)}</div>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <span className="text-xs text-zinc-500">Cost Basis</span>
+                    <div className="text-2xl font-semibold text-zinc-300 mt-1">{fmt(portfolioTotalCost)}</div>
                   </div>
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <span className="text-xs font-mono uppercase text-slate-500">Unrealized P&L</span>
-                    <div className={`text-2xl font-black mt-1 ${portfolioUnrealizedGain >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <span className="text-xs text-zinc-500">Unrealized P&L</span>
+                    <div className={`text-2xl font-semibold mt-1 ${portfolioUnrealizedGain >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                       {portfolioUnrealizedGain >= 0 ? '+' : ''}{fmt(portfolioUnrealizedGain)} ({portfolioGainPercent}%)
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
                   <div>
-                    <h3 className="font-bold text-white flex items-center gap-2"><TrendingUp className="w-4 h-4 text-[#00f2fe]"/> Stocks & ETFs</h3>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <h3 className="font-bold text-white flex items-center gap-2"><TrendingUp className="w-4 h-4 text-[#31b4ab]"/> Stocks & ETFs</h3>
+                    <p className="text-[11px] text-zinc-400 mt-0.5">
                       {marketFeedDown ? 'Live price feed unreachable right now — showing your last saved prices.' : lastMarketSyncTime ? `Live prices • auto-refresh every 30s • updated ${lastMarketSyncTime} (FX USD/HKD = 7.82)` : 'Connecting to live price feed...'}
                     </p>
                   </div>
@@ -3654,21 +3648,21 @@ export default function App() {
                     <button 
                       onClick={handleSyncMarketPrices}
                       disabled={isSyncingMarket}
-                      className="bg-[#21262d] hover:bg-[#30363d] text-white border border-slate-700 px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                      className="bg-[#242526] hover:bg-[#2e2f31] text-white border border-zinc-700 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${isSyncingMarket ? 'animate-spin' : ''}`} />
                       <span>{isSyncingMarket ? 'Syncing...' : 'Sync Prices'}</span>
                     </button>
 
-                    <button onClick={() => setShowAddStockModal(true)} className="bg-[#00f2fe] text-[#0d1117] hover:bg-cyan-400 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-md cursor-pointer">
+                    <button onClick={() => setShowAddStockModal(true)} className="btn btn-brand px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
                       <Plus className="w-4 h-4" /> Add Stock
                     </button>
                   </div>
                 </div>
 
-                <div className="bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-x-auto mb-6">
-                  <table className="w-full text-left text-sm text-slate-300 min-w-[620px]">
-                    <thead className="bg-[#0d1117] border-b border-slate-800 text-slate-500 uppercase text-[10px] font-mono">
+                <div className="bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-x-auto mb-6">
+                  <table className="w-full text-left text-sm text-zinc-300 min-w-[620px]">
+                    <thead className="bg-[#141516] border-b border-zinc-800 text-zinc-500 text-[11px]">
                       <tr>
                         <th className="py-3.5 px-5">Symbol</th>
                         <th className="py-3.5 px-5 text-right">Shares</th>
@@ -3678,10 +3672,10 @@ export default function App() {
                         <th className="py-3.5 px-5 text-center">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-zinc-800/60">
                       {filteredPortfolio.length === 0 && (
                         <tr>
-                          <td colSpan="6" className="py-8 text-center text-xs text-slate-600">No assets in portfolio matching search.</td>
+                          <td colSpan="6" className="py-8 text-center text-xs text-zinc-600">No assets in portfolio matching search.</td>
                         </tr>
                       )}
                       {filteredPortfolio.map(item => {
@@ -3692,16 +3686,16 @@ export default function App() {
                         const isPositive = Number(gainPercent) >= 0;
 
                         return (
-                          <tr key={item.id} className="hover:bg-slate-800/20">
+                          <tr key={item.id} className="hover:bg-zinc-800/20">
                             <td className="py-3.5 px-5 font-bold text-white">
                               <div className="flex items-center gap-2">
                                 <span>{item.symbol}</span>
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-slate-800 text-slate-400 border border-slate-700">{currency}</span>
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-zinc-800 text-zinc-400 border border-zinc-700">{currency}</span>
                               </div>
-                              <span className="block text-xs font-normal text-slate-500 mt-0.5">{item.name}</span>
+                              <span className="block text-xs font-normal text-zinc-500 mt-0.5">{item.name}</span>
                             </td>
                             <td className="py-3.5 px-5 text-right font-mono">{item.shares}</td>
-                            <td className="py-3.5 px-5 text-right font-mono text-slate-400">
+                            <td className="py-3.5 px-5 text-right font-mono text-zinc-400">
                               {money.fmtIn(item.buyPrice, currency)}
                             </td>
                             <td className="py-3.5 px-5 text-right font-mono text-white">
@@ -3722,7 +3716,7 @@ export default function App() {
                               {fmt(valueInHkd)}
                             </td>
                             <td className="py-3.5 px-5 text-center">
-                              <button onClick={() => handleDeleteStock(item.id)} className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                              <button onClick={() => handleDeleteStock(item.id)} className="text-zinc-500 hover:text-rose-400 p-1 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                             </td>
                           </tr>
                         );
@@ -3742,19 +3736,19 @@ export default function App() {
                 />
 
                 {/* NEW: Portfolio Dashboard Enhancements */}
-                <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md mb-6">
-                  <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-1">Portfolio Growth</h3>
-                  <p className="text-[10px] text-slate-500 mb-4">Value of your current holdings at each day's real closing price (last 30 trading days).</p>
+                <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md mb-6">
+                  <h3 className="text-xs font-bold text-white mb-1">Portfolio Growth</h3>
+                  <p className="text-[10px] text-zinc-500 mb-4">Value of your current holdings at each day's real closing price (last 30 trading days).</p>
                   <div className="h-64 w-full">
-                    {portfolio.length === 0 ? <div className="text-xs text-slate-500 h-full flex items-center justify-center">Add assets to see growth.</div> :
-                    portfolioGrowth.length === 0 ? <div className="text-xs text-slate-500 h-full flex items-center justify-center">{marketFeedDown ? 'Price history unavailable while the live feed is unreachable.' : 'Loading price history...'}</div> :
+                    {portfolio.length === 0 ? <div className="text-xs text-zinc-500 h-full flex items-center justify-center">Add assets to see growth.</div> :
+                    portfolioGrowth.length === 0 ? <div className="text-xs text-zinc-500 h-full flex items-center justify-center">{marketFeedDown ? 'Price history unavailable while the live feed is unreachable.' : 'Loading price history...'}</div> :
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={portfolioGrowth}>
                         {CHART_GRADIENT_DEFS}
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#21262d" opacity={0.6} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#242526" opacity={0.6} />
                         <XAxis dataKey="date" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                         <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
-                        <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '11px' }} formatter={(val) => [`${fmtAuto(Number(val))}`, 'Value']} />
+                        <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '11px' }} formatter={(val) => [`${fmtAuto(Number(val))}`, 'Value']} />
                         {/* Solid green on days the value rose, solid red on days it fell */}
                         <Bar dataKey="value" radius={[3, 3, 0, 0]}>
                           {portfolioGrowth.map((entry, index) => (
@@ -3767,10 +3761,10 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Portfolio Diversity</h3>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <h3 className="text-xs font-bold text-white mb-4">Portfolio Diversity</h3>
                     <div className="h-56 w-full">
-                      {diversityData.length === 0 ? <div className="text-xs text-slate-500 h-full flex items-center justify-center">No portfolio data</div> :
+                      {diversityData.length === 0 ? <div className="text-xs text-zinc-500 h-full flex items-center justify-center">No portfolio data</div> :
                       <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                           <Pie data={diversityData} cx="50%" cy="50%" innerRadius={60} outerRadius={85} paddingAngle={4} cornerRadius={6} dataKey="value" label={renderPieLabel} labelLine={false}>
@@ -3778,20 +3772,20 @@ export default function App() {
                               <Cell key={`cell-${index}`} fill={colorFor(entry.name, index)} stroke="none" />
                             ))}
                           </Pie>
-                          <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', borderRadius: '8px', color: '#fff', fontSize: '11px' }} formatter={(val) => [`${fmt0(val)}`, 'Value']} />
+                          <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', borderRadius: '8px', color: '#fff', fontSize: '11px' }} formatter={(val) => [`${fmt0(val)}`, 'Value']} />
                         </PieChart>
                       </ResponsiveContainer>}
                     </div>
                   </div>
                   
-                  <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">Account Activity</h3>
+                  <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md">
+                    <h3 className="text-xs font-bold text-white mb-4">Account Activity</h3>
                     <div className="space-y-4 max-h-56 overflow-y-auto pr-2">
                       {accountBalances.map(acc => (
-                        <div key={acc.name} className="flex justify-between items-center border-b border-slate-800/50 pb-3 last:border-0 last:pb-0">
+                        <div key={acc.name} className="flex justify-between items-center border-b border-zinc-800/50 pb-3 last:border-0 last:pb-0">
                           <div>
                             <div className="text-lg font-bold text-white">{fmt(acc.value)}</div>
-                            <div className="text-[10px] font-mono text-slate-500 uppercase">{acc.name}</div>
+                            <div className="text-[11px] text-zinc-500">{acc.name}</div>
                           </div>
                         </div>
                       ))}
@@ -3803,26 +3797,26 @@ export default function App() {
 
                 {/* LIVE MARKET NEWS (4th tab) */}
                 {portfolioView === 'news' && (
-                <div className="bg-[#161b22] p-6 rounded-3xl border border-slate-800/80 shadow-md space-y-6">
+                <div className="bg-[#1f2021] p-6 rounded-3xl border border-zinc-800/80 shadow-md space-y-6">
                   
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
                     <div>
                       <h2 className="text-base font-bold text-white flex items-center gap-2">
-                        <Newspaper className="w-4 h-4 text-[#00f2fe]" /> Live Market Intelligence (RSS)
+                        <Newspaper className="w-4 h-4 text-[#31b4ab]" /> Live Market Intelligence (RSS)
                       </h2>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="text-xs text-zinc-400 mt-0.5">
                         Live headlines from Yahoo Finance, SCMP, CNBC and RTHK • auto-refresh every 5 min • stories about your holdings are tagged.
                       </p>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="text-[10px] font-mono text-slate-500 hidden sm:inline">
+                      <span className="text-[10px] font-mono text-zinc-500 hidden sm:inline">
                         Updated {lastNewsSyncTime}
                       </span>
                       <button 
                         onClick={handleRefreshNews}
                         disabled={isSyncingNews}
-                        className="bg-[#21262d] hover:bg-[#30363d] text-white border border-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                        className="bg-[#242526] hover:bg-[#2e2f31] text-white border border-zinc-700 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${isSyncingNews ? 'animate-spin' : ''}`} />
                         <span>{isSyncingNews ? 'Syncing...' : 'Refresh'}</span>
@@ -3832,36 +3826,36 @@ export default function App() {
 
                   <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2">
                     {filteredNews.length === 0 ? (
-                      <div className="p-8 text-center text-xs text-slate-500 bg-[#0d1117] rounded-2xl border border-slate-800/60">
+                      <div className="p-8 text-center text-xs text-zinc-500 bg-[#141516] rounded-2xl border border-zinc-800/60">
                         {isSyncingNews ? "Fetching live market news..." : "Live news feed is unreachable right now. Press Refresh to try again."}
                       </div>
                     ) : (
                       filteredNews.map(item => (
                         <div 
                           key={item.id} 
-                          className="p-4 bg-[#0d1117] border border-slate-800/80 hover:border-slate-700 rounded-2xl transition-all space-y-2.5 group"
+                          className="p-4 bg-[#141516] border border-zinc-800/80 hover:border-zinc-700 rounded-2xl transition-all space-y-2.5 group"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
+                              <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                                 item.symbols.length > 0 ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' :
                                 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
                               }`}>
                                 {item.symbols.length > 0 ? item.symbols.join(' · ') : item.impact}
                               </span>
-                              <span className="text-[11px] font-mono text-[#00f2fe]">{item.source}</span>
-                              <span className="text-[10px] text-slate-500">• {formatTimeAgo(item.publishedAt)}</span>
+                              <span className="text-[11px] font-mono text-[#31b4ab]">{item.source}</span>
+                              <span className="text-[10px] text-zinc-500">• {formatTimeAgo(item.publishedAt)}</span>
                             </div>
                           </div>
 
-                          <h3 className="text-sm font-bold text-white group-hover:text-[#00f2fe] transition-colors flex items-center justify-between gap-2">
+                          <h3 className="text-sm font-bold text-white group-hover:text-[#31b4ab] transition-colors flex items-center justify-between gap-2">
                             <a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:underline">
                               <span>{item.title}</span>
-                              <ExternalLink className="w-3.5 h-3.5 text-slate-600 inline shrink-0" />
+                              <ExternalLink className="w-3.5 h-3.5 text-zinc-600 inline shrink-0" />
                             </a>
                           </h3>
 
-                          <p className="text-xs text-slate-400 leading-relaxed">
+                          <p className="text-xs text-zinc-400 leading-relaxed">
                             {item.summary}
                           </p>
                         </div>
@@ -3878,17 +3872,17 @@ export default function App() {
             {/* STRATEGIC WEALTH MODELER TAB */}
             {activeTab === 'simulator' && (
               <div className="space-y-6 anim-slide-in">
-                <div className="bg-[#161b22] p-6 rounded-2xl border border-slate-800/80 shadow-md">
+                <div className="bg-[#1f2021] p-6 rounded-2xl border border-zinc-800/80 shadow-md">
                   <h2 className="text-base font-bold text-white mb-2 flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-[#00f2fe]" /> Wealth Planner
+                    <Sliders className="w-4 h-4 text-[#31b4ab]" /> Wealth Planner
                   </h2>
-                  <p className="text-xs text-slate-400 mb-6">Test live financial life events and compound wealth towards your target.</p>
+                  <p className="text-xs text-zinc-400 mb-6">Test live financial life events and compound wealth towards your target.</p>
 
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div className="space-y-5 bg-[#0d1117] p-5 rounded-2xl border border-slate-800/80">
+                    <div className="space-y-5 bg-[#141516] p-5 rounded-2xl border border-zinc-800/80">
                       
-                      <div className="pb-4 border-b border-slate-800">
-                         <h3 className="text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-3">Interactive Life Scenarios</h3>
+                      <div className="pb-4 border-b border-zinc-800">
+                         <h3 className="text-[11px] text-zinc-400 mb-3">Interactive Life Scenarios</h3>
                          <div className="grid grid-cols-2 gap-2">
                             <button onClick={() => setSimInitial(p => Math.max(0, Math.floor(p * 0.8)))} className="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 rounded-xl text-[10px] font-bold text-left transition-colors">📉 Market Crash (-20%)</button>
                             <button onClick={() => setSimMonthly(p => Math.min(500000, p + 10000))} className="p-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 rounded-xl text-[10px] font-bold text-left transition-colors">📈 Job Promotion (+10k/mo)</button>
@@ -3898,59 +3892,59 @@ export default function App() {
                       </div>
 
                       <div>
-                        <label className="text-xs font-mono text-slate-300 flex justify-between mb-2">
+                        <label className="text-xs font-mono text-zinc-300 flex justify-between mb-2">
                           <span>Initial Capital</span>
                           <span className="text-white font-bold">{fmtAuto(simInitial)}</span>
                         </label>
-                        <input type="range" min="0" max="5000000" step="10000" value={simInitial} onChange={e => setSimInitial(Number(e.target.value))} className="w-full accent-[#00f2fe]" />
+                        <input type="range" min="0" max="5000000" step="10000" value={simInitial} onChange={e => setSimInitial(Number(e.target.value))} className="w-full accent-[#31b4ab]" />
                       </div>
                       <div>
-                        <label className="text-xs font-mono text-slate-300 flex justify-between mb-2">
+                        <label className="text-xs font-mono text-zinc-300 flex justify-between mb-2">
                           <span>Monthly Deposit</span>
                           <span className="text-white font-bold">{fmtAuto(simMonthly)}</span>
                         </label>
                         {/* Expanded max to 500,000 */}
-                        <input type="range" min="1000" max="500000" step="1000" value={simMonthly} onChange={e => setSimMonthly(Number(e.target.value))} className="w-full accent-[#00f2fe]" />
+                        <input type="range" min="1000" max="500000" step="1000" value={simMonthly} onChange={e => setSimMonthly(Number(e.target.value))} className="w-full accent-[#31b4ab]" />
                       </div>
                       <div>
-                        <label className="text-xs font-mono text-slate-300 flex justify-between mb-2">
+                        <label className="text-xs font-mono text-zinc-300 flex justify-between mb-2">
                           <span>Expected Return</span>
                           <span className="text-white font-bold">{simRate}% / year</span>
                         </label>
-                        <input type="range" min="1" max="15" step="0.5" value={simRate} onChange={e => setSimRate(Number(e.target.value))} className="w-full accent-[#00f2fe]" />
+                        <input type="range" min="1" max="15" step="0.5" value={simRate} onChange={e => setSimRate(Number(e.target.value))} className="w-full accent-[#31b4ab]" />
                       </div>
                       <div>
-                        <label className="text-xs font-mono text-slate-300 flex justify-between mb-2">
+                        <label className="text-xs font-mono text-zinc-300 flex justify-between mb-2">
                           <span>Time Horizon</span>
                           <span className="text-white font-bold">{simYears} Years</span>
                         </label>
-                        <input type="range" min="1" max="30" step="1" value={simYears} onChange={e => setSimYears(Number(e.target.value))} className="w-full accent-[#00f2fe]" />
+                        <input type="range" min="1" max="30" step="1" value={simYears} onChange={e => setSimYears(Number(e.target.value))} className="w-full accent-[#31b4ab]" />
                       </div>
                     </div>
 
                     <div className="lg:col-span-2 space-y-4">
-                      <div className="h-72 w-full bg-[#0d1117] border border-slate-800 rounded-2xl p-4">
+                      <div className="h-72 w-full bg-[#141516] border border-zinc-800 rounded-2xl p-4">
                         <ResponsiveContainer width="100%" height="100%">
                           <AreaChart data={simulationTrajectory}>
                             <defs>
                               <linearGradient id="colorBal" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#00f2fe" stopOpacity={0.4}/>
-                                <stop offset="95%" stopColor="#00f2fe" stopOpacity={0}/>
+                                <stop offset="5%" stopColor="#31b4ab" stopOpacity={0.16}/>
+                                <stop offset="95%" stopColor="#31b4ab" stopOpacity={0.16}/>
                               </linearGradient>
                             </defs>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#21262d" opacity={0.6} />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#242526" opacity={0.6} />
                             <XAxis dataKey="year" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                             <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
-                            <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', color: '#fff', fontSize: '11px' }} formatter={(val) => [`${fmtAuto(val)}`, 'Value']} />
-                            <Area type="monotone" dataKey="balance" stroke="#00f2fe" strokeWidth={2.5} fillOpacity={1} fill="url(#colorBal)" name="Portfolio Value" />
+                            <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', color: '#fff', fontSize: '11px' }} formatter={(val) => [`${fmtAuto(val)}`, 'Value']} />
+                            <Area type="monotone" dataKey="balance" stroke="#31b4ab" strokeWidth={2.5} fillOpacity={1} fill="url(#colorBal)" name="Portfolio Value" />
                             <Area type="monotone" dataKey="invested" stroke="#8b949e" strokeDasharray="4 4" strokeWidth={1.5} fillOpacity={0} name="Total Principal" />
                           </AreaChart>
                         </ResponsiveContainer>
                       </div>
 
-                      <div className="p-4 bg-[#0d1117] rounded-xl border border-slate-800 flex justify-between items-center text-xs font-mono">
-                        <span className="text-slate-400">Projected Value at Year {simYears}:</span>
-                        <span className="text-xl font-bold text-[#00f2fe]">
+                      <div className="p-4 bg-[#141516] rounded-xl border border-zinc-800 flex justify-between items-center text-xs font-mono">
+                        <span className="text-zinc-400">Projected Value at Year {simYears}:</span>
+                        <span className="text-xl font-bold text-[#31b4ab]">
                           {fmtAuto(simulationTrajectory[simulationTrajectory.length - 1]?.balance)}
                         </span>
                       </div>
@@ -3963,17 +3957,17 @@ export default function App() {
             {/* DEBT HEALTH TAB */}
             {activeTab === 'debt' && (
               <div className="space-y-6 anim-slide-in">
-                <div className="bg-[#161b22] p-6 rounded-2xl border border-slate-800/80 shadow-md">
+                <div className="bg-[#1f2021] p-6 rounded-2xl border border-zinc-800/80 shadow-md">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
                     <div>
                       <h2 className="text-base font-bold text-white mb-1 flex items-center gap-2">
                         <CreditCard className="w-4 h-4 text-rose-400" /> My Debts
                       </h2>
-                      <p className="text-xs text-slate-400">Record every card, loan or instalment you owe. A.F.A. saves the list to your account and builds a payoff plan from it.</p>
+                      <p className="text-xs text-zinc-400">Record every card, loan or instalment you owe. A.F.A. saves the list to your account and builds a payoff plan from it.</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       <span className="text-[11px] font-mono" data-testid="debt-save-status">
-                        {debtSaveState.status === 'saving' && <span className="text-slate-400">Saving…</span>}
+                        {debtSaveState.status === 'saving' && <span className="text-zinc-400">Saving…</span>}
                         {debtSaveState.status === 'dirty' && <span className="text-amber-400">Unsaved changes</span>}
                         {debtSaveState.status === 'saved' && debtSaveState.at && <span className="text-emerald-400 flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Saved {new Date(debtSaveState.at).toLocaleString('en-HK', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>}
                         {debtSaveState.status === 'error' && <span className="text-rose-400">{debtSaveState.message}</span>}
@@ -3981,7 +3975,7 @@ export default function App() {
                       <button
                         onClick={handleSaveDebtPlan}
                         disabled={isSavingDebt}
-                        className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all disabled:opacity-60"
+                        className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all disabled:opacity-60"
                       >
                         {isSavingDebt ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                         <span>Save debts</span>
@@ -3990,43 +3984,43 @@ export default function App() {
                   </div>
 
                   {/* Add a debt */}
-                  <form onSubmit={handleAddDebt} className="grid grid-cols-2 md:grid-cols-6 gap-3 bg-[#0d1117] p-4 rounded-2xl border border-slate-800/80 mb-5">
+                  <form onSubmit={handleAddDebt} className="grid grid-cols-2 md:grid-cols-6 gap-3 bg-[#141516] p-4 rounded-2xl border border-zinc-800/80 mb-5">
                     <div className="col-span-2 md:col-span-2">
-                      <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1">Name</label>
-                      <input type="text" placeholder="e.g. HSBC Red card" value={debtDraft.name} onChange={e => setDebtDraft(d => ({ ...d, name: e.target.value }))} className="w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
+                      <label className="text-[11px] text-zinc-400 block mb-1">Name</label>
+                      <input type="text" placeholder="e.g. HSBC Red card" value={debtDraft.name} onChange={e => setDebtDraft(d => ({ ...d, name: e.target.value }))} className="input w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
                     </div>
                     <div className="col-span-2 md:col-span-1">
-                      <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1">Type</label>
-                      <select value={debtDraft.type} onChange={e => setDebtDraft(d => ({ ...d, type: e.target.value }))} className="w-full px-3 py-2 glass-input rounded-lg text-sm text-white [&>option]:bg-[#161b22]">
+                      <label className="text-[11px] text-zinc-400 block mb-1">Type</label>
+                      <select value={debtDraft.type} onChange={e => setDebtDraft(d => ({ ...d, type: e.target.value }))} className="w-full px-3 py-2 glass-input rounded-lg text-sm text-white [&>option]:bg-[#1f2021]">
                         {DEBT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1">Balance ({homeCurrency})</label>
-                      <input type="number" min="0" required placeholder="20000" value={debtDraft.balance} onChange={e => setDebtDraft(d => ({ ...d, balance: e.target.value }))} className="w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
+                      <label className="text-[11px] text-zinc-400 block mb-1">Balance ({homeCurrency})</label>
+                      <input type="number" min="0" required placeholder="20000" value={debtDraft.balance} onChange={e => setDebtDraft(d => ({ ...d, balance: e.target.value }))} className="input w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
                     </div>
                     <div>
-                      <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1">APR %</label>
-                      <input type="number" min="0" step="0.1" placeholder="24" value={debtDraft.apr} onChange={e => setDebtDraft(d => ({ ...d, apr: e.target.value }))} className="w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
+                      <label className="text-[11px] text-zinc-400 block mb-1">APR %</label>
+                      <input type="number" min="0" step="0.1" placeholder="24" value={debtDraft.apr} onChange={e => setDebtDraft(d => ({ ...d, apr: e.target.value }))} className="input w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
                     </div>
                     <div>
-                      <label className="text-[10px] font-mono text-slate-400 uppercase block mb-1">Min / month</label>
-                      <input type="number" min="0" placeholder="800" value={debtDraft.minPay} onChange={e => setDebtDraft(d => ({ ...d, minPay: e.target.value }))} className="w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
+                      <label className="text-[11px] text-zinc-400 block mb-1">Min / month</label>
+                      <input type="number" min="0" placeholder="800" value={debtDraft.minPay} onChange={e => setDebtDraft(d => ({ ...d, minPay: e.target.value }))} className="input w-full px-3 py-2 glass-input rounded-lg text-sm text-white" />
                     </div>
-                    <button type="submit" className="col-span-2 md:col-span-6 bg-[#00f2fe]/10 hover:bg-[#00f2fe]/20 text-[#00f2fe] border border-[#00f2fe]/30 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-all">
+                    <button type="submit" className="btn col-span-2 md:col-span-6 px-4 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-all">
                       <Plus className="w-4 h-4" /> Add debt
                     </button>
                   </form>
 
                   {/* Debt list (editable in place) */}
                   {debts.length === 0 ? (
-                    <div className="text-center py-10 border border-dashed border-slate-700 rounded-2xl text-sm text-slate-400">
+                    <div className="text-center py-10 border border-dashed border-zinc-700 rounded-2xl text-sm text-zinc-400">
                       No debts recorded yet. Add your first one above, then press <span className="text-rose-300 font-semibold">Save debts</span>.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto rounded-2xl border border-slate-800/80">
+                    <div className="overflow-x-auto rounded-2xl border border-zinc-800/80">
                       <table className="w-full text-sm min-w-[640px]">
-                        <thead className="bg-[#0d1117] text-[10px] font-mono uppercase text-slate-500">
+                        <thead className="bg-[#141516] text-[11px] text-zinc-500">
                           <tr>
                             <th className="text-left px-3 py-2">Debt</th>
                             <th className="text-left px-3 py-2">Type</th>
@@ -4042,32 +4036,32 @@ export default function App() {
                             const done = debtPayoffTrajectory.payoffOrder.find(p => p.id === d.id);
                             const coversInterest = (Number(d.minPay) || 0) > (Number(d.balance) || 0) * (Number(d.apr) || 0) / 1200;
                             return (
-                              <tr key={d.id} className="border-t border-slate-800/80">
-                                <td className="px-3 py-2"><input value={d.name} onChange={e => handleUpdateDebt(d.id, 'name', e.target.value)} className="w-full bg-transparent text-white outline-hidden focus:bg-[#0d1117] rounded-sm px-1" /></td>
+                              <tr key={d.id} className="border-t border-zinc-800/80">
+                                <td className="px-3 py-2"><input value={d.name} onChange={e => handleUpdateDebt(d.id, 'name', e.target.value)} className="w-full bg-transparent text-white outline-hidden focus:bg-[#141516] rounded-sm px-1" /></td>
                                 <td className="px-3 py-2">
-                                  <select value={d.type} onChange={e => handleUpdateDebt(d.id, 'type', e.target.value)} className="bg-transparent text-slate-300 text-xs outline-hidden [&>option]:bg-[#161b22]">
+                                  <select value={d.type} onChange={e => handleUpdateDebt(d.id, 'type', e.target.value)} className="bg-transparent text-zinc-300 text-xs outline-hidden [&>option]:bg-[#1f2021]">
                                     {DEBT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                                   </select>
                                 </td>
-                                <td className="px-3 py-2"><input type="number" min="0" value={d.balance} onChange={e => handleUpdateDebt(d.id, 'balance', e.target.value)} className="w-28 ml-auto block text-right bg-transparent text-white outline-hidden focus:bg-[#0d1117] rounded-sm px-1" /></td>
-                                <td className="px-3 py-2"><input type="number" min="0" step="0.1" value={d.apr} onChange={e => handleUpdateDebt(d.id, 'apr', e.target.value)} className="w-16 ml-auto block text-right bg-transparent text-white outline-hidden focus:bg-[#0d1117] rounded-sm px-1" /></td>
+                                <td className="px-3 py-2"><input type="number" min="0" value={d.balance} onChange={e => handleUpdateDebt(d.id, 'balance', e.target.value)} className="w-28 ml-auto block text-right bg-transparent text-white outline-hidden focus:bg-[#141516] rounded-sm px-1" /></td>
+                                <td className="px-3 py-2"><input type="number" min="0" step="0.1" value={d.apr} onChange={e => handleUpdateDebt(d.id, 'apr', e.target.value)} className="w-16 ml-auto block text-right bg-transparent text-white outline-hidden focus:bg-[#141516] rounded-sm px-1" /></td>
                                 <td className="px-3 py-2">
-                                  <input type="number" min="0" value={d.minPay} onChange={e => handleUpdateDebt(d.id, 'minPay', e.target.value)} className={`w-24 ml-auto block text-right bg-transparent outline-hidden focus:bg-[#0d1117] rounded-sm px-1 ${coversInterest || !(d.balance > 0) ? 'text-white' : 'text-amber-400'}`} title={coversInterest ? '' : 'This minimum does not cover the monthly interest'} />
+                                  <input type="number" min="0" value={d.minPay} onChange={e => handleUpdateDebt(d.id, 'minPay', e.target.value)} className={`w-24 ml-auto block text-right bg-transparent outline-hidden focus:bg-[#141516] rounded-sm px-1 ${coversInterest || !(d.balance > 0) ? 'text-white' : 'text-amber-400'}`} title={coversInterest ? '' : 'This minimum does not cover the monthly interest'} />
                                 </td>
                                 <td className="px-3 py-2 text-right text-xs font-mono text-emerald-400">{done ? `M${done.month}` : '—'}</td>
                                 <td className="px-3 py-2 text-right">
-                                  <button onClick={() => handleDeleteDebt(d.id)} aria-label={`Delete ${d.name}`} className="p-1.5 text-slate-500 hover:text-rose-400 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                                  <button onClick={() => handleDeleteDebt(d.id)} aria-label={`Delete ${d.name}`} className="p-1.5 text-zinc-500 hover:text-rose-400 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                                 </td>
                               </tr>
                             );
                           })}
                         </tbody>
-                        <tfoot className="bg-[#0d1117] text-xs font-mono">
-                          <tr className="border-t border-slate-800/80">
-                            <td className="px-3 py-2 text-slate-400" colSpan={2}>Total · {debts.length} debt{debts.length === 1 ? '' : 's'}</td>
+                        <tfoot className="bg-[#141516] text-xs font-mono">
+                          <tr className="border-t border-zinc-800/80">
+                            <td className="px-3 py-2 text-zinc-400" colSpan={2}>Total · {debts.length} debt{debts.length === 1 ? '' : 's'}</td>
                             <td className="px-3 py-2 text-right text-white font-bold">{fmtAuto(debtAmount)}</td>
-                            <td className="px-3 py-2 text-right text-slate-300">{debtRate}% avg</td>
-                            <td className="px-3 py-2 text-right text-slate-300">{fmtAuto((debtMinPay - (Number(debtExtra) || 0)))}</td>
+                            <td className="px-3 py-2 text-right text-zinc-300">{debtRate}% avg</td>
+                            <td className="px-3 py-2 text-right text-zinc-300">{fmtAuto((debtMinPay - (Number(debtExtra) || 0)))}</td>
                             <td colSpan={2}></td>
                           </tr>
                         </tfoot>
@@ -4077,28 +4071,28 @@ export default function App() {
                 </div>
 
                 {/* Payoff plan */}
-                <div className="bg-[#161b22] p-6 rounded-2xl border border-slate-800/80 shadow-md">
+                <div className="bg-[#1f2021] p-6 rounded-2xl border border-zinc-800/80 shadow-md">
                   <h2 className="text-base font-bold text-white mb-1 flex items-center gap-2">
                     <Target className="w-4 h-4 text-emerald-400" /> Payoff Plan
                   </h2>
-                  <p className="text-xs text-slate-400 mb-6">Every debt gets its minimum payment. Your extra money, plus any minimum freed up when a debt is cleared, goes to the debt your strategy picks.</p>
+                  <p className="text-xs text-zinc-400 mb-6">Every debt gets its minimum payment. Your extra money, plus any minimum freed up when a debt is cleared, goes to the debt your strategy picks.</p>
 
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <div className="space-y-4 bg-[#0d1117] p-5 rounded-2xl border border-slate-800/80">
+                    <div className="space-y-4 bg-[#141516] p-5 rounded-2xl border border-zinc-800/80">
                       <div>
-                        <label className="text-xs font-mono text-slate-300 block mb-1.5">Extra payment per month ({homeCurrency})</label>
-                        <input type="number" min="0" value={debtExtra || ''} placeholder="0" onChange={e => { setDebtExtra(Number(e.target.value) || 0); setDebtSaveState(prev => ({ ...prev, status: 'dirty' })); }} className="w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white" />
-                        <p className="text-[10px] text-slate-500 mt-1">On top of the minimums. Total each month: {fmtAuto(debtMinPay)}</p>
+                        <label className="text-xs font-mono text-zinc-300 block mb-1.5">Extra payment per month ({homeCurrency})</label>
+                        <input type="number" min="0" value={debtExtra || ''} placeholder="0" onChange={e => { setDebtExtra(Number(e.target.value) || 0); setDebtSaveState(prev => ({ ...prev, status: 'dirty' })); }} className="input w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white" />
+                        <p className="text-[10px] text-zinc-500 mt-1">On top of the minimums. Total each month: {fmtAuto(debtMinPay)}</p>
                       </div>
                       <div>
-                        <label className="text-xs font-mono text-slate-300 block mb-1.5">Payoff Strategy</label>
-                        <select value={debtStrategy} onChange={e => setDebtStrategy(e.target.value)} className="w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white [&>option]:bg-[#161b22]">
+                        <label className="text-xs font-mono text-zinc-300 block mb-1.5">Payoff Strategy</label>
+                        <select value={debtStrategy} onChange={e => setDebtStrategy(e.target.value)} className="w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white [&>option]:bg-[#1f2021]">
                           <option value="avalanche">Avalanche (highest APR first, least interest)</option>
                           <option value="snowball">Snowball (smallest balance first, quick wins)</option>
                         </select>
                       </div>
                       {debts.length > 1 && !debtPayoffTrajectory.stuck && !debtAltPlan.stuck && (
-                        <div className="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800 pt-3">
+                        <div className="text-[11px] text-zinc-400 leading-relaxed border-t border-zinc-800 pt-3">
                           {debtAltPlan.totalInterest > debtPayoffTrajectory.totalInterest
                             ? <>This strategy saves <span className="text-emerald-400 font-semibold">{fmtAuto((debtAltPlan.totalInterest - debtPayoffTrajectory.totalInterest))}</span> in interest compared with {debtStrategy === 'avalanche' ? 'snowball' : 'avalanche'}.</>
                             : debtAltPlan.totalInterest < debtPayoffTrajectory.totalInterest
@@ -4116,28 +4110,28 @@ export default function App() {
                         </div>
                       )}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="p-4 bg-[#0d1117] rounded-xl border border-slate-800">
-                          <span className="text-[10px] font-mono text-slate-500 uppercase">Debt-free in</span>
+                        <div className="p-4 bg-[#141516] rounded-xl border border-zinc-800">
+                          <span className="text-[11px] text-zinc-500">Debt-free in</span>
                           <div className="text-2xl font-bold text-emerald-400 mt-1">{debts.length === 0 ? '—' : debtPayoffTrajectory.stuck ? 'Never' : `${debtPayoffTrajectory.totalMonths} mo`}</div>
-                          {debtPayoffTrajectory.debtFreeLabel && <div className="text-[10px] text-slate-500 mt-0.5">{debtPayoffTrajectory.debtFreeLabel}</div>}
+                          {debtPayoffTrajectory.debtFreeLabel && <div className="text-[10px] text-zinc-500 mt-0.5">{debtPayoffTrajectory.debtFreeLabel}</div>}
                         </div>
-                        <div className="p-4 bg-[#0d1117] rounded-xl border border-slate-800">
-                          <span className="text-[10px] font-mono text-slate-500 uppercase">Total interest</span>
+                        <div className="p-4 bg-[#141516] rounded-xl border border-zinc-800">
+                          <span className="text-[11px] text-zinc-500">Total interest</span>
                           <div className="text-2xl font-bold text-rose-400 mt-1">{debts.length === 0 || debtPayoffTrajectory.stuck ? '—' : `${fmtAuto(debtPayoffTrajectory.totalInterest)}`}</div>
                         </div>
-                        <div className="p-4 bg-[#0d1117] rounded-xl border border-slate-800">
-                          <span className="text-[10px] font-mono text-slate-500 uppercase">Pay first</span>
+                        <div className="p-4 bg-[#141516] rounded-xl border border-zinc-800">
+                          <span className="text-[11px] text-zinc-500">Pay first</span>
                           <div className="text-base font-bold text-white mt-1.5 truncate">{debtPayoffTrajectory.payoffOrder[0]?.name || [...debts].filter(d => d.balance > 0).sort((a, b) => debtStrategy === 'snowball' ? a.balance - b.balance : b.apr - a.apr)[0]?.name || '—'}</div>
                         </div>
                       </div>
 
-                      <div className="h-56 w-full bg-[#0d1117] rounded-xl border border-slate-800 p-4">
+                      <div className="h-56 w-full bg-[#141516] rounded-xl border border-zinc-800 p-4">
                         <ResponsiveContainer width="100%" height="100%">
                           <AreaChart data={debtPayoffTrajectory.trajectory}>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#21262d" opacity={0.6} />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#242526" opacity={0.6} />
                             <XAxis dataKey="month" stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} minTickGap={16} />
                             <YAxis stroke="#8b949e" tick={{fontSize: 10}} tickLine={false} axisLine={false} tickFormatter={money.axis} />
-                            <Tooltip contentStyle={{ backgroundColor: '#161b22', borderColor: '#30363d', color: '#fff' }} formatter={v => [`${fmtAuto(Number(v))}`, 'Remaining balance']} />
+                            <Tooltip contentStyle={{ backgroundColor: '#1f2021', borderColor: '#2e2f31', color: '#fff' }} formatter={v => [`${fmtAuto(Number(v))}`, 'Remaining balance']} />
                             <Area type="monotone" dataKey="balance" stroke="#f43f5e" fill="#f43f5e" fillOpacity={0.2} name="Remaining Balance" />
                           </AreaChart>
                         </ResponsiveContainer>
@@ -4159,37 +4153,37 @@ export default function App() {
             {/* MPF & TAX TAB */}
             {activeTab === 'mpf' && (
               <div className="space-y-6 anim-slide-in">
-                <div className="bg-[#161b22] p-6 rounded-2xl border border-slate-800/80 shadow-md">
+                <div className="bg-[#1f2021] p-6 rounded-2xl border border-zinc-800/80 shadow-md">
                   <h2 className="text-base font-bold text-white mb-2 flex items-center gap-2">
                     <PiggyBank className="w-4 h-4 text-indigo-400" /> Hong Kong MPF & Tax Savings (TVC)
                   </h2>
-                  <p className="text-xs text-slate-400 mb-6">For people working in Hong Kong: MPF contributions and the salaries tax saved with Tax-Deductible Voluntary Contributions (TVC), worked out under Hong Kong rules. All figures here are in HK${homeCurrency !== 'HKD' ? `, whatever your app currency (${homeCurrency})` : ''}.</p>
+                  <p className="text-xs text-zinc-400 mb-6">For people working in Hong Kong: MPF contributions and the salaries tax saved with Tax-Deductible Voluntary Contributions (TVC), worked out under Hong Kong rules. All figures here are in HK${homeCurrency !== 'HKD' ? `, whatever your app currency (${homeCurrency})` : ''}.</p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-4 bg-[#0d1117] p-5 rounded-2xl border border-slate-800/80">
+                    <div className="space-y-4 bg-[#141516] p-5 rounded-2xl border border-zinc-800/80">
                       <div>
-                        <label className="text-xs font-mono text-slate-300 block mb-1.5">Monthly Employment Income (HKD)</label>
-                        <input type="number" value={mpfIncome || ''} onChange={e => setMpfIncome(e.target.value)} className="w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white" />
+                        <label className="text-xs font-mono text-zinc-300 block mb-1.5">Monthly Employment Income (HKD)</label>
+                        <input type="number" value={mpfIncome || ''} onChange={e => setMpfIncome(e.target.value)} className="input w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white" />
                       </div>
                       <div>
-                        <label className="text-xs font-mono text-slate-300 block mb-1.5">Monthly TVC Voluntary Contribution (HKD)</label>
-                        <input type="number" value={tvcMonthly || ''} onChange={e => setTvcMonthly(e.target.value)} className="w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white" />
+                        <label className="text-xs font-mono text-zinc-300 block mb-1.5">Monthly TVC Voluntary Contribution (HKD)</label>
+                        <input type="number" value={tvcMonthly || ''} onChange={e => setTvcMonthly(e.target.value)} className="input w-full px-4 py-2.5 glass-input rounded-xl text-sm text-white" />
                       </div>
                     </div>
 
                     <div className="space-y-4">
-                      <div className="p-4 bg-[#0d1117] rounded-xl border border-slate-800 flex justify-between items-center">
+                      <div className="p-4 bg-[#141516] rounded-xl border border-zinc-800 flex justify-between items-center">
                         <div>
-                          <span className="text-xs text-slate-400 font-mono block">Mandatory Monthly Employee Contribution</span>
-                          <span className="text-[10px] text-slate-500">(5% up to HK$1,500 max cap)</span>
+                          <span className="text-xs text-zinc-400 font-mono block">Mandatory Monthly Employee Contribution</span>
+                          <span className="text-[10px] text-zinc-500">(5% up to HK$1,500 max cap)</span>
                         </div>
                         <span className="text-xl font-bold text-white">{fmtHK(mpfCalc.mandatory)}</span>
                       </div>
 
-                      <div className="p-4 bg-[#0d1117] rounded-xl border border-slate-800 flex justify-between items-center">
+                      <div className="p-4 bg-[#141516] rounded-xl border border-zinc-800 flex justify-between items-center">
                         <div>
-                          <span className="text-xs text-slate-400 font-mono block">Annual TVC Tax Deductible Total</span>
-                          <span className="text-[10px] text-slate-500">(Cap: HK$60,000 / year)</span>
+                          <span className="text-xs text-zinc-400 font-mono block">Annual TVC Tax Deductible Total</span>
+                          <span className="text-[10px] text-zinc-500">(Cap: HK$60,000 / year)</span>
                         </div>
                         <span className="text-xl font-bold text-indigo-400">{fmtHK(mpfCalc.annualTvc)}</span>
                       </div>
@@ -4198,7 +4192,7 @@ export default function App() {
                         <div>
                           <span className="text-xs text-emerald-400 font-mono block">Estimated Annual Salaries Tax Savings</span>
                         </div>
-                        <span className="text-2xl font-black text-emerald-400">{fmtHK(mpfCalc.estimatedTaxSaved)}</span>
+                        <span className="text-2xl font-semibold text-emerald-400">{fmtHK(mpfCalc.estimatedTaxSaved)}</span>
                       </div>
                     </div>
                   </div>
@@ -4208,42 +4202,42 @@ export default function App() {
 
             {/* AI CHAT TAB */}
             {activeTab === 'advisor' && (
-              <div className="h-[75vh] flex flex-col bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden anim-slide-in">
-                <div className="p-4 bg-[#0d1117] border-b border-slate-800 flex items-center gap-3">
-                  <Bot className="w-4 h-4 text-[#00f2fe]" />
+              <div className="h-[75vh] flex flex-col bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden anim-slide-in">
+                <div className="p-4 bg-[#141516] border-b border-zinc-800 flex items-center gap-3">
+                  <Bot className="w-4 h-4 text-[#31b4ab]" />
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-sm text-white">A.F.A. AI Advisor</h3>
-                    <p className="text-[10px] text-slate-500 font-mono truncate">Tailored for {userProfile.name || 'User'} • Goal: {userProfile.goal || 'General Wealth Accumulation'} • Uses your live profile data</p>
+                    <p className="text-[10px] text-zinc-500 font-mono truncate">Tailored for {userProfile.name || 'User'} • Goal: {userProfile.goal || 'General Wealth Accumulation'} • Uses your live profile data</p>
                   </div>
-                  {aiEngine && <span className="hidden sm:inline text-[10px] font-mono px-2 py-1 rounded-sm bg-slate-800 text-slate-400 border border-slate-700 uppercase">{aiEngine}</span>}
-                  <button type="button" onClick={handleClearChat} className="bg-[#21262d] hover:bg-[#30363d] text-white border border-slate-700 px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
+                  {aiEngine && <span className="hidden sm:inline text-[11px] px-2 py-1 rounded-sm bg-zinc-800 text-zinc-400 border border-zinc-700">{aiEngine}</span>}
+                  <button type="button" onClick={handleClearChat} className="bg-[#242526] hover:bg-[#2e2f31] text-white border border-zinc-700 px-3 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 cursor-pointer">
                     <RefreshCw className="w-3 h-3" /> New Chat
                   </button>
                 </div>
 
-                <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#161b22]">
+                <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#1f2021]">
                   {chatMessages.map((msg, idx) => (
                     <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                      <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-xs leading-relaxed whitespace-pre-wrap ${msg.role === 'user' ? 'bg-[#00f2fe] text-[#0d1117] font-bold' : 'bg-[#0d1117] border border-slate-800 text-slate-200'}`}>
+                      <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-xs leading-relaxed whitespace-pre-wrap ${msg.role === 'user' ? 'bg-[#31b4ab] text-[#141516] font-bold' : 'bg-[#141516] border border-zinc-800 text-zinc-200'}`}>
                         {msg.text}
                       </div>
                     </div>
                   ))}
-                  {isLoadingAi && <div className="text-xs text-slate-500 font-mono italic">A.F.A AI is analyzing...</div>}
+                  {isLoadingAi && <div className="text-xs text-zinc-500 font-mono italic">A.F.A AI is analyzing...</div>}
                   <div ref={chatEndRef} />
                 </div>
 
-                <div className="px-3 pt-3 bg-[#0d1117] border-t border-slate-800 flex gap-2 overflow-x-auto no-scrollbar">
+                <div className="px-3 pt-3 bg-[#141516] border-t border-zinc-800 flex gap-2 overflow-x-auto no-scrollbar">
                   {CHAT_QUICK_PROMPTS.map(prompt => (
-                    <button key={prompt} type="button" disabled={isLoadingAi} onClick={() => handleSendMessage(null, prompt)} className="shrink-0 px-3 py-1.5 rounded-full border border-slate-700 text-[10px] text-slate-300 hover:border-[#00f2fe] hover:text-[#00f2fe] transition-colors cursor-pointer disabled:opacity-50">
+                    <button key={prompt} type="button" disabled={isLoadingAi} onClick={() => handleSendMessage(null, prompt)} className="shrink-0 px-3 py-1.5 rounded-full border border-zinc-700 text-[10px] text-zinc-300 hover:border-[#31b4ab] hover:text-[#31b4ab] transition-colors cursor-pointer disabled:opacity-50">
                       {prompt}
                     </button>
                   ))}
                 </div>
 
-                <form onSubmit={handleSendMessage} className="p-3 bg-[#0d1117] flex gap-2">
-                  <input type="text" value={userInput || ''} onChange={(e) => setUserInput(e.target.value)} placeholder={`Ask anything, e.g. Can I afford a ${fmt0(niceAmount(toHome(3000, 'HKD')))} trip this week?`} className="flex-1 min-w-0 px-4 py-2 rounded-xl bg-[#161b22] border border-slate-800 text-xs text-white focus:outline-hidden focus:border-[#00f2fe]" />
-                  <button type="submit" className="bg-[#00f2fe] hover:bg-cyan-400 text-[#0d1117] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer">
+                <form onSubmit={handleSendMessage} className="p-3 bg-[#141516] flex gap-2">
+                  <input type="text" value={userInput || ''} onChange={(e) => setUserInput(e.target.value)} placeholder={`Ask anything, e.g. Can I afford a ${fmt0(niceAmount(toHome(3000, 'HKD')))} trip this week?`} className="flex-1 min-w-0 px-4 py-2 rounded-xl bg-[#1f2021] border border-zinc-800 text-xs text-white focus:outline-hidden focus:border-[#31b4ab]" />
+                  <button type="submit" className="btn btn-brand px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                     <Send className="w-3.5 h-3.5" /> Send
                   </button>
                 </form>
@@ -4253,7 +4247,7 @@ export default function App() {
             {/* AI DIAGNOSTIC TAB */}
 
             {/* REGULATORY FOOTER */}
-            <footer className="mt-8 p-4 rounded-2xl bg-[#161b22] border border-slate-800/80 text-[10px] text-slate-500 font-mono leading-relaxed text-center shadow-inner">
+            <footer className="mt-8 p-4 rounded-2xl bg-[#1f2021] border border-zinc-800/80 text-[10px] text-zinc-500 font-mono leading-relaxed text-center shadow-inner">
               <p><strong>Please note:</strong> A.F.A. (Automated Financial Assistant) is an educational tool designed for financial literacy, debt modeling, and budgeting habit formation. It does not provide regulated investment advice.</p>
             </footer>
 
@@ -4264,21 +4258,21 @@ export default function App() {
       {/* MODALS */}
       {/* BUDGET & LIMITS ADJUSTMENT MODAL */}
       {showBudgetModal && (
-        <div className="fixed inset-0 z-50 bg-[#0d1117]/85 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in">
-          <div className="glass-panel rounded-3xl p-6 sm:p-8 max-w-lg w-full relative border border-slate-700/50 max-h-[90vh] overflow-y-auto no-scrollbar">
+        <div className="fixed inset-0 z-50 bg-[#141516]/85 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in">
+          <div className="glass-panel rounded-3xl p-6 sm:p-8 max-w-lg w-full relative border border-zinc-700/50 max-h-[90vh] overflow-y-auto no-scrollbar">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h3 className="text-lg font-black tracking-wider uppercase text-white flex items-center gap-2">
-                  <Sliders className="w-5 h-5 text-[#00f2fe]" /> Adjust Spending Limits & Budget
+                <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+                  <Sliders className="w-5 h-5 text-[#31b4ab]" /> Adjust Spending Limits & Budget
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">Configure flexible budgets for different months and situations.</p>
+                <p className="text-xs text-zinc-400 mt-1">Configure flexible budgets for different months and situations.</p>
               </div>
-              <button onClick={() => setShowBudgetModal(false)} className="text-slate-400 hover:text-white text-xs font-mono">✕ Close</button>
+              <button onClick={() => setShowBudgetModal(false)} className="text-zinc-400 hover:text-white text-xs font-mono">✕ Close</button>
             </div>
 
             {/* Quick Presets */}
-            <div className="mb-6 bg-[#0d1117] p-4 rounded-2xl border border-slate-800">
-               <label className="block text-[10px] font-mono uppercase text-[#00f2fe] tracking-widest mb-3">Situational Budget Presets</label>
+            <div className="mb-6 bg-[#141516] p-4 rounded-2xl border border-zinc-800">
+               <label className="block text-[11px] text-[#31b4ab] mb-3">Situational Budget Presets</label>
                <div className="grid grid-cols-2 gap-2">
                  {[
                    { name: 'Standard Month', spend: 3500, save: 1200, desc: 'Regular baseline spending' },
@@ -4292,15 +4286,15 @@ export default function App() {
                      onClick={() => handleApplyPresetBudget(preset.name, preset.spend, preset.save)}
                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                        userProfile.budgetProfile === preset.name 
-                         ? 'bg-[#00f2fe]/20 border-[#00f2fe] text-white' 
-                         : 'bg-slate-800/30 border-slate-800 text-slate-300 hover:border-slate-700'
+                         ? 'bg-[#31b4ab]/20 border-[#31b4ab] text-white' 
+                         : 'bg-zinc-800/30 border-zinc-800 text-zinc-300 hover:border-zinc-700'
                      }`}
                    >
                      <div className="text-xs font-bold text-white flex justify-between">
                        <span>{preset.name}</span>
-                       {userProfile.budgetProfile === preset.name && <CheckCircle2 className="w-3.5 h-3.5 text-[#00f2fe]" />}
+                       {userProfile.budgetProfile === preset.name && <CheckCircle2 className="w-3.5 h-3.5 text-[#31b4ab]" />}
                      </div>
-                     <div className="text-[10px] font-mono text-slate-400 mt-1">{fmtAuto(preset.spend)} / week</div>
+                     <div className="text-[10px] font-mono text-zinc-400 mt-1">{fmtAuto(preset.spend)} / week</div>
                    </button>
                  ))}
                </div>
@@ -4308,7 +4302,7 @@ export default function App() {
 
             <form onSubmit={handleSaveBudgetLimits} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">
+                <label className="block text-[11px] text-zinc-400 mb-1">
                   Weekly Max Spending Limit ({homeCurrency})
                 </label>
                 <input 
@@ -4316,14 +4310,14 @@ export default function App() {
                   required 
                   value={userProfile.weeklyMaxSpend || ''} 
                   onChange={e => setUserProfile({...userProfile, weeklyMaxSpend: e.target.value, budgetProfile: 'Custom'})} 
-                  className="w-full px-4 py-3 glass-input rounded-xl text-sm text-white font-mono" 
+                  className="input w-full px-4 py-3 glass-input rounded-xl text-sm text-white font-mono" 
                   placeholder={`e.g. ${budgetDefaults.weeklyMaxSpend}`} 
                 />
-                <p className="text-[10px] text-slate-500 mt-1">Triggers a system warning if weekly spending exceeds this amount.</p>
+                <p className="text-[10px] text-zinc-500 mt-1">Triggers a system warning if weekly spending exceeds this amount.</p>
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">
+                <label className="block text-[11px] text-zinc-400 mb-1">
                   Weekly Min Savings Target ({homeCurrency})
                 </label>
                 <input 
@@ -4331,27 +4325,27 @@ export default function App() {
                   required 
                   value={userProfile.weeklyMinSavings || ''} 
                   onChange={e => setUserProfile({...userProfile, weeklyMinSavings: e.target.value, budgetProfile: 'Custom'})} 
-                  className="w-full px-4 py-3 glass-input rounded-xl text-sm text-white font-mono" 
+                  className="input w-full px-4 py-3 glass-input rounded-xl text-sm text-white font-mono" 
                   placeholder="e.g. 1200" 
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">
+                <label className="block text-[11px] text-zinc-400 mb-1">
                   Monthly Baseline Income ({homeCurrency})
                 </label>
                 <input 
                   type="number" 
                   value={userProfile.monthlyIncome || ''} 
                   onChange={e => setUserProfile({...userProfile, monthlyIncome: e.target.value})} 
-                  className="w-full px-4 py-3 glass-input rounded-xl text-sm text-white font-mono" 
+                  className="input w-full px-4 py-3 glass-input rounded-xl text-sm text-white font-mono" 
                   placeholder="e.g. 30000" 
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
-                <button type="button" onClick={() => setShowBudgetModal(false)} className="px-5 py-2.5 text-xs text-slate-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
-                <button type="submit" className="px-5 py-2.5 text-xs font-black uppercase bg-[#00f2fe] text-[#0d1117] hover:bg-cyan-400 rounded-xl shadow-md cursor-pointer">Save Budget Settings</button>
+              <div className="flex justify-end gap-3 pt-4 border-t border-zinc-800">
+                <button type="button" onClick={() => setShowBudgetModal(false)} className="px-5 py-2.5 text-xs text-zinc-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
+                <button type="submit" className="btn btn-brand px-5 py-2.5 text-xs font-semibold rounded-xl cursor-pointer">Save Budget Settings</button>
               </div>
             </form>
           </div>
@@ -4371,14 +4365,14 @@ export default function App() {
       />
 
       {showAddStockModal && (
-        <div className="fixed inset-0 z-50 bg-[#0d1117]/80 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in">
-          <div className="glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full relative border border-slate-700/50">
-            <h3 className="text-base font-bold tracking-wider uppercase text-white mb-2">Add Equity Asset</h3>
-            <p className="text-xs text-slate-400 mb-5">Enter ticker (e.g., TSLA, AAPL, NVDA, 2800.HK, 0700.HK) for live price auto-fetch.</p>
+        <div className="fixed inset-0 z-50 bg-[#141516]/80 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in">
+          <div className="glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full relative border border-zinc-700/50">
+            <h3 className="text-base font-bold text-white mb-2">Add Equity Asset</h3>
+            <p className="text-xs text-zinc-400 mb-5">Enter ticker (e.g., TSLA, AAPL, NVDA, 2800.HK, 0700.HK) for live price auto-fetch.</p>
 
             <form onSubmit={handleAddStock} className="space-y-4">
               <div>
-                <label className="block text-[10px] font-mono text-[#00f2fe] uppercase tracking-widest mb-1">Ticker Symbol</label>
+                <label className="block text-[11px] text-[#31b4ab] mb-1">Ticker Symbol</label>
                 <div className="flex gap-2">
                   <input 
                     type="text" 
@@ -4386,13 +4380,13 @@ export default function App() {
                     placeholder="e.g., TSLA or 2800.HK" 
                     value={newStock.symbol || ''} 
                     onChange={e => setNewStock({ ...newStock, symbol: e.target.value })} 
-                    className="flex-1 px-4 py-2.5 glass-input rounded-xl text-xs text-white uppercase font-mono" 
+                    className="input flex-1 px-4 py-2.5 glass-input rounded-xl text-xs text-white" 
                   />
                   <button 
                     type="button" 
                     onClick={() => handleLookupTicker(newStock.symbol)} 
                     disabled={isSearchingTicker || !newStock.symbol}
-                    className="px-3.5 py-2.5 bg-[#00f2fe]/10 border border-[#00f2fe]/30 text-[#00f2fe] rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer disabled:opacity-50 hover:bg-[#00f2fe]/20"
+                    className="btn px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     {isSearchingTicker ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Globe className="w-3.5 h-3.5" />}
                     <span>Lookup</span>
@@ -4401,18 +4395,18 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Asset Name</label>
-                <input type="text" placeholder="Auto-filled Asset Name" value={newStock.name || ''} readOnly className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white opacity-60 cursor-not-allowed" />
+                <label className="block text-[11px] text-zinc-500 mb-1">Asset Name</label>
+                <input type="text" placeholder="Auto-filled Asset Name" value={newStock.name || ''} readOnly className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white opacity-60 cursor-not-allowed" />
               </div>
 
               <div className="flex gap-3">
                 <div className="w-1/2">
-                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Shares</label>
-                  <input type="number" step="any" required placeholder="Shares" value={newStock.shares || ''} onChange={e => setNewStock({ ...newStock, shares: e.target.value })} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono" />
+                  <label className="block text-[11px] text-zinc-500 mb-1">Shares</label>
+                  <input type="number" step="any" required placeholder="Shares" value={newStock.shares || ''} onChange={e => setNewStock({ ...newStock, shares: e.target.value })} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono" />
                 </div>
                 <div className="w-1/2">
-                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Currency</label>
-                  <select value={newStock.currency || 'HKD'} onChange={e => setNewStock({ ...newStock, currency: e.target.value })} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono [&>option]:bg-[#161b22]">
+                  <label className="block text-[11px] text-zinc-500 mb-1">Currency</label>
+                  <select value={newStock.currency || 'HKD'} onChange={e => setNewStock({ ...newStock, currency: e.target.value })} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono [&>option]:bg-[#1f2021]">
                     <option value="HKD">HKD (HK$)</option>
                     <option value="USD">USD ($)</option>
                   </select>
@@ -4421,18 +4415,18 @@ export default function App() {
 
               <div className="flex gap-3">
                 <div className="w-1/2">
-                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Buy Price</label>
-                  <input type="number" step="0.01" required placeholder="Buy Price" value={newStock.buyPrice || ''} onChange={e => setNewStock({ ...newStock, buyPrice: e.target.value })} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono" />
+                  <label className="block text-[11px] text-zinc-500 mb-1">Buy Price</label>
+                  <input type="number" step="0.01" required placeholder="Buy Price" value={newStock.buyPrice || ''} onChange={e => setNewStock({ ...newStock, buyPrice: e.target.value })} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono" />
                 </div>
                 <div className="w-1/2">
-                  <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1">Live Price</label>
-                  <input type="number" step="0.01" placeholder="Auto-filled" value={newStock.currentPrice || ''} readOnly className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono opacity-60 cursor-not-allowed" />
+                  <label className="block text-[11px] text-zinc-500 mb-1">Live Price</label>
+                  <input type="number" step="0.01" placeholder="Auto-filled" value={newStock.currentPrice || ''} readOnly className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white font-mono opacity-60 cursor-not-allowed" />
                 </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-3">
-                <button type="button" onClick={() => setShowAddStockModal(false)} className="px-4 py-2 text-xs text-slate-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
-                <button type="submit" className="px-4 py-2 text-xs font-black uppercase bg-[#00f2fe] text-[#0d1117] hover:bg-cyan-400 rounded-xl shadow-md cursor-pointer">Save Asset</button>
+                <button type="button" onClick={() => setShowAddStockModal(false)} className="px-4 py-2 text-xs text-zinc-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
+                <button type="submit" className="btn btn-brand px-4 py-2 text-xs font-semibold rounded-xl cursor-pointer">Save Asset</button>
               </div>
             </form>
           </div>
@@ -4441,37 +4435,37 @@ export default function App() {
 
       {/* PERSONAL INFO PROFILE MODAL */}
       {showProfileModal && (
-        <div className="fixed inset-0 z-50 bg-[#0d1117]/85 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in">
-          <div className="glass-panel rounded-3xl p-6 sm:p-8 max-w-lg w-full relative border border-slate-700/50 max-h-[90vh] overflow-y-auto no-scrollbar">
+        <div className="fixed inset-0 z-50 bg-[#141516]/85 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in">
+          <div className="glass-panel rounded-3xl p-6 sm:p-8 max-w-lg w-full relative border border-zinc-700/50 max-h-[90vh] overflow-y-auto no-scrollbar">
             <div className="flex justify-between items-center mb-6">
-               <h3 className="text-lg font-black tracking-wider uppercase text-white">Personal info</h3>
-               <button onClick={() => setShowProfileModal(false)} className="text-slate-400 hover:text-white text-xs font-mono">✕ Close</button>
+               <h3 className="text-lg font-semibold text-white">Personal info</h3>
+               <button onClick={() => setShowProfileModal(false)} className="text-zinc-400 hover:text-white text-xs font-mono">✕ Close</button>
             </div>
 
             <form onSubmit={handleSaveProfileInfo} className="space-y-4">
-              <div className="flex items-center justify-between p-3.5 bg-[#0d1117] rounded-2xl border border-slate-800">
+              <div className="flex items-center justify-between p-3.5 bg-[#141516] rounded-2xl border border-zinc-800">
                 <div>
                   <span className="text-xs font-bold text-white block">Profile picture URL</span>
-                  <span className="text-[10px] text-slate-500">Paste direct image link</span>
+                  <span className="text-[10px] text-zinc-500">Paste direct image link</span>
                 </div>
                 {userProfile.profilePic ? (
-                  <img src={userProfile.profilePic} alt="Preview" className="w-12 h-12 rounded-full object-cover border border-[#00f2fe]" />
+                  <img src={userProfile.profilePic} alt="Preview" className="w-12 h-12 rounded-full object-cover border border-[#31b4ab]" />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold text-[#00f2fe]">
+                  <div className="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold text-[#31b4ab]">
                     {(userProfile.name || 'U').charAt(0)}
                   </div>
                 )}
               </div>
-              <input type="text" placeholder="https://images.unsplash.com/photo-..." value={userProfile.profilePic || ''} onChange={e => setUserProfile({...userProfile, profilePic: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+              <input type="text" placeholder="https://images.unsplash.com/photo-..." value={userProfile.profilePic || ''} onChange={e => setUserProfile({...userProfile, profilePic: e.target.value})} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Name</label>
-                <input type="text" placeholder="Alex Mercer" required value={userProfile.name || ''} onChange={e => setUserProfile({...userProfile, name: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                <label className="block text-[11px] text-zinc-400 mb-1">Name</label>
+                <input type="text" placeholder="Alex Mercer" required value={userProfile.name || ''} onChange={e => setUserProfile({...userProfile, name: e.target.value})} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Gender</label>
-                <select value={userProfile.gender || 'Female'} onChange={e => setUserProfile({...userProfile, gender: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-[#161b22]">
+                <label className="block text-[11px] text-zinc-400 mb-1">Gender</label>
+                <select value={userProfile.gender || 'Female'} onChange={e => setUserProfile({...userProfile, gender: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-[#1f2021]">
                   <option value="Female">Female</option>
                   <option value="Male">Male</option>
                   <option value="Other">Other</option>
@@ -4479,51 +4473,51 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Email</label>
-                <input type="email" disabled value={userProfile.email || ''} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-slate-500 cursor-not-allowed" />
+                <label className="block text-[11px] text-zinc-400 mb-1">Email</label>
+                <input type="email" disabled value={userProfile.email || ''} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-zinc-500 cursor-not-allowed" />
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Phone</label>
-                <input type="text" placeholder="+1 555 123 4567" value={userProfile.phone || ''} onChange={e => setUserProfile({...userProfile, phone: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                <label className="block text-[11px] text-zinc-400 mb-1">Phone</label>
+                <input type="text" placeholder="+1 555 123 4567" value={userProfile.phone || ''} onChange={e => setUserProfile({...userProfile, phone: e.target.value})} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Birthday</label>
-                <input type="date" value={userProfile.birthday || ''} onChange={e => setUserProfile({...userProfile, birthday: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                <label className="block text-[11px] text-zinc-400 mb-1">Birthday</label>
+                <input type="date" value={userProfile.birthday || ''} onChange={e => setUserProfile({...userProfile, birthday: e.target.value})} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
               </div>
 
               <div>
-                <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Home address</label>
-                <input type="text" placeholder="Street, city, country" value={userProfile.homeAddress || ''} onChange={e => setUserProfile({...userProfile, homeAddress: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                <label className="block text-[11px] text-zinc-400 mb-1">Home address</label>
+                <input type="text" placeholder="Street, city, country" value={userProfile.homeAddress || ''} onChange={e => setUserProfile({...userProfile, homeAddress: e.target.value})} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
               </div>
 
               {/* Financial profile: drives the Personal Action Plan in Analytics */}
-              <div className="pt-3 border-t border-slate-800">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#00f2fe] mb-1">Financial profile</h4>
-                <p className="text-[10px] text-slate-500 mb-3">Used to tailor your analysis and recommendations.</p>
+              <div className="pt-3 border-t border-zinc-800">
+                <h4 className="text-[11px] font-bold text-[#31b4ab] mb-1">Financial profile</h4>
+                <p className="text-[10px] text-zinc-500 mb-3">Used to tailor your analysis and recommendations.</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Currency</label>
-                    <select value={homeCurrency} onChange={e => handleChangeCurrency(e.target.value)} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-slate-900">
+                    <label className="block text-[11px] text-zinc-400 mb-1">Currency</label>
+                    <select value={homeCurrency} onChange={e => handleChangeCurrency(e.target.value)} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-zinc-900">
                       {CURRENCIES.map(c => <option key={c.code} value={c.code}>{c.code} · {c.name} ({c.symbol.trim()})</option>)}
                     </select>
-                    <p className="text-[10px] text-slate-500 mt-1">
+                    <p className="text-[10px] text-zinc-500 mt-1">
                       Changes apply straight away. Your records keep the currency you entered them in and are converted at live rates
                       {fxStatus.at ? ` (updated ${new Date(fxStatus.at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })})` : ' (approximate until live rates load)'}; income, budgets, goal and debts are converted once at today's rate.
                     </p>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Monthly income ({homeCurrency})</label>
-                    <input type="number" min="0" value={userProfile.monthlyIncome || ''} onChange={e => setUserProfile({...userProfile, monthlyIncome: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                    <label className="block text-[11px] text-zinc-400 mb-1">Monthly income ({homeCurrency})</label>
+                    <input type="number" min="0" value={userProfile.monthlyIncome || ''} onChange={e => setUserProfile({...userProfile, monthlyIncome: e.target.value})} className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Dependants</label>
-                    <input type="number" min="0" max="20" value={userProfile.dependants ?? ''} onChange={e => setUserProfile({...userProfile, dependants: e.target.value})} placeholder="0" className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                    <label className="block text-[11px] text-zinc-400 mb-1">Dependants</label>
+                    <input type="number" min="0" max="20" value={userProfile.dependants ?? ''} onChange={e => setUserProfile({...userProfile, dependants: e.target.value})} placeholder="0" className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Main goal</label>
-                    <select value={userProfile.goal || ''} onChange={e => setUserProfile({...userProfile, goal: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-slate-900">
+                    <label className="block text-[11px] text-zinc-400 mb-1">Main goal</label>
+                    <select value={userProfile.goal || ''} onChange={e => setUserProfile({...userProfile, goal: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-zinc-900">
                       <option value="">Choose a goal</option>
                       <option value="Property Down Payment">Property Down Payment</option>
                       <option value="Early Retirement (FIRE)">Early Retirement (FIRE)</option>
@@ -4532,16 +4526,16 @@ export default function App() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Target amount ({homeCurrency})</label>
-                    <input type="number" min="0" value={userProfile.targetAmount || ''} onChange={e => setUserProfile({...userProfile, targetAmount: e.target.value})} placeholder="600000" className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                    <label className="block text-[11px] text-zinc-400 mb-1">Target amount ({homeCurrency})</label>
+                    <input type="number" min="0" value={userProfile.targetAmount || ''} onChange={e => setUserProfile({...userProfile, targetAmount: e.target.value})} placeholder="600000" className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Reach it in (years)</label>
-                    <input type="number" min="1" max="50" value={userProfile.goalYears || ''} onChange={e => setUserProfile({...userProfile, goalYears: e.target.value})} placeholder="5" className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
+                    <label className="block text-[11px] text-zinc-400 mb-1">Reach it in (years)</label>
+                    <input type="number" min="1" max="50" value={userProfile.goalYears || ''} onChange={e => setUserProfile({...userProfile, goalYears: e.target.value})} placeholder="5" className="input w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white" />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Risk tolerance</label>
-                    <select value={userProfile.riskTolerance || ''} onChange={e => setUserProfile({...userProfile, riskTolerance: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-slate-900">
+                    <label className="block text-[11px] text-zinc-400 mb-1">Risk tolerance</label>
+                    <select value={userProfile.riskTolerance || ''} onChange={e => setUserProfile({...userProfile, riskTolerance: e.target.value})} className="w-full px-4 py-2.5 glass-input rounded-xl text-xs text-white [&>option]:bg-zinc-900">
                       <option value="">Choose</option>
                       {['Conservative (Bonds & DIS)', 'Moderate (Balanced Tech & Value)', 'Aggressive (High-Beta Equities)'].map(r => <option key={r} value={r}>{r}</option>)}
                     </select>
@@ -4550,8 +4544,8 @@ export default function App() {
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
-                <button type="button" onClick={() => setShowProfileModal(false)} className="px-5 py-2.5 text-xs text-slate-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
-                <button type="submit" className="px-5 py-2.5 text-xs font-black uppercase bg-[#00f2fe] text-[#0d1117] hover:bg-cyan-400 rounded-xl shadow-md cursor-pointer">Save Changes</button>
+                <button type="button" onClick={() => setShowProfileModal(false)} className="px-5 py-2.5 text-xs text-zinc-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
+                <button type="submit" className="btn btn-brand px-5 py-2.5 text-xs font-semibold rounded-xl cursor-pointer">Save Changes</button>
               </div>
             </form>
           </div>

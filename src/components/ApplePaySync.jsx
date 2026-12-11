@@ -168,10 +168,10 @@ function CopyRow({ label, value, mono = true }) {
   };
   return (
     <div className="mt-2">
-      <div className="text-[10px] font-mono uppercase text-slate-500 mb-1">{label}</div>
+      <div className="text-[11px] text-zinc-500 mb-1">{label}</div>
       <div className="flex items-stretch gap-2">
-        <div className={`flex-1 min-w-0 bg-[#0d1117] border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-200 break-all ${mono ? 'font-mono' : ''}`}>{value}</div>
-        <button onClick={copy} className="shrink-0 px-3 rounded-xl border border-slate-700 text-slate-300 hover:text-[#00f2fe] hover:border-[#00f2fe]/50 cursor-pointer flex items-center gap-1 text-[11px]">
+        <div className={`flex-1 min-w-0 bg-[#141516] border border-zinc-800 rounded-xl px-3 py-2 text-[11px] text-zinc-200 break-all ${mono ? 'font-mono' : ''}`}>{value}</div>
+        <button onClick={copy} className="shrink-0 px-3 rounded-xl border border-zinc-700 text-zinc-300 hover:text-[#31b4ab] hover:border-[#31b4ab]/50 cursor-pointer flex items-center gap-1 text-[11px]">
           {done ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}{done ? 'Copied' : 'Copy'}
         </button>
       </div>
@@ -196,14 +196,14 @@ export function ApplePayCard({ sync }) {
 
   return (
     <>
-      <div className="bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#0d1117] border border-slate-800 flex items-center justify-center shrink-0"><Smartphone className="w-4 h-4 text-[#00f2fe]" /></div>
+          <div className="w-9 h-9 rounded-xl bg-[#141516] border border-zinc-800 flex items-center justify-center shrink-0"><Smartphone className="w-4 h-4 text-[#31b4ab]" /></div>
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">Apple Pay auto-sync
-              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-sm border ${connected ? 'border-emerald-400/40 text-emerald-300' : 'border-slate-700 text-slate-500'}`}>{connected ? 'CONNECTED' : 'OFF'}</span>
+              <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-sm border ${connected ? 'border-emerald-400/40 text-emerald-300' : 'border-zinc-700 text-zinc-500'}`}>{connected ? 'CONNECTED' : 'OFF'}</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               {connected
                 ? (sync.imported > 0 ? `${sync.imported} payment${sync.imported > 1 ? 's' : ''} added this session · latest: ${sync.lastMerchant}` : 'Every Apple Pay tap on your iPhone is added here automatically, with a category.')
                 : 'Record every Apple Pay tap automatically. One-time setup on your iPhone, about 3 minutes.'}
@@ -211,9 +211,9 @@ export function ApplePayCard({ sync }) {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          {connected && <button onClick={() => setOpen(true)} className="px-4 py-1.5 rounded-xl text-xs border border-slate-700 text-slate-300 hover:text-white cursor-pointer">Setup guide</button>}
+          {connected && <button onClick={() => setOpen(true)} className="px-4 py-1.5 rounded-xl text-xs border border-zinc-700 text-zinc-300 hover:text-white cursor-pointer">Setup guide</button>}
           {!connected ? (
-            <button disabled={working || sync.loading} onClick={() => run(async () => { await sync.connect(); setOpen(true); })} className="bg-[#00f2fe] text-[#0d1117] px-4 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 cursor-pointer shadow-md hover:bg-cyan-400 transition-colors disabled:opacity-50">
+            <button disabled={working || sync.loading} onClick={() => run(async () => { await sync.connect(); setOpen(true); })} className="btn btn-brand px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
               {working ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />} Connect Apple Pay
             </button>
           ) : (
@@ -229,26 +229,26 @@ export function ApplePayCard({ sync }) {
           <div className="glass-panel w-full max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]" onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="text-[10px] font-mono uppercase tracking-widest text-[#00f2fe]">Apple Pay</div>
+                <div className="text-[11px] text-[#31b4ab]">Apple Pay</div>
                 <h3 className="text-[17px] font-bold text-white mt-1 leading-snug">Your iPhone can log every card tap in A.F.A.</h3>
               </div>
-              <button onClick={() => setOpen(false)} className="text-slate-500 hover:text-white cursor-pointer"><X className="w-4 h-4" /></button>
+              <button onClick={() => setOpen(false)} className="text-zinc-500 hover:text-white cursor-pointer"><X className="w-4 h-4" /></button>
             </div>
 
             {SHORTCUT_ICLOUD_URL
               ? <ApplePaySetup shortcutUrl={SHORTCUT_ICLOUD_URL} onAdd={() => copyText(inboxUrl(sync.key))} received={sync.imported > 0 ? sync.lastMerchant : ''} />
               : (
-                <div className={`mt-4 p-3 rounded-xl border text-[11.5px] flex items-center gap-2 ${sync.imported > 0 ? 'border-emerald-400/30 text-emerald-300' : 'border-slate-800 text-slate-400'}`}>
+                <div className={`mt-4 p-3 rounded-xl border text-[11.5px] flex items-center gap-2 ${sync.imported > 0 ? 'border-emerald-400/30 text-emerald-300' : 'border-zinc-800 text-zinc-400'}`}>
                   {sync.imported > 0 ? <Check className="w-4 h-4" /> : <Loader2 className="w-4 h-4 animate-spin" />}
                   {sync.imported > 0 ? `Connected. Received: ${sync.lastMerchant}.` : 'Waiting for your first Apple Pay tap…'}
                 </div>
               )}
 
             <details className="mt-5 group" open={!SHORTCUT_ICLOUD_URL}>
-              <summary className="cursor-pointer select-none text-[11px] text-slate-400 hover:text-white">{SHORTCUT_ICLOUD_URL ? 'Set it up by hand instead (advanced)' : 'Set up the shortcut (about 3 minutes)'}</summary>
-            <ol className="mt-4 space-y-3 text-xs text-slate-300 list-decimal pl-4 leading-relaxed">
+              <summary className="cursor-pointer select-none text-[11px] text-zinc-400 hover:text-white">{SHORTCUT_ICLOUD_URL ? 'Set it up by hand instead (advanced)' : 'Set up the shortcut (about 3 minutes)'}</summary>
+            <ol className="mt-4 space-y-3 text-xs text-zinc-300 list-decimal pl-4 leading-relaxed">
               <li>Open <b className="text-white">Shortcuts</b> → <b className="text-white">Automation</b> → <b className="text-white">+</b> → <b className="text-white">Transaction</b>. Choose your cards, leave every category ticked, pick <b className="text-white">Run Immediately</b>, then <b className="text-white">Next</b> → <b className="text-white">New Blank Automation</b>.</li>
-              <li>Add the action <b className="text-white">Text</b>. Paste the body below into it. Then select the word <span className="font-mono text-[#00f2fe]">MERCHANT</span>, tap <b className="text-white">Shortcut Input</b> in the bar above the keyboard, tap the inserted variable and choose <b className="text-white">Merchant</b>. Do the same for <span className="font-mono text-[#00f2fe]">AMOUNT</span> (choose <b className="text-white">Amount</b>) and <span className="font-mono text-[#00f2fe]">CARD</span> (choose <b className="text-white">Card or Pass</b> / <b className="text-white">Name</b>).
+              <li>Add the action <b className="text-white">Text</b>. Paste the body below into it. Then select the word <span className="font-mono text-[#31b4ab]">MERCHANT</span>, tap <b className="text-white">Shortcut Input</b> in the bar above the keyboard, tap the inserted variable and choose <b className="text-white">Merchant</b>. Do the same for <span className="font-mono text-[#31b4ab]">AMOUNT</span> (choose <b className="text-white">Amount</b>) and <span className="font-mono text-[#31b4ab]">CARD</span> (choose <b className="text-white">Card or Pass</b> / <b className="text-white">Name</b>).
                 <CopyRow label="Body" value={BODY_TEMPLATE} />
               </li>
               <li>Add the action <b className="text-white">Get Contents of URL</b> and paste your personal link below. Tap the arrow to show more: set <b className="text-white">Method</b> to <b className="text-white">POST</b>, add a header <span className="font-mono">Content-Type</span> = <span className="font-mono">application/json</span>, and set <b className="text-white">Request Body</b> to <b className="text-white">File</b> and choose the <b className="text-white">Text</b> from step 2.
@@ -257,9 +257,9 @@ export function ApplePayCard({ sync }) {
               <li>Tap <b className="text-white">Done</b>. Pay with Apple Pay once: the payment appears on this page within a few seconds, on your phone or your computer.</li>
             </ol>
 
-            <div className="mt-5 p-3 rounded-xl bg-[#0d1117] border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-              <b className="text-slate-200">What it records:</b> payments made by tapping or paying with Apple Pay on this iPhone, anywhere in the world. Foreign-currency payments are noted in the description. It cannot see card swipes, autopay or direct debits; add those as repeating records.
-              <br /><b className="text-slate-200">Privacy:</b> your link only lets the phone drop payments into your private inbox; it cannot read anything. If it leaks, press Disconnect and connect again to get a new link.
+            <div className="mt-5 p-3 rounded-xl bg-[#141516] border border-zinc-800 text-[11px] text-zinc-400 leading-relaxed">
+              <b className="text-zinc-200">What it records:</b> payments made by tapping or paying with Apple Pay on this iPhone, anywhere in the world. Foreign-currency payments are noted in the description. It cannot see card swipes, autopay or direct debits; add those as repeating records.
+              <br /><b className="text-zinc-200">Privacy:</b> your link only lets the phone drop payments into your private inbox; it cannot read anything. If it leaks, press Disconnect and connect again to get a new link.
             </div>
             </details>
           </div>

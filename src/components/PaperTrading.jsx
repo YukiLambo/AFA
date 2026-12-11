@@ -121,15 +121,15 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
 
   if (!account) {
     return (
-      <div className="bg-[#161b22] p-8 rounded-2xl border border-slate-800/80 shadow-md text-center space-y-4">
-        <FlaskConical className="w-10 h-10 text-[#00f2fe] mx-auto" />
+      <div className="bg-[#1f2021] p-8 rounded-2xl border border-zinc-800/80 shadow-md text-center space-y-4">
+        <FlaskConical className="w-10 h-10 text-[#31b4ab] mx-auto" />
         <div>
           <h3 className="text-lg font-bold text-white">Practise investing with virtual money</h3>
-          <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">Buy and sell any HK or US stock at live prices without risking real money. Your real portfolio is not affected.</p>
+          <p className="text-xs text-zinc-400 mt-1 max-w-md mx-auto">Buy and sell any HK or US stock at live prices without risking real money. Your real portfolio is not affected.</p>
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           {startOptions.map(v => (
-            <button key={v} onClick={() => onChange(newPaperAccount(v, money.currency))} className="px-4 py-2.5 rounded-xl border border-[#00f2fe]/40 bg-[#00f2fe]/10 text-[#00f2fe] text-xs font-bold cursor-pointer hover:bg-[#00f2fe]/20">
+            <button key={v} onClick={() => onChange(newPaperAccount(v, money.currency))} className="px-4 py-2.5 rounded-xl border border-[#31b4ab]/40 bg-[#31b4ab]/10 text-[#31b4ab] text-xs font-bold cursor-pointer hover:bg-[#31b4ab]/20">
               Start with {fmtStart(v)}
             </button>
           ))}
@@ -213,30 +213,30 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
     }
   };
 
-  const card = 'bg-[#161b22] p-5 rounded-2xl border border-slate-800/80 shadow-md';
+  const card = 'bg-[#1f2021] p-5 rounded-2xl border border-zinc-800/80 shadow-md';
 
   return (
     <div className="space-y-6">
       {/* Summary */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className={card}>
-          <span className="text-xs font-mono uppercase text-slate-500">Simulated Equity</span>
-          <div className="text-2xl font-black text-white mt-1">{hkd(equity)}</div>
-          <div className="text-[10px] text-slate-500 mt-0.5">Started with {hkd(account.startingCash, 0)}</div>
+          <span className="text-xs text-zinc-500">Simulated Equity</span>
+          <div className="text-2xl font-semibold text-white mt-1">{hkd(equity)}</div>
+          <div className="text-[10px] text-zinc-500 mt-0.5">Started with {hkd(account.startingCash, 0)}</div>
         </div>
         <div className={card}>
-          <span className="text-xs font-mono uppercase text-slate-500">Total Return</span>
-          <div className={`text-2xl font-black mt-1 ${totalReturn >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{totalReturnPct >= 0 ? '+' : ''}{totalReturnPct.toFixed(2)}%</div>
+          <span className="text-xs text-zinc-500">Total Return</span>
+          <div className={`text-2xl font-semibold mt-1 ${totalReturn >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{totalReturnPct >= 0 ? '+' : ''}{totalReturnPct.toFixed(2)}%</div>
           <div className={`text-[10px] mt-0.5 ${totalReturn >= 0 ? 'text-emerald-400/80' : 'text-rose-400/80'}`}>{signed(totalReturn)}</div>
         </div>
         <div className={card}>
-          <span className="text-xs font-mono uppercase text-slate-500">Virtual Cash</span>
-          <div className="text-2xl font-black text-slate-200 mt-1">{hkd(account.cash)}</div>
-          <div className="text-[10px] text-slate-500 mt-0.5">{equity > 0 ? ((account.cash / equity) * 100).toFixed(0) : 0}% uninvested</div>
+          <span className="text-xs text-zinc-500">Virtual Cash</span>
+          <div className="text-2xl font-semibold text-zinc-200 mt-1">{hkd(account.cash)}</div>
+          <div className="text-[10px] text-zinc-500 mt-0.5">{equity > 0 ? ((account.cash / equity) * 100).toFixed(0) : 0}% uninvested</div>
         </div>
         <div className={card}>
-          <span className="text-xs font-mono uppercase text-slate-500">Realised / Unrealised</span>
-          <div className="text-sm font-black mt-2 space-y-0.5">
+          <span className="text-xs text-zinc-500">Realised / Unrealised</span>
+          <div className="text-sm font-semibold mt-2 space-y-0.5">
             <div className={(account.realizedPnl || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}>{signed(account.realizedPnl || 0)}</div>
             <div className={unrealized >= 0 ? 'text-emerald-400/80' : 'text-rose-400/80'}>{signed(unrealized)}</div>
           </div>
@@ -254,33 +254,33 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
       <div className={card}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <h3 className="font-bold text-white flex items-center gap-2"><FlaskConical className="w-4 h-4 text-[#00f2fe]" /> Place a Simulated Order</h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">Live HK and US prices · stamp duty, exchange fees and the bid-ask spread simulated · virtual money only</p>
+            <h3 className="font-bold text-white flex items-center gap-2"><FlaskConical className="w-4 h-4 text-[#31b4ab]" /> Place a Simulated Order</h3>
+            <p className="text-[11px] text-zinc-400 mt-0.5">Live HK and US prices · stamp duty, exchange fees and the bid-ask spread simulated · virtual money only</p>
           </div>
           {confirmReset ? (
             <div className="flex items-center gap-2 text-[11px]">
-              <span className="text-slate-400">Reset to</span>
-              <select value={resetTo ?? startOptions[startOptions.length - 1]} onChange={e => setResetTo(Number(e.target.value))} className="glass-input rounded-lg px-2 py-1 text-xs text-white [&>option]:bg-[#161b22]">
+              <span className="text-zinc-400">Reset to</span>
+              <select value={resetTo ?? startOptions[startOptions.length - 1]} onChange={e => setResetTo(Number(e.target.value))} className="glass-input rounded-lg px-2 py-1 text-xs text-white [&>option]:bg-[#1f2021]">
                 {startOptions.map(v => <option key={v} value={v}>{fmtStart(v)}</option>)}
               </select>
               <button onClick={() => { onChange(newPaperAccount(resetTo ?? startOptions[startOptions.length - 1], money.currency)); setConfirmReset(false); setSelected(null); setMessage({ ok: true, text: 'Simulation reset.' }); }} className="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold cursor-pointer">Reset</button>
-              <button onClick={() => setConfirmReset(false)} className="px-2 py-1 text-slate-400 cursor-pointer">Cancel</button>
+              <button onClick={() => setConfirmReset(false)} className="px-2 py-1 text-zinc-400 cursor-pointer">Cancel</button>
             </div>
           ) : (
-            <button onClick={() => setConfirmReset(true)} className="self-start sm:self-auto text-[11px] text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"><RotateCcw className="w-3.5 h-3.5" /> Reset simulation</button>
+            <button onClick={() => setConfirmReset(true)} className="self-start sm:self-auto text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer"><RotateCcw className="w-3.5 h-3.5" /> Reset simulation</button>
           )}
         </div>
 
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search a stock, ETF, warrant or CBBC: 700, AAPL, tencent, or a 5-digit warrant code…" className="w-full pl-9 pr-9 py-2.5 glass-input rounded-xl text-sm text-white" aria-label="Search stock to simulate" />
-          {searching && <Loader2 className="w-4 h-4 text-slate-500 animate-spin absolute right-3 top-1/2 -translate-y-1/2" />}
+          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search a stock, ETF, warrant or CBBC: 700, AAPL, tencent, or a 5-digit warrant code…" className="input w-full pl-9 pr-9 py-2.5 glass-input rounded-xl text-sm text-white" aria-label="Search stock to simulate" />
+          {searching && <Loader2 className="w-4 h-4 text-zinc-500 animate-spin absolute right-3 top-1/2 -translate-y-1/2" />}
           {matches.length > 0 && (
-            <div className="absolute z-20 mt-1 w-full bg-[#0d1117] border border-slate-700 rounded-xl overflow-hidden shadow-xl">
+            <div className="absolute z-20 mt-1 w-full bg-[#141516] border border-zinc-700 rounded-xl overflow-hidden shadow-xl">
               {matches.map(m => (
                 <button key={m.symbol} onClick={() => pick(m.symbol)} className="w-full text-left px-4 py-2.5 hover:bg-white/5 flex justify-between gap-3 cursor-pointer">
-                  <span className="text-sm font-bold text-white flex items-center gap-1.5">{m.symbol}{instrumentKind(m.symbol, m.name) !== 'stock' && <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(m.symbol, m.name)]}</span>}</span>
-                  <span className="text-xs text-slate-400 truncate">{m.name}</span>
+                  <span className="text-sm font-bold text-white flex items-center gap-1.5">{m.symbol}{instrumentKind(m.symbol, m.name) !== 'stock' && <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(m.symbol, m.name)]}</span>}</span>
+                  <span className="text-xs text-zinc-400 truncate">{m.name}</span>
                 </button>
               ))}
             </div>
@@ -289,10 +289,10 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
 
         {selected && (
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-[#0d1117] border border-slate-800 flex items-start justify-between gap-3">
+            <div className="p-4 rounded-xl bg-[#141516] border border-zinc-800 flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-lg font-black text-white">{selected.symbol}</div>
-                <div className="text-xs text-slate-400 truncate">{selected.name}</div>
+                <div className="text-lg font-semibold text-white">{selected.symbol}</div>
+                <div className="text-xs text-zinc-400 truncate">{selected.name}</div>
                 {instrumentKind(selected.symbol, selected.name) !== 'stock' && (
                   <div className="mt-2 text-[10px] text-rose-300 flex gap-1.5 leading-relaxed">
                     <Zap className="w-3.5 h-3.5 shrink-0 mt-0.5" />
@@ -301,36 +301,36 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
                       : 'Warrant: leveraged, loses time value every day and can expire worthless.'} Simulated orders trade at the live price; real warrants trade in board lots.</span>
                   </div>
                 )}
-                {held && <div className="text-[11px] text-[#00f2fe] mt-2">You hold {held.shares.toLocaleString()} @ {px(held.avgCost, held.currency)}</div>}
+                {held && <div className="text-[11px] text-[#31b4ab] mt-2">You hold {held.shares.toLocaleString()} @ {px(held.avgCost, held.currency)}</div>}
               </div>
               <div className="text-right shrink-0">
                 <div className="text-xl font-bold text-white font-mono">{px(selected.price, selected.currency)}</div>
                 <div className={`text-xs font-mono ${selected.changePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{selected.changePct >= 0 ? '+' : ''}{Number(selected.changePct || 0).toFixed(2)}% today</div>
                 <div className="mt-2 flex justify-end gap-3">
-                  {onAnalyse && <button onClick={() => onAnalyse(selected.symbol)} className="text-[10px] text-[#00f2fe] hover:underline cursor-pointer">Analyse</button>}
-                  <button onClick={() => setSelected(null)} className="text-[10px] text-slate-500 hover:text-white inline-flex items-center gap-1 cursor-pointer"><X className="w-3 h-3" /> Close</button>
+                  {onAnalyse && <button onClick={() => onAnalyse(selected.symbol)} className="text-[10px] text-[#31b4ab] hover:underline cursor-pointer">Analyse</button>}
+                  <button onClick={() => setSelected(null)} className="text-[10px] text-zinc-500 hover:text-white inline-flex items-center gap-1 cursor-pointer"><X className="w-3 h-3" /> Close</button>
                 </div>
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-[#0d1117] border border-slate-800 space-y-3">
-              <div className="flex p-1 rounded-xl bg-white/4 border border-slate-800">
+            <div className="p-4 rounded-xl bg-[#141516] border border-zinc-800 space-y-3">
+              <div className="flex p-1 rounded-xl bg-white/4 border border-zinc-800">
                 {['buy', 'sell'].map(s => (
-                  <button key={s} onClick={() => setSide(s)} className={`flex-1 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider cursor-pointer ${side === s ? (s === 'buy' ? 'bg-emerald-500 text-[#0d1117]' : 'bg-rose-500 text-white') : 'text-slate-400'}`}>{s}</button>
+                  <button key={s} onClick={() => setSide(s)} className={`flex-1 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${side === s ? (s === 'buy' ? 'bg-emerald-500 text-[#141516]' : 'bg-rose-500 text-white') : 'text-zinc-400'}`}>{s}</button>
                 ))}
               </div>
               <div className="flex gap-2">
-                <input type="number" min="1" step="1" value={shares} onChange={e => setShares(e.target.value)} onKeyDown={e => e.key === 'Enter' && placeOrder()} placeholder="Shares" className="flex-1 min-w-0 px-3 py-2 glass-input rounded-lg text-sm text-white font-mono" aria-label="Shares" />
-                <button onClick={() => setShares(String(side === 'buy' ? maxBuy : maxSell))} className="px-3 rounded-lg text-[11px] font-bold text-slate-300 bg-white/6 cursor-pointer">Max</button>
+                <input type="number" min="1" step="1" value={shares} onChange={e => setShares(e.target.value)} onKeyDown={e => e.key === 'Enter' && placeOrder()} placeholder="Shares" className="input flex-1 min-w-0 px-3 py-2 glass-input rounded-lg text-sm text-white font-mono" aria-label="Shares" />
+                <button onClick={() => setShares(String(side === 'buy' ? maxBuy : maxSell))} className="px-3 rounded-lg text-[11px] font-bold text-zinc-300 bg-white/6 cursor-pointer">Max</button>
               </div>
-              <div className="text-[11px] font-mono text-slate-400 space-y-0.5">
+              <div className="text-[11px] font-mono text-zinc-400 space-y-0.5">
                 <div className="flex justify-between"><span>Order value</span><span>{hkd(gross)}</span></div>
-                {preview && preview.lines.map(([name, v]) => <div key={name} className="flex justify-between text-slate-500"><span>{name}</span><span>{hkd(v * fx(selected.currency))}</span></div>)}
+                {preview && preview.lines.map(([name, v]) => <div key={name} className="flex justify-between text-zinc-500"><span>{name}</span><span>{hkd(v * fx(selected.currency))}</span></div>)}
                 <div className="flex justify-between"><span>Fees</span><span>{hkd(fee)}</span></div>
-                {preview && <div className="flex justify-between text-slate-500"><span>Spread (fill {px(fillPx, selected.currency)}, half a price step {side === 'buy' ? 'above' : 'below'} the quote)</span><span>{hkd(preview.spreadCost * fx(selected.currency))}</span></div>}
-                <div className="flex justify-between text-slate-200"><span>{side === 'buy' ? 'Total cost' : 'You receive'}</span><span>{hkd(side === 'buy' ? gross + fee : gross - fee)}</span></div>
+                {preview && <div className="flex justify-between text-zinc-500"><span>Spread (fill {px(fillPx, selected.currency)}, half a price step {side === 'buy' ? 'above' : 'below'} the quote)</span><span>{hkd(preview.spreadCost * fx(selected.currency))}</span></div>}
+                <div className="flex justify-between text-zinc-200"><span>{side === 'buy' ? 'Total cost' : 'You receive'}</span><span>{hkd(side === 'buy' ? gross + fee : gross - fee)}</span></div>
               </div>
               {problem && qty > 0 && <div className="text-[11px] text-amber-400">{problem}</div>}
-              <button onClick={placeOrder} disabled={!!problem || busy} className={`w-full py-2.5 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${side === 'buy' ? 'bg-emerald-500 text-[#0d1117]' : 'bg-rose-500 text-white'}`}>
+              <button onClick={placeOrder} disabled={!!problem || busy} className={`w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${side === 'buy' ? 'bg-emerald-500 text-[#141516]' : 'bg-rose-500 text-white'}`}>
                 {busy ? 'Placing…' : `${side === 'buy' ? 'Buy' : 'Sell'} ${qty > 0 ? qty.toLocaleString() : ''} ${selected.symbol}`}
               </button>
             </div>
@@ -340,14 +340,14 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
       </div>
 
       {/* Holdings */}
-      <div className="bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden">
-        <div className="px-5 py-3 bg-[#0d1117] border-b border-slate-800 flex justify-between items-center">
-          <span className="text-xs font-mono uppercase text-[#00f2fe]">Simulated Holdings</span>
-          <button onClick={refresh} className="text-[10px] font-mono text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"><RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} /> Refresh prices</button>
+      <div className="bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden">
+        <div className="px-5 py-3 bg-[#141516] border-b border-zinc-800 flex justify-between items-center">
+          <span className="text-xs text-[#31b4ab]">Simulated Holdings</span>
+          <button onClick={refresh} className="text-[10px] font-mono text-zinc-400 hover:text-white flex items-center gap-1 cursor-pointer"><RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} /> Refresh prices</button>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm text-slate-300 min-w-[640px]">
-            <thead className="text-[10px] font-mono uppercase text-slate-500 border-b border-slate-800">
+          <table className="w-full text-sm text-zinc-300 min-w-[640px]">
+            <thead className="text-[11px] text-zinc-500 border-b border-zinc-800">
               <tr>
                 <th className="text-left py-3 px-5">Stock</th>
                 <th className="text-right py-3 px-5">Shares</th>
@@ -358,18 +358,18 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
                 <th className="py-3 px-5"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
-              {rows.length === 0 && <tr><td colSpan="7" className="py-8 text-center text-xs text-slate-500">No simulated positions yet. Search a stock above and place your first order.</td></tr>}
+            <tbody className="divide-y divide-zinc-800/60">
+              {rows.length === 0 && <tr><td colSpan="7" className="py-8 text-center text-xs text-zinc-500">No simulated positions yet. Search a stock above and place your first order.</td></tr>}
               {rows.map(r => (
-                <tr key={r.symbol} className="hover:bg-slate-800/20">
-                  <td className="py-3 px-5"><div className="font-bold text-white flex items-center gap-1.5">{r.symbol}{instrumentKind(r.symbol, r.name) !== 'stock' && <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(r.symbol, r.name)]}</span>}</div><div className="text-[11px] text-slate-500 truncate max-w-[180px]">{r.name}</div></td>
+                <tr key={r.symbol} className="hover:bg-zinc-800/20">
+                  <td className="py-3 px-5"><div className="font-bold text-white flex items-center gap-1.5">{r.symbol}{instrumentKind(r.symbol, r.name) !== 'stock' && <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-sm bg-rose-500/15 text-rose-300 border border-rose-500/30">{KIND_LABEL[instrumentKind(r.symbol, r.name)]}</span>}</div><div className="text-[11px] text-zinc-500 truncate max-w-[180px]">{r.name}</div></td>
                   <td className="py-3 px-5 text-right font-mono">{r.shares.toLocaleString()}</td>
-                  <td className="py-3 px-5 text-right font-mono text-slate-400">{px(r.avgCost, r.currency)}</td>
+                  <td className="py-3 px-5 text-right font-mono text-zinc-400">{px(r.avgCost, r.currency)}</td>
                   <td className="py-3 px-5 text-right font-mono text-white">{px(r.price, r.currency)}{r.dayPct !== undefined && <span className={`block text-[10px] ${r.dayPct >= 0 ? 'text-emerald-400/80' : 'text-rose-400/80'}`}>{r.dayPct >= 0 ? '+' : ''}{Number(r.dayPct).toFixed(2)}% today</span>}</td>
                   <td className="py-3 px-5 text-right font-mono">{hkd(r.value)}</td>
                   <td className={`py-3 px-5 text-right font-mono font-bold ${r.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{signed(r.pnl)}<span className="block text-[10px] font-normal">{r.pnlPct >= 0 ? '+' : ''}{r.pnlPct.toFixed(2)}%</span></td>
                   <td className="py-3 px-5 text-right">
-                    <button onClick={() => { pick(r.symbol); setSide('sell'); }} className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:text-white cursor-pointer">Trade</button>
+                    <button onClick={() => { pick(r.symbol); setSide('sell'); }} className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-zinc-700 text-zinc-300 hover:text-white cursor-pointer">Trade</button>
                   </td>
                 </tr>
               ))}
@@ -379,20 +379,20 @@ export default function PaperTrading({ account, onChange, fetchQuote, searchSymb
       </div>
 
       {/* Trade history */}
-      <div className="bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden">
-        <div className="px-5 py-3 bg-[#0d1117] border-b border-slate-800 flex justify-between items-center">
-          <span className="text-xs font-mono uppercase text-[#00f2fe] flex items-center gap-2"><History className="w-3.5 h-3.5" /> Simulated Trade History</span>
-          <span className="text-[10px] font-mono text-slate-500">{(account.trades || []).length} trades</span>
+      <div className="bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden">
+        <div className="px-5 py-3 bg-[#141516] border-b border-zinc-800 flex justify-between items-center">
+          <span className="text-xs text-[#31b4ab] flex items-center gap-2"><History className="w-3.5 h-3.5" /> Simulated Trade History</span>
+          <span className="text-[10px] font-mono text-zinc-500">{(account.trades || []).length} trades</span>
         </div>
-        <ul className="divide-y divide-slate-800/60 max-h-72 overflow-y-auto">
-          {(account.trades || []).length === 0 && <li className="px-5 py-5 text-xs text-slate-500">Your simulated trades will appear here.</li>}
+        <ul className="divide-y divide-zinc-800/60 max-h-72 overflow-y-auto">
+          {(account.trades || []).length === 0 && <li className="px-5 py-5 text-xs text-zinc-500">Your simulated trades will appear here.</li>}
           {(account.trades || []).map(t => (
             <li key={t.id} className="px-5 py-2.5 flex items-center gap-3 text-xs">
-              <span className={`w-12 text-center py-0.5 rounded-sm font-black uppercase text-[10px] ${t.side === 'buy' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}`}>{t.side}</span>
+              <span className={`w-12 text-center py-0.5 rounded-sm font-semibold text-[11px] ${t.side === 'buy' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}`}>{t.side}</span>
               <span className="font-bold text-white w-20">{t.symbol}</span>
-              <span className="font-mono text-slate-400 flex-1">{t.shares.toLocaleString()} @ {px(t.price, t.currency)}</span>
+              <span className="font-mono text-zinc-400 flex-1">{t.shares.toLocaleString()} @ {px(t.price, t.currency)}</span>
               {t.pnl !== null && t.pnl !== undefined && <span className={`font-mono ${t.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>{t.pnl >= 0 ? <TrendingUp className="w-3 h-3 inline" /> : <TrendingDown className="w-3 h-3 inline" />} {signed(t.pnl)}</span>}
-              <span className="text-[10px] font-mono text-slate-500 hidden sm:inline">{new Date(t.time).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+              <span className="text-[10px] font-mono text-zinc-500 hidden sm:inline">{new Date(t.time).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
             </li>
           ))}
         </ul>

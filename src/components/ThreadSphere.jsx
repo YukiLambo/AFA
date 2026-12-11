@@ -35,7 +35,7 @@ function build() {
   return { pts, hubs, edges, delay };
 }
 
-export default function ThreadSphere({ tone = '#00f2fe', className = '' }) {
+export default function ThreadSphere({ tone = '#31b4ab', className = '' }) {
   const ref = useRef(null);
   const toneRef = useRef(tone);
   toneRef.current = tone;

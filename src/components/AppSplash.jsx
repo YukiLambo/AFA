@@ -8,7 +8,7 @@ const css = `
 .aps.out { opacity: 0; }
 .aps canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .aps .flat { position: absolute; top: 32%; left: 50%; width: 132px; height: 132px; transform: translate(-50%, -50%); }
-.aps .copy { position: absolute; left: 0; right: 0; top: 60%; display: flex; flex-direction: column; align-items: center; padding: 0 24px; }
+.aps .aps-copy { position: absolute; left: 0; right: 0; top: 60%; display: flex; flex-direction: column; align-items: center; padding: 0 24px; }
 .aps .word { display: flex; gap: .32em; font-weight: 600; font-size: clamp(30px, 7vw, 44px); letter-spacing: .22em; padding-left: .22em; background: linear-gradient(90deg, #ffffff 0%, #d9f8ff 55%, #5fe6f6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .aps .word span { display: inline-block; opacity: 0; animation: aps-up 1s cubic-bezier(.16,1,.3,1) forwards; }
 .aps .sub { margin-top: 14px; font: 500 10.5px/1.6 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .28em; text-transform: uppercase; color: rgba(140, 225, 240, .72); text-align: center; opacity: 0; animation: aps-up 1s ease-out 1.3s forwards; }
@@ -57,7 +57,7 @@ export default function AppSplash({ onEnter }) {
       <style>{css}</style>
       <canvas ref={canvasRef} aria-hidden="true" />
       {flat && <FlatMark />}
-      <div className="copy">
+      <div className="aps-copy">
         <h1 className="word" translate="no" aria-label="A.F.A.">
           {['A.', 'F.', 'A.'].map((s, i) => <span key={i} aria-hidden="true" style={{ animationDelay: `${0.9 + i * 0.3}s` }}>{s}</span>)}
         </h1>

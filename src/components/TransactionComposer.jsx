@@ -226,29 +226,29 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
     </button>
   );
 
-  const chip = 'shrink-0 relative flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/6 border border-slate-700/60 text-xs text-slate-200 cursor-pointer hover:bg-white/10 transition-colors';
+  const chip = 'shrink-0 relative flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/6 border border-zinc-700/60 text-xs text-zinc-200 cursor-pointer hover:bg-white/10 transition-colors';
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0d1117]/80 backdrop-blur-md flex items-end sm:items-center justify-center anim-slide-in" onClick={onClose}>
+    <div className="fixed inset-0 z-50 bg-[#141516]/80 backdrop-blur-md flex items-end sm:items-center justify-center anim-slide-in" onClick={onClose}>
       <div
-        className="glass-panel w-full sm:max-w-md md:max-w-xl max-h-[96dvh] overflow-y-auto no-scrollbar flex flex-col rounded-t-3xl sm:rounded-3xl border border-slate-700/50 overflow-hidden"
+        className="glass-panel w-full sm:max-w-md md:max-w-xl max-h-[96dvh] overflow-y-auto no-scrollbar flex flex-col rounded-t-3xl sm:rounded-3xl border border-zinc-700/50 overflow-hidden"
         onClick={e => e.stopPropagation()}
         role="dialog"
         aria-label="Record transaction"
       >
         {/* Header: close + expense/income switch */}
         <div className="shrink-0 flex items-center gap-3 px-4 pt-4 pb-3 [@media(max-height:720px)]:pt-3 [@media(max-height:720px)]:pb-2">
-          <button type="button" onClick={onClose} aria-label="Close" className="w-10 h-10 rounded-full bg-white/6 border border-slate-700/60 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+          <button type="button" onClick={onClose} aria-label="Close" className="w-10 h-10 rounded-full bg-white/6 border border-zinc-700/60 flex items-center justify-center text-zinc-300 hover:text-white cursor-pointer">
             <X className="w-5 h-5" />
           </button>
           <div className="flex-1 flex justify-center">
-            <div className="flex p-1 rounded-full bg-white/6 border border-slate-700/60">
+            <div className="flex p-1 rounded-full bg-white/6 border border-zinc-700/60">
               {[['expense', 'Expense'], ['income', 'Income']].map(([id, label]) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => update({ type: id, category: id === 'income' ? 'Salary' : 'Dining' })}
-                  className={`px-5 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer ${s.type === id ? 'bg-[#00f2fe] text-[#0d1117]' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-5 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer ${s.type === id ? 'bg-[#31b4ab] text-[#141516]' : 'text-zinc-400 hover:text-white'}`}
                 >
                   {label}
                 </button>
@@ -271,9 +271,9 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
                     className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${selected ? 'scale-105' : 'bg-white/6 group-hover:bg-white/10'}`}
                     style={selected ? { background: color, boxShadow: `0 0 18px ${color}66` } : undefined}
                   >
-                    <Icon className={`w-5 h-5 ${selected ? 'text-[#0d1117]' : 'text-slate-300'}`} />
+                    <Icon className={`w-5 h-5 ${selected ? 'text-[#141516]' : 'text-zinc-300'}`} />
                   </span>
-                  <span className={`text-[10px] leading-tight text-center ${selected ? 'text-white font-semibold' : 'text-slate-400'}`}>{cat.label}</span>
+                  <span className={`text-[10px] leading-tight text-center ${selected ? 'text-white font-semibold' : 'text-zinc-400'}`}>{cat.label}</span>
                 </button>
               );
             })}
@@ -281,7 +281,7 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
         </div>
 
         {/* Quick options */}
-        <div className="shrink-0 flex gap-2 px-4 py-2 overflow-x-auto no-scrollbar border-t border-slate-800/80">
+        <div className="shrink-0 flex gap-2 px-4 py-2 overflow-x-auto no-scrollbar border-t border-zinc-800/80">
           <label className={chip}>
             <Wallet className="w-3.5 h-3.5 text-amber-300" />
             <span>{s.account === 'Crypto' ? 'Crypto Wallet' : s.account}</span>
@@ -294,7 +294,7 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
             <span>{prettyDate(s.date)}</span>
             <input type="date" value={s.date} onChange={e => e.target.value && update({ date: e.target.value })} className="absolute inset-0 opacity-0 cursor-pointer" aria-label="Date" />
           </label>
-          <button type="button" onClick={() => setPanel(p => (p === 'repeat' ? null : 'repeat'))} className={`${chip} ${s.repeat !== 'none' ? 'border-[#00f2fe]/60 text-[#00f2fe]' : ''}`}>
+          <button type="button" onClick={() => setPanel(p => (p === 'repeat' ? null : 'repeat'))} className={`${chip} ${s.repeat !== 'none' ? 'border-[#31b4ab]/60 text-[#31b4ab]' : ''}`}>
             <Repeat className="w-3.5 h-3.5" />
             <span>{s.repeat === 'none' ? 'Repeat' : repeatLabel(s.repeat)}</span>
           </button>
@@ -308,16 +308,16 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
                   key={o.id}
                   type="button"
                   onClick={() => update({ repeat: o.id })}
-                  className={`shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold border cursor-pointer transition-colors ${s.repeat === o.id ? 'bg-[#00f2fe]/15 border-[#00f2fe]/60 text-[#00f2fe]' : 'bg-white/4 border-slate-700/60 text-slate-300 hover:bg-white/8'}`}
+                  className={`shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold border cursor-pointer transition-colors ${s.repeat === o.id ? 'bg-[#31b4ab]/15 border-[#31b4ab]/60 text-[#31b4ab]' : 'bg-white/4 border-zinc-700/60 text-zinc-300 hover:bg-white/8'}`}
                 >
                   {o.label}
                 </button>
               ))}
             </div>
             {s.repeat !== 'none' && (
-              <div className="flex items-center justify-between gap-3 text-[11px] text-slate-400">
+              <div className="flex items-center justify-between gap-3 text-[11px] text-zinc-400">
                 <span>From {prettyDate(s.date)}, recorded {repeatLabel(s.repeat).toLowerCase()} for you.</span>
-                <label className="relative shrink-0 px-2.5 py-1.5 rounded-lg bg-white/6 border border-slate-700/60 text-slate-200 cursor-pointer">
+                <label className="relative shrink-0 px-2.5 py-1.5 rounded-lg bg-white/6 border border-zinc-700/60 text-zinc-200 cursor-pointer">
                   {s.endDate ? `Ends ${prettyDate(s.endDate)}` : 'No end date'}
                   <input type="date" min={s.date} value={s.endDate} onChange={e => update({ endDate: e.target.value })} className="absolute inset-0 opacity-0 cursor-pointer" aria-label="End date" />
                 </label>
@@ -327,10 +327,10 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
         )}
 
         {/* Amount + note */}
-        <div className="shrink-0 mx-4 mb-3 px-4 py-3 [@media(max-height:720px)]:py-2 rounded-2xl bg-[#0d1117]/70 border border-slate-800">
+        <div className="shrink-0 mx-4 mb-3 px-4 py-3 [@media(max-height:720px)]:py-2 rounded-2xl bg-[#141516]/70 border border-zinc-800">
           {/* Computer: type the amount (+ and − still work), Enter saves */}
           <label className="hidden md:flex items-baseline gap-2">
-            <span className="text-xl font-black opacity-80" style={{ color: accent }}>{cur.symbol}</span>
+            <span className="text-xl font-semibold opacity-80" style={{ color: accent }}>{cur.symbol}</span>
             <input
               type="text"
               inputMode="decimal"
@@ -340,17 +340,17 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); save(e.shiftKey); } }}
               placeholder="0.00"
               aria-label="Amount"
-              className="flex-1 min-w-0 bg-transparent text-4xl font-black tracking-tight tabular-nums outline-hidden placeholder:text-slate-700"
+              className="flex-1 min-w-0 bg-transparent text-4xl font-semibold tracking-tight tabular-nums outline-hidden placeholder:text-zinc-700"
               style={{ color: accent }}
             />
-            {hasOperator && <span className="text-sm font-mono text-slate-400 whitespace-nowrap">= {money(amount)}</span>}
+            {hasOperator && <span className="text-sm font-mono text-zinc-400 whitespace-nowrap">= {money(amount)}</span>}
           </label>
           {/* Phone: amount is shown here and entered with the keypad below */}
           <div className="flex md:hidden items-baseline justify-between gap-3">
-            <div className="text-3xl sm:text-4xl [@media(max-height:720px)]:text-2xl font-black tracking-tight tabular-nums truncate" style={{ color: accent }}>
+            <div className="text-3xl sm:text-4xl [@media(max-height:720px)]:text-2xl font-semibold tracking-tight tabular-nums truncate" style={{ color: accent }}>
               <span className="text-lg sm:text-xl mr-1 opacity-80">{cur.symbol}</span>{money(amount)}
             </div>
-            {hasOperator && <div className="text-xs font-mono text-slate-500 truncate">{s.expr}</div>}
+            {hasOperator && <div className="text-xs font-mono text-zinc-500 truncate">{s.expr}</div>}
           </div>
           <input
             type="text"
@@ -359,32 +359,32 @@ export default function TransactionComposer({ open, onClose, onSave, colorFor })
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); save(e.shiftKey); } }}
             placeholder="Add a note (optional)"
             maxLength={80}
-            className="mt-2 w-full bg-transparent text-sm text-slate-200 placeholder:text-slate-600 outline-hidden border-t border-slate-800 pt-2"
+            className="mt-2 w-full bg-transparent text-sm text-zinc-200 placeholder:text-zinc-600 outline-hidden border-t border-zinc-800 pt-2"
           />
           {flash && <div className={`mt-1 text-[11px] ${flash.startsWith('Saved') ? 'text-emerald-400' : 'text-amber-400'}`}>{flash}</div>}
         </div>
 
         {/* Computer: plain buttons */}
         <div className="hidden md:flex shrink-0 items-center justify-between gap-3 px-4 pb-4">
-          <span className="text-[10px] font-mono text-slate-500">Enter to save · Shift+Enter to save &amp; add another · Esc to close</span>
+          <span className="text-[10px] font-mono text-zinc-500">Enter to save · Shift+Enter to save &amp; add another · Esc to close</span>
           <div className="flex gap-2">
-            <button type="button" onClick={() => save(true)} className="whitespace-nowrap px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-200 bg-white/6 hover:bg-white/10 border border-slate-700/60 cursor-pointer">Save &amp; next</button>
-            <button type="button" onClick={() => save(false)} className="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider text-[#0d1117] cursor-pointer" style={{ background: accent, boxShadow: `0 0 18px ${accent}55` }}>{saving ? 'Saving…' : 'Save'}</button>
+            <button type="button" onClick={() => save(true)} className="whitespace-nowrap px-4 py-2.5 rounded-xl text-xs font-bold text-zinc-200 bg-white/6 hover:bg-white/10 border border-zinc-700/60 cursor-pointer">Save &amp; next</button>
+            <button type="button" onClick={() => save(false)} className="px-6 py-2.5 rounded-xl text-xs font-semibold text-[#141516] cursor-pointer" style={{ background: accent, boxShadow: `0 0 18px ${accent}55` }}>{saving ? 'Saving…' : 'Save'}</button>
           </div>
         </div>
 
         {/* Phone: keypad, so the phone keyboard never opens for the amount */}
         <div className="md:hidden shrink-0 grid grid-cols-4 gap-2 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <Key k="1">1</Key><Key k="2">2</Key><Key k="3">3</Key><Key k="+" className="text-[#00f2fe]">+</Key>
-          <Key k="4">4</Key><Key k="5">5</Key><Key k="6">6</Key><Key k="-" className="text-[#00f2fe]">−</Key>
+          <Key k="1">1</Key><Key k="2">2</Key><Key k="3">3</Key><Key k="+" className="text-[#31b4ab]">+</Key>
+          <Key k="4">4</Key><Key k="5">5</Key><Key k="6">6</Key><Key k="-" className="text-[#31b4ab]">−</Key>
           <Key k="7">7</Key><Key k="8">8</Key><Key k="9">9</Key>
-          <Key onClick={() => save(true)} className={hasOperator ? 'text-slate-200' : 'text-[10.5px]! leading-[1.15]! font-bold uppercase tracking-wide text-slate-200 text-center px-1'}>{hasOperator ? '=' : <span>Save &amp;<br />next</span>}</Key>
+          <Key onClick={() => save(true)} className={hasOperator ? 'text-zinc-200' : 'text-[10.5px]! leading-[1.15]! font-bold uppercase tracking-wide text-zinc-200 text-center px-1'}>{hasOperator ? '=' : <span>Save &amp;<br />next</span>}</Key>
           <Key k=".">.</Key><Key k="0">0</Key>
           <Key k="back"><Delete className="w-5 h-5" /></Key>
           <Key
             onClick={() => save(false)}
             style={{ background: accent, boxShadow: `0 0 18px ${accent}55` }}
-            className="text-[#0d1117]! text-[13px]! font-black uppercase tracking-wider"
+            className="text-[#141516]! text-[13px]! font-semibold"
           >
             {saving ? '…' : hasOperator ? '=' : 'Done'}
           </Key>

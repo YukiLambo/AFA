@@ -1,0 +1,60 @@
+// Website copy: the steps, principles, comparison and every app feature (grouped). Shared by the Astro pages.
+export const STEPS = [
+  { title: 'Record', text: 'Log income and spending across 38 categories, from transport top-ups to rent. Salary, rent and subscriptions can repeat automatically.', stat: '38', label: 'Categories', where: "Transactions", how: ["Open Transactions and tap Add. Enter the amount, pick one of 38 categories and add a note if you like.", "Mark salary, rent or subscriptions as repeating, and A.F.A. adds them for you each month.", "Every entry flows straight into your dashboard, budget and financial health score."] },
+  { title: 'Review', text: 'See your financial health score, savings rate, emergency-fund cover and net worth across cash, stocks, crypto and other assets.', stat: '0–100', label: 'Financial health\nscore', where: "Dashboard and Analytics", how: ["Your dashboard shows this month's income, spending, savings and budget score at a glance.", "Analytics breaks spending down by category and flags budget warnings and unusual spending.", "Your financial health score sums it up from 0 to 100, with the reasons behind it."] },
+  { title: 'Act', text: "Follow a personal action plan that sets out this month's priorities, from reducing card debt to claiming tax relief.", stat: 'Focus', label: "This month's priorities", where: "Analytics \u00b7 action plan", how: ["A.F.A. ranks what will help you most this month, such as paying down card debt or building an emergency fund.", "Each step shows why it matters and how much it could save or earn you.", "Ask A.F.A. AI about any step, and your plan updates as your numbers change."] },
+];
+
+export const PRINCIPLES = [
+  { tag: 'Worldwide', title: 'Your currency, your market', text: 'Pick your preferred currency and see every figure in it, with live quotes for stocks on major exchanges converted for you.' },
+  { tag: 'Transparent', title: 'Recommendations you can follow', text: 'The AI assistant explains each recommendation, and every rating shows the method and data behind it.' },
+  { tag: 'Evidence', title: 'Analysis tested on real data', text: 'Stock ratings are validated against several years of market data, and the platform reports how reliable they have been.' },
+  { tag: 'Private', title: 'Your records stay yours', text: 'Your records are stored in your own account and are not shared with other users. Simulated trading lets you practise before committing real capital.' },
+];
+
+export const COMPARE = [
+  ['Retirement and tax planning', 'Not covered', 'Calculated from your income'],
+  ['Stocks on major exchanges', 'Limited, often USD only', 'Quotes, charts and ratings in your currency'],
+  ['Leveraged products', 'Not covered', 'Simulated trading with gearing and call-level alerts'],
+  ['Recommended next steps', 'Charts only', 'A ranked personal action plan'],
+  ['Explanation of figures', 'Not shown', 'Methods and AI explanations'],
+];
+
+export const GROUPS = [
+  { kicker: 'Everyday', title: 'Manage your ', titleEm: 'money.', text: 'Record, review and act on your monthly finances.', items: [
+    { title: 'Dashboard', text: "This month's income, spending and savings at a glance, with the next step to take at the top.", stat: '1', label: 'Screen for\nyour whole position', where: "Dashboard", how: ["Sign in and the dashboard opens first.", "The next step to take sits at the top, followed by this month's balances, cash flow and budget score.", "Scroll down for your transactions and charts, or use the menu to open any area."] },
+    { title: 'Transaction recorder', text: 'Log income and spending in a few taps, with a keypad on phones. Salary, rent and subscriptions can repeat automatically.', stat: '38', label: 'Categories,\nrepeating entries', where: "Transactions", how: ["Tap Add in Transactions, or use the keypad on your phone.", "Enter the amount, choose a category and save. It takes a few seconds.", "Set an entry to repeat for salary, rent or subscriptions, and it is added automatically."] },
+    { title: 'Apple Pay sync', text: 'Set up an iPhone Shortcut once, and each Apple Pay tap is added to your transactions the next time A.F.A. is open.', stat: 'Auto', label: 'Apple Pay taps\nrecorded for you', where: "Transactions \u00b7 Apple Pay sync", how: ["Open the Apple Pay sync card in Transactions and follow the guide to add the iPhone Shortcut.", "In Shortcuts, add a Transaction automation set to Run Immediately, so it runs after every Apple Pay tap.", "The next time you open A.F.A., new taps appear in your transactions, ready to categorise."] },
+    { title: 'Analytics and audit', text: 'Budget warnings, unusual spending and a category breakdown, with a printable monthly report.', stat: 'PDF', label: 'Monthly report', where: "Analytics & Audit", how: ["Open Analytics to see spending by category against your budget.", "Warnings flag categories running over budget and spending that looks unusual for you.", "Download a printable monthly report as a PDF."] },
+    { title: 'Financial health', text: 'One score for savings rate, rent burden, emergency fund and investing, with alerts when something slips.', stat: '0–100', label: 'Financial health\nscore', where: "Dashboard and Analytics", how: ["A.F.A. scores your finances from 0 to 100 from what you record.", "The score weighs your savings rate, rent burden, emergency fund and investing.", "When something slips you get an alert, along with the step that would lift your score."] },
+    { title: 'Your currency', text: 'Choose a preferred currency and every figure, including foreign stocks and crypto, is converted at live rates.', stat: 'FX', label: 'Live exchange\nrates', where: "Sign-up and Settings", how: ["Choose your preferred currency when you sign up, or change it any time in Settings.", "Every figure, including foreign stocks and crypto, is shown in that currency.", "Conversions use live exchange rates, so totals stay current."] },
+  ] },
+  { kicker: 'Investing', title: 'Research, track and ', titleEm: 'practise.', text: 'Stocks, crypto and every other asset you own, with analysis you can check.', items: [
+    { title: 'Investment portfolio', text: 'Track holdings on major exchanges with live quotes, gains and allocation, shown in your currency.', stat: 'Live', label: 'Quotes', where: "Investments \u00b7 My Assets", how: ["Open Investments and add a stock with its ticker, number of shares and cost.", "Live quotes update your market value, gains and allocation automatically.", "Everything is converted into your preferred currency."] },
+    { title: 'Stock analysis', text: 'Indicators, valuation and a buy, hold or sell plan with entry, target and stop prices.', stat: '12', label: 'Indicators,\nDCF and P/E', where: "Investments \u00b7 Stock Analysis", how: ["Search for a ticker in Stock Analysis.", "See the price chart, 12 indicators and a valuation from DCF and P/E.", "Get a buy, hold or sell plan with entry, target and stop prices, plus the method behind it."] },
+    { title: 'Simulated trading', text: 'Practise on stocks and leveraged products, with fees, currency conversion and call-level alerts.', stat: '$0', label: 'Real capital\nat risk', where: "Investments \u00b7 Simulated Trading", how: ["Open Simulated Trading to get a practice account with virtual cash.", "Buy and sell stocks or leveraged products, with real fees and currency conversion.", "Watch for call-level alerts and learn how leverage behaves, without risking real money."] },
+    { title: 'Crypto and other assets', text: 'Bitcoin and other coins at live prices, plus bonds, funds, gold, deposits, property and insurance savings.', stat: '10', label: 'Asset types', where: "Investments \u00b7 My Assets", how: ["Add Bitcoin or other coins and their prices update live.", "Add bonds, funds, gold, deposits, property or insurance savings as well.", "Your net worth combines everything, minus any debts."] },
+    { title: 'Watchlist', text: 'Save the stocks you follow and open their analysis or a practice trade in one tap.', stat: '1 tap', label: 'To analysis\nor a trade', where: "Investments \u00b7 Stock Analysis", how: ["Tap the star next to any stock in Stock Analysis to save it.", "Your watchlist keeps the stocks you follow in one place.", "Open a stock's analysis or start a practice trade in one tap."] },
+    { title: 'Market news', text: "Live headlines, plus company news scored for sentiment in each stock's analysis.", stat: 'Live', label: 'Auto-refresh', where: "Investments \u00b7 Market News", how: ["Open Market News for live headlines, refreshed automatically.", "In Stock Analysis, each company's recent news is scored for sentiment.", "Use it alongside the indicators before you decide."] },
+  ] },
+  { kicker: 'Planning', title: 'Plan ', titleEm: 'ahead.', text: 'Long-term wealth, debt, retirement savings and tax.', items: [
+    { title: 'Wealth planner', text: 'Model saving and investing scenarios and see how compounding grows your money over the years.', stat: '30y', label: 'Scenarios\nyou can adjust', where: "Wealth Planner", how: ["Set what you start with, how much you add each month and the return you expect.", "Move the sliders to compare scenarios over up to 30 years.", "See how compounding grows your money and when you could reach your goal."] },
+    { title: 'Debt health', text: 'See your debt-free date with the avalanche or snowball method, month by month, and the interest you save.', stat: '2', label: 'Payoff methods', where: "Debt Health", how: ["Add each card or loan with its balance, interest rate and monthly payment.", "Choose the avalanche (highest interest first) or snowball (smallest balance first) method.", "See your debt-free date month by month and the interest you save."] },
+    { title: 'Retirement and tax', text: 'Pension contributions, voluntary top-ups and the tax they can save, worked out from your income.', stat: 'Tax', label: 'Relief from\nyour income', where: "Retirement & Tax", how: ["Enter your income and current pension contributions.", "See how voluntary top-ups grow your retirement savings.", "Find out how much tax those contributions could save you."] },
+  ] },
+  { kicker: 'Assistant', title: 'Guidance from ', titleEm: 'A.F.A. AI.', text: 'Ask questions and get a plan, with the reasons shown.', items: [
+    { title: 'A.F.A. AI chat', text: 'Ask about your spending, your portfolio or a stock, and get answers based on your own numbers.', stat: '24/7', label: 'Answers', where: "A.F.A. AI Chat", how: ["Open A.F.A. AI Chat and ask a question in your own words.", "Answers use your own numbers: spending, savings, portfolio and goals.", "Ask it to explain any figure or recommendation in the app."] },
+    { title: 'Personal action plan', text: "This month's priorities, ranked and explained, from reducing card debt to claiming tax relief.", stat: 'Focus', label: "This month's priorities", where: "Analytics \u00b7 action plan", how: ["A.F.A. picks this month's top three priorities from your records.", "Each one explains why it matters and what to do.", "Your plan refreshes as you record more and your numbers change."] },
+    { title: 'Market pulse', text: 'Major indices, exchange rates and Bitcoin in a live strip at the top of the app.', stat: '1 min', label: 'Refresh', where: "Top of the app", how: ["A live strip at the top of the app shows major indices, exchange rates and Bitcoin.", "Prices refresh every minute.", "Use it as a quick check before you open Investments."] },
+  ] },
+];
+
+// The four areas of the app, summarised on the Overview page (counts come from GROUPS)
+const AREAS = GROUPS.map((g) => ({
+  title: { Everyday: 'Everyday money', Investing: 'Investing', Planning: 'Planning ahead', Assistant: 'A.F.A. AI' }[g.kicker],
+  text: g.text + ' ' + g.items.map((i) => i.title).join(', ') + '.',
+  stat: String(g.items.length), label: 'Tools',
+}));
+
+// Live market bar (the template's market pulse): US indices from Tencent quotes with the latest session's minute line,
+// Bitcoin and Ether from CoinGecko with their 7-day line. Refreshes every minute; a failed source keeps its last values.

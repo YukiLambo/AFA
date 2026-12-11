@@ -1,0 +1,16 @@
+{
+  "directory": "src/site/ui",
+  "entry": "src/site/ui/index.css",
+  "owned": {},
+  "components": {
+    "tabs": {
+      "framework": "svelte",
+      "version": "2.4.0",
+      "files": {
+        "Tabs.svelte": "8475cd9a910bac2f",
+        "behavior.svelte.ts": "52c3abe2aacd6b83"
+      }
+    }
+  },
+  "framework": "svelte"
+}

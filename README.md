@@ -6,8 +6,10 @@
 
 [**Live site → yukilambo.github.io/AFA**](https://yukilambo.github.io/AFA/)
 
-![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-7-bc52ee?logo=astro&logoColor=white)
+![Svelte](https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![Master UI](https://img.shields.io/badge/Master%20UI-2.4-18181b)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-ffca28?logo=firebase&logoColor=black)
 ![WebGL](https://img.shields.io/badge/WebGL-shaders-990000?logo=webgl&logoColor=white)
 ![CI](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088ff?logo=githubactions&logoColor=white)
@@ -91,11 +93,11 @@ Existing tools are fragmented and rarely reflect Hong Kong's tax rules, MPF or l
 
 ## 3. Architecture
 
-A.F.A. is a **single-page React application** served as static files from GitHub Pages. It has no custom server: Firebase provides authentication and the database, and the browser calls public market, news and AI APIs directly.
+A.F.A. is an **Astro project** served as static files from GitHub Pages. The website (`/AFA/`, `/overview/`, `/why-afa/`, `/features/`) is static HTML built from [Master UI](https://ui.master.co) blocks with Master CSS, plus two small Svelte islands (live market prices and the product tour). The web app (`/AFA/app/`) is the React application, loaded as one client-only island and styled with Tailwind plus Master UI's precompiled components in its dark Obsidian material. It has no custom server: Firebase provides authentication and the database, and the browser calls public market, news and AI APIs directly.
 
 ```mermaid
 flowchart LR
-  subgraph Browser["User's browser (React 18 + Vite build)"]
+  subgraph Browser["User's browser (Astro build: static site + React app island)"]
     UI["UI: dashboard, ledger, investments,<br/>modeler, debt, MPF & tax, AI chat"]
     ENG["Finance engine<br/>(health index, anomalies,<br/>compounding, amortisation, tax)"]
     FX["Visual effects<br/>(WebGL: liquid metal + liquid glass)"]
@@ -121,7 +123,7 @@ flowchart LR
   UI -->|"every 5 min"| RSS
   UI -->|"profile snapshot + chat"| AI
 
-  GH["GitHub repository"] -->|"push to main"| CI["GitHub Actions<br/>npm ci → vite build"]
+  GH["GitHub repository"] -->|"push to main"| CI["GitHub Actions<br/>npm ci → astro build"]
   CI -->|"upload dist/"| PAGES["GitHub Pages"]
   PAGES -->|"static files"| Browser
 ```
@@ -130,9 +132,10 @@ flowchart LR
 
 | Layer | Choice | Why |
 |---|---|---|
-| UI | React 18, Tailwind CSS, lucide-react icons | Component model; rapid, consistent styling |
+| Website | Astro 7, Master CSS + Master UI 2.4, Svelte 5 islands, Master Icons | Static HTML with almost no JavaScript; Lighthouse 100 for performance, accessibility, best practices and SEO |
+| App UI | React 19, Tailwind CSS 4, Master UI components (Obsidian theme), lucide-react icons | Component model; every finance tool kept as it was |
 | Charts | Recharts | Declarative charts that fit React |
-| Build | Vite 5 | Fast builds; env-variable injection at build time |
+| Build | Astro 7 (Vite under the hood), Tailwind CLI for the app stylesheet | Static output, image optimisation (WebP), per-page CSS |
 | Auth and data | Firebase Authentication + Cloud Firestore | Managed, real-time sync, security rules, no server to run |
 | Market data | Tencent Securities public quote endpoints | Browser-accessible (CORS-enabled), covers HK and US, no key |
 | News | rss2json over four finance RSS feeds | Browser-accessible JSON from reputable sources |
@@ -327,7 +330,7 @@ The test harness is not yet committed as an automated suite; adding it to CI is 
 flowchart LR
   E["Edit or upload a file on github.com"] --> M["Commit to main"]
   M --> A["GitHub Actions: Build and deploy"]
-  A --> I["npm ci"] --> B["vite build<br/>(no secrets)"] --> P["deploy dist/ to GitHub Pages"]
+  A --> I["npm ci"] --> B["astro build<br/>(no secrets)"] --> P["deploy dist/ to GitHub Pages"]
   P --> L["Live in about 2 minutes<br/>yukilambo.github.io/AFA"]
 ```
 
@@ -348,35 +351,26 @@ flowchart LR
 ## 8. Project structure
 
 ```
-├── .github/workflows/deploy.yml   CI/CD: build and deploy to GitHub Pages
-├── index.html                     HTML entry (title, favicon links)
-├── public/                        Favicon and app icons (the A.F.A. "A")
-├── vite.config.js                 Vite config (base path /AFA/)
+├── .github/workflows/deploy.yml   CI/CD: build and deploy to GitHub Pages (Node 24)
+├── astro.config.mjs               Astro config: base /AFA/, React + Svelte + Master CSS integrations
+├── master-ui.json                 Master UI components the project added or owns
+├── public/                        Favicon, app icons, data/fundamentals.json (app.css is generated)
 ├── firestore.rules                Recommended per-user security rules
-├── firebase.json, .firebaserc     Firebase CLI config (functions deploy)
 ├── functions/                     aiChat server: DeepSeek proxy with the secret key and per-user limits
-├── THIRD_PARTY_NOTICES.md         Licences for adapted shader code
-├── docs/screenshots/              README images
 └── src/
-    ├── main.jsx                   React entry, wraps the app in <FxProvider>
+    ├── pages/                     index, overview, why-afa, features (.astro) and app/index.astro
+    ├── layouts/Site.astro         Website <head>, header and footer
+    ├── site/                      Website blocks (Header, Footer, Closing, Feature...), Svelte islands,
+    │   └── ui/                    copy and screenshot list; ui/ = Master UI stylesheets and Svelte Tabs
+    ├── styles/site.css            Website styles: Master CSS + Master UI, A.F.A. brand colour
+    ├── styles/app.tailwind.css    App styles: Tailwind + Master UI (precompiled) -> public/app.css
+    ├── assets/app/                Real screenshots of the app (sample account), shown on the website
+    ├── AppRoot.jsx                App island entry (FxProvider, /app/?ios preview)
     ├── App.jsx                    Application: UI, finance engine, data sync, live feeds, AI chat
-    ├── components/
-    │   ├── TransactionComposer.jsx  Quick recorder: categories, keypad, repeat options
-    │   ├── PaperTrading.jsx         Simulated trading account
-    │   ├── StockAnalysis.jsx        Indicators, chart, projection and valuation calculator
-    │   └── OtherAssets.jsx          Bonds, crypto, deposits, property... with live crypto prices
-    ├── lib/
-    │   ├── indicators.js            Technical indicators, risk statistics, Holt forecast, valuation models
-    │   └── insights.js              Scores and ranked recommendations (pure functions)
-    ├── firebase.js                Firebase initialisation (Auth + Firestore)
-    └── effects/
-        ├── FxContext.jsx          Effects on/off state, WebGL and reduced-motion detection
-        ├── LiquidBackdrop.jsx     Animated liquid-metal background
-        ├── LiquidLogo.jsx         Liquid-metal "A" logo
-        ├── LiquidGlass.jsx        Glass refraction for the sidebar and login card
-        ├── LiquidGlassLayer.jsx   Glass for every dashboard block in one WebGL pass
-        ├── shaders.js             GLSL shaders (adapted, with attribution)
-        └── gl.js                  WebGL helpers and colour presets
+    ├── components/                Recorder, paper trading, stock analysis, other assets, phone navigation...
+    ├── lib/                       Indicators, insights, currency, knowledge base, valuation inputs
+    ├── ios/                       Apple-style phone app preview (/app/?ios)
+    └── effects/                   Optional liquid-metal background and glass (off by default)
 ```
 
 ---
@@ -387,8 +381,9 @@ flowchart LR
 git clone https://github.com/YukiLambo/AFA.git
 cd AFA
 npm install
-npm run dev                   # http://localhost:5173/AFA/
+npm run dev                   # http://localhost:4321/AFA/ (Node 24 or later)
 npm run build                 # production build in dist/
+npm run check:ui              # check the website's Master UI markup against its contracts
 ```
 
 ---
