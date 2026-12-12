@@ -26,7 +26,7 @@ import TransactionComposer, { categoryIcon, nextOccurrence, todayLocal, repeatLa
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
 import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc } from 'firebase/firestore';
-import IntroLanding from './components/IntroLanding';
+import AppSplash from './components/AppSplash';
 import { useApplePaySync, ApplePayCard } from './components/ApplePaySync';
 import MobileNav, { InstallHint, MobileTopBar, MobileHero, MobileStyles } from './components/MobileNav';
 
@@ -497,9 +497,9 @@ const AppIcon = ({ className = "w-9 h-9", animateStroke = false }) => (
         100% { stroke-dashoffset: 0; opacity: 1; }
       }
       @keyframes snapInNode {
-        0% { transform: scale(0); opacity: 0; filter: drop-shadow(0 0 0 rgba(0,242,254,0)); }
-        60% { transform: scale(1.4); opacity: 1; filter: drop-shadow(0 0 12px rgba(0,242,254,1)); }
-        100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 8px rgba(0,242,254,0.8)); }
+        0% { transform: scale(0); opacity: 0; }
+        60% { transform: scale(1.4); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
       }
       .left-leg {
         stroke-dasharray: 65;
@@ -537,15 +537,15 @@ const AppIcon = ({ className = "w-9 h-9", animateStroke = false }) => (
       </filter>
     </defs>
     
-    <rect width="100" height="100" rx="28" fill="rgba(10, 15, 30, 0.5)" stroke="url(#iconGrad)" strokeWidth="1.5" />
-    <rect width="100" height="100" rx="28" fill="rgba(255,255,255,0.02)" filter="url(#glassBlur)" />
+    {/* the same flat icon as the website and favicon: navy tile, cyan-to-blue frame and line, no glow */}
+    <rect x="2" y="2" width="96" height="96" rx="26" fill="#0a0f1a" stroke="url(#iconGrad)" strokeWidth="4" />
     
-    <path className="left-leg" d="M 28 72 L 50 25" stroke="url(#iconGrad)" strokeWidth="7.5" strokeLinecap="round" filter="url(#glow)" />
-    <path className="right-leg" d="M 50 25 L 72 72" stroke="url(#iconGrad)" strokeWidth="7.5" strokeLinecap="round" filter="url(#glow)" />
+    <path className="left-leg" d="M 28 72 L 50 25" stroke="url(#iconGrad)" strokeWidth="10" strokeLinecap="round" />
+    <path className="right-leg" d="M 50 25 L 72 72" stroke="url(#iconGrad)" strokeWidth="10" strokeLinecap="round" />
     
-    <circle className="cyber-node" cx="50" cy="25" r="5.5" fill="#ffffff" style={{ animationDelay: '0.8s', transformOrigin: '50px 25px' }} />
-    <circle className="cyber-node" cx="28" cy="72" r="4.5" fill="#00f2fe" style={{ animationDelay: '1.0s', transformOrigin: '28px 72px' }} />
-    <circle className="cyber-node" cx="72" cy="72" r="4.5" fill="#00f2fe" style={{ animationDelay: '1.2s', transformOrigin: '72px 72px' }} />
+    <circle className="cyber-node" cx="50" cy="25" r="7" fill="#ffffff" style={{ animationDelay: '0.8s', transformOrigin: '50px 25px' }} />
+    <circle className="cyber-node" cx="28" cy="72" r="5.5" fill="#00f2fe" style={{ animationDelay: '1.0s', transformOrigin: '28px 72px' }} />
+    <circle className="cyber-node" cx="72" cy="72" r="5.5" fill="#00f2fe" style={{ animationDelay: '1.2s', transformOrigin: '72px 72px' }} />
   </svg>
 );
 
@@ -561,7 +561,8 @@ export default function App() {
   // Authentication & App State
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [showSplash, setShowSplash] = useState(true);
+  // the opening screen is skipped when the website's "Log in" sends the visitor here (?login)
+  const [showSplash, setShowSplash] = useState(() => !/[?&]login\b/.test(window.location.search));
   const fx = useFx(); // liquid-metal / liquid-glass visual effects (on/off)
   
   // Auth UI State
@@ -926,7 +927,7 @@ export default function App() {
     };
   }, [user]);
 
-  // The entry screen stays until the visitor presses "Get started" (see IntroLanding)
+  // The opening screen stays until the visitor presses "Get started" (see AppSplash)
 
   // --- LIVE MARKET PRICES: fetched for every holding, automatically, every 30 seconds ---
   const refreshQuotes = async ({ persist = false } = {}) => {
@@ -2416,8 +2417,8 @@ ${JSON.stringify(snapshot)}`;
       {/* Ambient Lights */}
       <div className="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#00f2fe]/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
 
-      {/* ENTRY SCREEN: coin minting animation, with Overview / Why A.F.A. / Features pages */}
-      {showSplash && <IntroLanding onEnter={() => setShowSplash(false)} />}
+      {/* OPENING SCREEN: the 3D glass logo, then log in. The marketing pages are on the website (src/Site.jsx). */}
+      {showSplash && <AppSplash onEnter={() => setShowSplash(false)} />}
 
       {/* AUTHENTICATION & REGISTRATION */}
       {!authLoading && !user && !showSplash && (
@@ -2426,7 +2427,7 @@ ${JSON.stringify(snapshot)}`;
             <div className="mb-8 z-10">
               {/* The "A" draws itself as before, then turns into liquid metal */}
               <LiquidLogo size={96} delay={1700}>
-                <AppIcon className="w-24 h-24 drop-shadow-[0_0_30px_rgba(0,242,254,0.4)]" animateStroke={true} />
+                <AppIcon className="w-24 h-24" animateStroke={true} />
               </LiquidLogo>
             </div>
             
