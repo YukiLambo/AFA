@@ -113,7 +113,7 @@ flowchart LR
     RSS["rss2json<br/>Yahoo Finance · SCMP · CNBC · RTHK"]
   end
 
-  AI["DeepSeek Chat API<br/>(optional)"]
+  AI["aiChat Firebase Function → DeepSeek<br/>(optional, key stays server-side)"]
 
   UI <--> AUTH
   UI <-->|"live sync (onSnapshot)<br/>+ auto-save"| DB
@@ -242,8 +242,8 @@ All calculations run in the browser on the user's own data, recomputed with Reac
 ```mermaid
 flowchart TD
   Q["User message"] --> SNAP["buildFinancialSnapshot()<br/>goal, progress, budget, this month's spending by category,<br/>health score, outliers, holdings, debt, MPF and tax<br/>(aggregated figures only)"]
-  SNAP --> KEY{"DeepSeek key<br/>configured?"}
-  KEY -- yes --> LLM["DeepSeek Chat<br/>system prompt (tone, HK rules, compliance)<br/>+ snapshot JSON + last 12 messages"]
+  SNAP --> KEY{"aiChat Firebase Function<br/>deployed?"}
+  KEY -- yes --> LLM["aiChat function → DeepSeek Chat<br/>checks sign-in and limits, adds the system prompt<br/>+ snapshot JSON + last 12 messages"]
   KEY -- "no, or API error" --> LOCAL["Built-in engine<br/>intent routing → answer from the same snapshot"]
   LLM --> R["Reply (plain text, 2–5 sentences,<br/>ends with a follow-up or next step)"]
   LOCAL --> R
@@ -326,12 +326,20 @@ The test harness is not yet committed as an automated suite; adding it to CI is 
 flowchart LR
   E["Edit or upload a file on github.com"] --> M["Commit to main"]
   M --> A["GitHub Actions: Build and deploy"]
-  A --> I["npm ci"] --> B["vite build<br/>(injects VITE_DEEPSEEK_API_KEY secret)"] --> P["deploy dist/ to GitHub Pages"]
+  A --> I["npm ci"] --> B["vite build<br/>(no secrets)"] --> P["deploy dist/ to GitHub Pages"]
   P --> L["Live in about 2 minutes<br/>yukilambo.github.io/AFA"]
 ```
 
 - Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). It runs on every push to `main`, or manually from the Actions tab.
-- **AI key (optional):** add a repository secret named `VITE_DEEPSEEK_API_KEY` under *Settings → Secrets and variables → Actions*. Without it, the chatbot uses its built-in engine.
+- **AI chat server (optional):** the DeepSeek key is kept out of the website. The chat calls the `aiChat` Firebase Function in [`functions/`](functions/index.js), which holds the key as a Firebase secret, accepts only signed-in users, builds the system prompt itself and limits each user to 40 messages an hour and 200 a day. Until it is deployed, the chatbot uses its built-in engine. One-time setup (needs the Firebase **Blaze** plan; this usage stays within the free allowance):
+  ```bash
+  npm install -g firebase-tools
+  firebase login
+  cd functions && npm install && cd ..
+  firebase functions:secrets:set DEEPSEEK_API_KEY   # paste a NEW DeepSeek key when asked
+  firebase deploy --only functions
+  ```
+  Never put the key in a `VITE_` variable or a GitHub Actions secret used by the build: anything the build reads ends up in the public JavaScript.
 - **GitHub Pages:** *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 
 ---
@@ -344,6 +352,8 @@ flowchart LR
 ├── public/                        Favicon and app icons (the A.F.A. "A")
 ├── vite.config.js                 Vite config (base path /AFA/)
 ├── firestore.rules                Recommended per-user security rules
+├── firebase.json, .firebaserc     Firebase CLI config (functions deploy)
+├── functions/                     aiChat server: DeepSeek proxy with the secret key and per-user limits
 ├── THIRD_PARTY_NOTICES.md         Licences for adapted shader code
 ├── docs/screenshots/              README images
 └── src/
@@ -376,7 +386,6 @@ flowchart LR
 git clone https://github.com/YukiLambo/AFA.git
 cd AFA
 npm install
-cp .env.example .env          # optional: add VITE_DEEPSEEK_API_KEY for the AI chat
 npm run dev                   # http://localhost:5173/AFA/
 npm run build                 # production build in dist/
 ```
@@ -386,7 +395,7 @@ npm run build                 # production build in dist/
 ## 10. Security, privacy and compliance
 
 - **Access control:** Firestore rules restrict each user to their own documents (verified: unauthenticated reads return `PERMISSION_DENIED`).
-- **Secrets:** `.env` files are git-ignored and the AI key is supplied as a GitHub Actions secret. Because GitHub Pages serves static files, any key used by the browser is visible in the published JavaScript, so it should have a low spending limit. A server-side proxy is the long-term fix (section 11).
+- **Secrets:** the DeepSeek key exists only as a Firebase secret used by the `aiChat` function; the published JavaScript contains no AI key. The function checks the user's Firebase sign-in and applies per-user limits.
 - **Data minimisation (PDPO):** only the data needed for the features is stored, and the AI receives aggregated figures only.
 - **Regulatory posture (SFC):** A.F.A. is an educational tool. It provides general guidance and explicitly does not give regulated investment advice or recommend specific securities.
 
@@ -396,7 +405,6 @@ npm run build                 # production build in dist/
 
 | Limitation | Planned improvement |
 |---|---|
-| The AI key is exposed in the static bundle | Move AI calls to a serverless function (e.g. Firebase Cloud Functions) so the key stays server-side |
 | Market data uses public endpoints without a service-level agreement | Use a licensed market-data API for production |
 | USD/HKD uses a fixed 7.82 rate | Fetch the live rate (HKD is pegged within 7.75–7.85, so the error is small) |
 | `App.jsx` is about 3,500 lines | Split into feature modules and custom hooks, and add unit tests for the finance engine |
