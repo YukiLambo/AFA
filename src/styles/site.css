@@ -1,0 +1,15 @@
+/* The website's stylesheet: Master CSS utilities + every Master UI component (Moonstone / Obsidian theme). */
+@import '@master/css';
+@import './../site/ui/index.css';
+
+/* A.F.A. brand: deep teal, kept for one moment per view (the main call to action). */
+@theme {
+  --color-brand: light-dark(oklch(52% .09 190), oklch(70% .11 188));
+  --color-brand-ink: light-dark(oklch(99% .004 190), oklch(20% .03 200));
+  --color-brand-text: light-dark(oklch(48% .085 192), oklch(78% .1 186));
+}
+
+:root { color-scheme: light dark; }
+html { scroll-behavior: smooth; }
+body { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

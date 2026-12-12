@@ -148,32 +148,32 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
 
   const total = assets.reduce((s, a) => s + assetValue(a, cryptoPrices, money, quotes), 0);
   const yearlyIncome = assets.reduce((s, a) => s + assetIncome(a, money), 0);
-  const label = 'block text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1';
+  const label = 'block text-[10px] font-mono text-zinc-400 uppercase tracking-widest mb-1';
   const input = 'w-full px-3 py-2.5 glass-input rounded-xl text-sm text-white';
 
   return (
-    <div className="bg-[#161b22] rounded-2xl border border-slate-800/80 shadow-md overflow-hidden">
-      <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800">
+    <div className="bg-[#1f2021] rounded-2xl border border-zinc-800/80 shadow-md overflow-hidden">
+      <div className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800">
         <div>
-          <h3 className="font-bold text-white flex items-center gap-2"><Landmark className="w-4 h-4 text-[#00f2fe]" /> Other Assets</h3>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <h3 className="font-bold text-white flex items-center gap-2"><Landmark className="w-4 h-4 text-[#31b4ab]" /> Other Assets</h3>
+          <p className="text-[11px] text-zinc-400 mt-0.5">
             Bonds, crypto, warrants &amp; CBBCs, deposits, gold, property, insurance and MPF · {hkd(total)} in total{yearlyIncome > 0 ? ` · ${hkd(yearlyIncome)}/yr coupons & interest` : ''}
             {cryptoStatus === 'down' && <span className="text-amber-400"> · crypto prices unavailable, showing last saved</span>}
           </p>
         </div>
-        <button onClick={() => { setForm(blank('bond', money.currency)); setError(''); }} className="self-start sm:self-auto bg-[#00f2fe] text-[#0d1117] hover:bg-cyan-400 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+        <button onClick={() => { setForm(blank('bond', money.currency)); setError(''); }} className="btn btn-brand self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
           <Plus className="w-4 h-4" /> Add Other Asset
         </button>
       </div>
 
       {assets.length === 0 ? (
-        <div className="px-5 py-8 text-center text-xs text-slate-500">
+        <div className="px-5 py-8 text-center text-xs text-zinc-500">
           Add bonds, Bitcoin, fixed deposits, gold or property to see your complete net worth and allocation.
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm text-slate-300 min-w-[640px]">
-            <thead className="text-[10px] font-mono uppercase text-slate-500 border-b border-slate-800 bg-[#0d1117]">
+          <table className="w-full text-sm text-zinc-300 min-w-[640px]">
+            <thead className="text-[11px] text-zinc-500 border-b border-zinc-800 bg-[#141516]">
               <tr>
                 <th className="text-left py-3 px-5">Asset</th>
                 <th className="text-left py-3 px-5">Details</th>
@@ -182,7 +182,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                 <th className="py-3 px-5"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-zinc-800/60">
               {assets.map(a => {
                 const t = assetType(a.type);
                 const Icon = t.icon;
@@ -194,23 +194,23 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                 const live = cryptoPrices[a.coin];
                 const days = a.maturity ? Math.ceil((new Date(a.maturity) - new Date()) / 86400000) : null;
                 return (
-                  <tr key={a.id} className="hover:bg-slate-800/20">
+                  <tr key={a.id} className="hover:bg-zinc-800/20">
                     <td className="py-3 px-5">
                       <div className="flex items-center gap-3">
                         <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${t.color}22`, color: t.color }}><Icon className="w-4 h-4" /></span>
                         <div className="min-w-0">
                           <div className="font-bold text-white truncate">{a.name}</div>
-                          <div className="text-[10px] font-mono text-slate-500 uppercase">{t.label}</div>
+                          <div className="text-[11px] text-zinc-500">{t.label}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-5 text-xs text-slate-400">
+                    <td className="py-3 px-5 text-xs text-zinc-400">
                       {a.type === 'crypto' && <>{Number(a.quantity).toLocaleString('en-US', { maximumFractionDigits: 8 })} {coin?.symbol} · {live ? <>{money.fmt(coinPrice(a.coin))} <span className={live.change24h >= 0 ? 'text-emerald-400' : 'text-rose-400'}>{live.change24h >= 0 ? '+' : ''}{Number(live.change24h || 0).toFixed(1)}% 24h</span></> : 'last saved price'}</>}
                       {(a.type === 'bond' || a.type === 'cash') && <>{a.rate ? `${a.rate}% p.a.` : ''}{a.maturity ? `${a.rate ? ' · ' : ''}matures ${a.maturity}${days !== null && days >= 0 && days <= 90 ? ` (${days} days)` : days !== null && days < 0 ? ' (matured)' : ''}` : ''}</>}
                       {wm && (
                         <div className="space-y-0.5">
                           <div>{wm.kind.label}{a.code ? ` · ${a.code}` : ''} · {Number(a.quantity).toLocaleString()} units @ HK${wm.W.toFixed(3)}{wm.liveW ? '' : ' (manual)'}</div>
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-[10px] text-zinc-500">
                             {a.underlying ? `${a.underlying}${wm.S ? ` HK$${wm.S.toFixed(2)}` : ''}` : 'underlying not set'}
                             {wm.K ? ` · strike ${wm.K}` : ''}{wm.call ? ` · call ${wm.call}` : ''}
                             {wm.gearing ? ` · gearing ${wm.gearing.toFixed(1)}×` : ''}
@@ -223,17 +223,17 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                           )}
                         </div>
                       )}
-                      {a.currency && a.currency !== money.currency && a.type !== 'crypto' && a.type !== 'warrant' && <span className="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">{a.currency}</span>}
-                      {a.note && <div className="text-[10px] text-slate-500 truncate max-w-[220px]">{a.note}</div>}
+                      {a.currency && a.currency !== money.currency && a.type !== 'crypto' && a.type !== 'warrant' && <span className="ml-1 text-[10px] font-mono px-1.5 py-0.5 rounded-sm bg-zinc-800 border border-zinc-700">{a.currency}</span>}
+                      {a.note && <div className="text-[10px] text-zinc-500 truncate max-w-[220px]">{a.note}</div>}
                     </td>
                     <td className="py-3 px-5 text-right font-mono font-bold text-white">{hkd(value)}</td>
-                    <td className={`py-3 px-5 text-right font-mono ${gain === null ? 'text-slate-600' : gain >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                    <td className={`py-3 px-5 text-right font-mono ${gain === null ? 'text-zinc-600' : gain >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                       {gain === null ? '—' : `${gain >= 0 ? '+' : '−'}${hkd(Math.abs(gain))}`}
                       {gain !== null && cost > 0 && <span className="block text-[10px]">{gain >= 0 ? '+' : ''}{((gain / cost) * 100).toFixed(1)}%</span>}
                     </td>
                     <td className="py-3 px-5 text-right whitespace-nowrap">
-                      <button onClick={() => { setForm({ ...blank(a.type, money.currency), ...a, quantity: a.quantity ?? '', value: a.value ?? '', cost: a.cost || '', rate: a.rate || '', faceValue: a.faceValue || '', strike: a.strike || '', callLevel: a.callLevel || '', ratio: a.ratio || '', unitPrice: a.unitPrice || '' }); setError(''); }} aria-label={`Edit ${a.name}`} className="text-slate-500 hover:text-white p-1 cursor-pointer"><Edit2 className="w-4 h-4" /></button>
-                      <button onClick={() => onDelete(a.id)} aria-label={`Delete ${a.name}`} className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                      <button onClick={() => { setForm({ ...blank(a.type, money.currency), ...a, quantity: a.quantity ?? '', value: a.value ?? '', cost: a.cost || '', rate: a.rate || '', faceValue: a.faceValue || '', strike: a.strike || '', callLevel: a.callLevel || '', ratio: a.ratio || '', unitPrice: a.unitPrice || '' }); setError(''); }} aria-label={`Edit ${a.name}`} className="text-zinc-500 hover:text-white p-1 cursor-pointer"><Edit2 className="w-4 h-4" /></button>
+                      <button onClick={() => onDelete(a.id)} aria-label={`Delete ${a.name}`} className="text-zinc-500 hover:text-rose-400 p-1 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                     </td>
                   </tr>
                 );
@@ -244,11 +244,11 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
       )}
 
       {form && (
-        <div className="fixed inset-0 z-50 bg-[#0d1117]/80 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in" onClick={() => setForm(null)}>
-          <form onSubmit={save} onClick={e => e.stopPropagation()} className="glass-panel rounded-3xl p-6 max-w-lg w-full border border-slate-700/50 space-y-4 max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#141516]/80 backdrop-blur-md flex items-center justify-center p-4 anim-slide-in" onClick={() => setForm(null)}>
+          <form onSubmit={save} onClick={e => e.stopPropagation()} className="glass-panel rounded-3xl p-6 max-w-lg w-full border border-zinc-700/50 space-y-4 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold tracking-wider uppercase text-white">{form.id ? 'Edit Asset' : 'Add Other Asset'}</h3>
-              <button type="button" onClick={() => setForm(null)} aria-label="Close" className="text-slate-400 hover:text-white cursor-pointer"><X className="w-5 h-5" /></button>
+              <h3 className="text-base font-bold text-white">{form.id ? 'Edit Asset' : 'Add Other Asset'}</h3>
+              <button type="button" onClick={() => setForm(null)} aria-label="Close" className="text-zinc-400 hover:text-white cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
@@ -256,13 +256,13 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                 const Icon = t.icon;
                 const on = form.type === t.id;
                 return (
-                  <button type="button" key={t.id} onClick={() => set({ type: t.id })} className={`p-2.5 rounded-xl border text-[11px] font-semibold flex flex-col items-center gap-1 cursor-pointer transition-colors ${on ? 'border-[#00f2fe]/60 bg-[#00f2fe]/10 text-white' : 'border-slate-700/60 bg-white/[0.03] text-slate-400 hover:text-white'}`}>
+                  <button type="button" key={t.id} onClick={() => set({ type: t.id })} className={`p-2.5 rounded-xl border text-[11px] font-semibold flex flex-col items-center gap-1 cursor-pointer transition-colors ${on ? 'border-[#31b4ab]/60 bg-[#31b4ab]/10 text-white' : 'border-zinc-700/60 bg-white/3 text-zinc-400 hover:text-white'}`}>
                     <Icon className="w-4 h-4" style={{ color: t.color }} />{t.label}
                   </button>
                 );
               })}
             </div>
-            <p className="text-[11px] text-slate-500 -mt-1">{assetType(form.type).hint}</p>
+            <p className="text-[11px] text-zinc-500 -mt-1">{assetType(form.type).hint}</p>
 
             {form.type === 'warrant' ? (
               <div className="space-y-3">
@@ -273,7 +273,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                   </div>
                   <div>
                     <label className={label}>Type</label>
-                    <select value={form.kind} onChange={e => set({ kind: e.target.value })} className={`${input} [&>option]:bg-[#161b22]`}>
+                    <select value={form.kind} onChange={e => set({ kind: e.target.value })} className={`${input} [&>option]:bg-[#1f2021]`}>
                       {WARRANT_KINDS.map(k => <option key={k.id} value={k.id}>{k.label}</option>)}
                     </select>
                   </div>
@@ -315,7 +315,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                     <input type="number" step="any" min="0" value={form.unitPrice} onChange={e => set({ unitPrice: e.target.value })} placeholder={quotes[hkCode(form.code)]?.price ? `live ${quotes[hkCode(form.code)].price}` : '0.250'} className={input} />
                   </div>
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-zinc-400">
                   {quotes[hkCode(form.code)]?.price
                     ? <>Live price HK${quotes[hkCode(form.code)].price} → worth <span className="text-white font-bold">{hkd(money.toHome((Number(form.quantity) || 0) * quotes[hkCode(form.code)].price, 'HKD'))}</span></>
                     : 'The live price is looked up from the code after saving; until then the price you enter is used.'}
@@ -326,7 +326,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className={label}>Coin</label>
-                  <select value={form.coin} onChange={e => set({ coin: e.target.value })} className={`${input} [&>option]:bg-[#161b22]`}>
+                  <select value={form.coin} onChange={e => set({ coin: e.target.value })} className={`${input} [&>option]:bg-[#1f2021]`}>
                     {COINS.map(c => <option key={c.id} value={c.id}>{c.name} ({c.symbol})</option>)}
                   </select>
                 </div>
@@ -334,7 +334,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                   <label className={label}>Quantity</label>
                   <input type="number" step="any" min="0" value={form.quantity} onChange={e => set({ quantity: e.target.value })} placeholder="0.05" className={input} />
                 </div>
-                <div className="col-span-2 text-[11px] text-slate-400">
+                <div className="col-span-2 text-[11px] text-zinc-400">
                   {coinPrice(form.coin)
                     ? <>Live price {money.fmt(coinPrice(form.coin))} → worth <span className="text-white font-bold">{hkd((Number(form.quantity) || 0) * coinPrice(form.coin))}</span></>
                     : cryptoStatus === 'loading' ? <span className="inline-flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> Fetching live price…</span> : 'Live price unavailable right now; the value updates once prices load.'}
@@ -353,7 +353,7 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
                   </div>
                   <div>
                     <label className={label}>Currency</label>
-                    <select value={form.currency} onChange={e => set({ currency: e.target.value })} className={`${input} [&>option]:bg-[#161b22]`}>
+                    <select value={form.currency} onChange={e => set({ currency: e.target.value })} className={`${input} [&>option]:bg-[#1f2021]`}>
                       {CURRENCIES.map(c => <option key={c.code} value={c.code}>{c.code}</option>)}
                     </select>
                   </div>
@@ -393,8 +393,8 @@ export default function OtherAssets({ assets, cryptoPrices, cryptoStatus, quotes
 
             {error && <div className="text-xs text-amber-400">{error}</div>}
             <div className="flex justify-end gap-2 pt-1">
-              <button type="button" onClick={() => setForm(null)} className="px-4 py-2 text-xs text-slate-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
-              <button type="submit" disabled={saving} className="px-5 py-2 text-xs font-black uppercase bg-[#00f2fe] text-[#0d1117] rounded-xl cursor-pointer disabled:opacity-60">{saving ? 'Saving…' : form.id ? 'Save changes' : 'Add asset'}</button>
+              <button type="button" onClick={() => setForm(null)} className="px-4 py-2 text-xs text-zinc-400 bg-white/5 rounded-xl cursor-pointer hover:bg-white/10">Cancel</button>
+              <button type="submit" disabled={saving} className="btn btn-brand px-5 py-2 text-xs font-semibold rounded-xl cursor-pointer disabled:opacity-60">{saving ? 'Saving…' : form.id ? 'Save changes' : 'Add asset'}</button>
             </div>
           </form>
         </div>

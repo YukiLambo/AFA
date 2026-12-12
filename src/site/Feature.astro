@@ -1,0 +1,24 @@
+---
+// One app feature: its key figure, name, description and, folded, the steps to use it in the app.
+import ChevronDownIcon from '@master/icons-astro/native/16/soft/chevron-down';
+interface Props { f: any }
+const { f } = Astro.props;
+const oneLine = (t) => String(t || '').replace(/\s*\n\s*/g, ' ');
+---
+<li class="flex flex-col gap-xs pt-lg bt(1) bt-solid b-line-hair">
+  <div class="flex items-baseline gap-xs flex-wrap">
+    <span class="heading heading-lg">{f.stat}</span>
+    <span class="text-xs fg-text-muted">{oneLine(f.label)}</span>
+  </div>
+  <h3 class="heading heading-sm mt-xs">{f.title}</h3>
+  <p class="m(0) leading-md">{f.text}</p>
+  {f.how && (
+    <details class="accordion-item mt-xs">
+      <summary class="accordion-trigger text-sm">How it works<ChevronDownIcon class="icon accordion-chevron" /></summary>
+      <div class="accordion-content">
+        <p class="m(0) mb-xs text-xs fg-text-muted">In the app: {f.where}</p>
+        <ol class="bullets bullets-numbered">{f.how.map((h) => <li class="bullets-item">{h}</li>)}</ol>
+      </div>
+    </details>
+  )}
+</li>

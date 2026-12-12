@@ -1,3 +1,11 @@
 node_modules/
 dist/
 research/kronos/adjusted.csv
+.firebase/
+firebase-debug.log
+functions/.secret.local
+.astro/
+dist-mock/
+astro.mock.config.mjs
+# built from src/styles/app.tailwind.css by npm run build:app-css
+public/app.css

@@ -6,8 +6,10 @@
 
 [**Live site → yukilambo.github.io/AFA**](https://yukilambo.github.io/AFA/)
 
-![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-7-bc52ee?logo=astro&logoColor=white)
+![Svelte](https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![Master UI](https://img.shields.io/badge/Master%20UI-2.4-18181b)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-ffca28?logo=firebase&logoColor=black)
 ![WebGL](https://img.shields.io/badge/WebGL-shaders-990000?logo=webgl&logoColor=white)
 ![CI](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088ff?logo=githubactions&logoColor=white)
@@ -91,11 +93,11 @@ Existing tools are fragmented and rarely reflect Hong Kong's tax rules, MPF or l
 
 ## 3. Architecture
 
-A.F.A. is a **single-page React application** served as static files from GitHub Pages. It has no custom server: Firebase provides authentication and the database, and the browser calls public market, news and AI APIs directly.
+A.F.A. is an **Astro project** served as static files from GitHub Pages. The website (`/AFA/`, `/overview/`, `/why-afa/`, `/features/`) is static HTML built from [Master UI](https://ui.master.co) blocks with Master CSS, plus two small Svelte islands (live market prices and the product tour). The web app (`/AFA/app/`) is the React application, loaded as one client-only island and styled with Tailwind plus Master UI's precompiled components in its dark Obsidian material. It has no custom server: Firebase provides authentication and the database, and the browser calls public market, news and AI APIs directly.
 
 ```mermaid
 flowchart LR
-  subgraph Browser["User's browser (React 18 + Vite build)"]
+  subgraph Browser["User's browser (Astro build: static site + React app island)"]
     UI["UI: dashboard, ledger, investments,<br/>modeler, debt, MPF & tax, AI chat"]
     ENG["Finance engine<br/>(health index, anomalies,<br/>compounding, amortisation, tax)"]
     FX["Visual effects<br/>(WebGL: liquid metal + liquid glass)"]
@@ -113,7 +115,7 @@ flowchart LR
     RSS["rss2json<br/>Yahoo Finance · SCMP · CNBC · RTHK"]
   end
 
-  AI["DeepSeek Chat API<br/>(optional)"]
+  AI["aiChat Firebase Function → DeepSeek<br/>(optional, key stays server-side)"]
 
   UI <--> AUTH
   UI <-->|"live sync (onSnapshot)<br/>+ auto-save"| DB
@@ -121,7 +123,7 @@ flowchart LR
   UI -->|"every 5 min"| RSS
   UI -->|"profile snapshot + chat"| AI
 
-  GH["GitHub repository"] -->|"push to main"| CI["GitHub Actions<br/>npm ci → vite build"]
+  GH["GitHub repository"] -->|"push to main"| CI["GitHub Actions<br/>npm ci → astro build"]
   CI -->|"upload dist/"| PAGES["GitHub Pages"]
   PAGES -->|"static files"| Browser
 ```
@@ -130,9 +132,10 @@ flowchart LR
 
 | Layer | Choice | Why |
 |---|---|---|
-| UI | React 18, Tailwind CSS, lucide-react icons | Component model; rapid, consistent styling |
+| Website | Astro 7, Master CSS + Master UI 2.4, Svelte 5 islands, Master Icons | Static HTML with almost no JavaScript; Lighthouse 100 for performance, accessibility, best practices and SEO |
+| App UI | React 19, Tailwind CSS 4, Master UI components (Obsidian theme), lucide-react icons | Component model; every finance tool kept as it was |
 | Charts | Recharts | Declarative charts that fit React |
-| Build | Vite 5 | Fast builds; env-variable injection at build time |
+| Build | Astro 7 (Vite under the hood), Tailwind CLI for the app stylesheet | Static output, image optimisation (WebP), per-page CSS |
 | Auth and data | Firebase Authentication + Cloud Firestore | Managed, real-time sync, security rules, no server to run |
 | Market data | Tencent Securities public quote endpoints | Browser-accessible (CORS-enabled), covers HK and US, no key |
 | News | rss2json over four finance RSS feeds | Browser-accessible JSON from reputable sources |
@@ -242,8 +245,8 @@ All calculations run in the browser on the user's own data, recomputed with Reac
 ```mermaid
 flowchart TD
   Q["User message"] --> SNAP["buildFinancialSnapshot()<br/>goal, progress, budget, this month's spending by category,<br/>health score, outliers, holdings, debt, MPF and tax<br/>(aggregated figures only)"]
-  SNAP --> KEY{"DeepSeek key<br/>configured?"}
-  KEY -- yes --> LLM["DeepSeek Chat<br/>system prompt (tone, HK rules, compliance)<br/>+ snapshot JSON + last 12 messages"]
+  SNAP --> KEY{"aiChat Firebase Function<br/>deployed?"}
+  KEY -- yes --> LLM["aiChat function → DeepSeek Chat<br/>checks sign-in and limits, adds the system prompt<br/>+ snapshot JSON + last 12 messages"]
   KEY -- "no, or API error" --> LOCAL["Built-in engine<br/>intent routing → answer from the same snapshot"]
   LLM --> R["Reply (plain text, 2–5 sentences,<br/>ends with a follow-up or next step)"]
   LOCAL --> R
@@ -251,6 +254,7 @@ flowchart TD
 ```
 
 - **Personalised by design:** every message is answered from a fresh snapshot of the user's live data, so the assistant never asks for information the app already has.
+- **Financial knowledge base:** `src/lib/knowledge/` holds about 70 entries on stock analysis methods, what A.F.A.'s research found (numbers read from the study constants), personal-finance concepts and app features. Each message looks up the matching entries and adds them to the system prompt; without an API key, general questions such as "What is RSI?" are answered from it directly. Readable version: [`docs/knowledge-base.md`](docs/knowledge-base.md) (`npm run knowledge:doc`, checks with `npm run knowledge:test`).
 - **Conversation memory:** the last 12 messages are sent to the model, and the whole chat is restored at next login.
 - **Built-in engine:** without an API key, or if the API fails, a rule-based engine recognises intents (overview, goal, affordability, spending, tax, debt, investing, rent, greetings). It handles short follow-ups like "tell me more" by continuing the previous topic with new detail, for example the time saved on the goal by cutting a spending category.
 - **Guardrails:** the system prompt requires the user's real figures (*"never invent figures"*), forbids buy or sell recommendations for specific securities, states Hong Kong MPF and tax facts, and keeps an education-only stance.
@@ -326,12 +330,20 @@ The test harness is not yet committed as an automated suite; adding it to CI is 
 flowchart LR
   E["Edit or upload a file on github.com"] --> M["Commit to main"]
   M --> A["GitHub Actions: Build and deploy"]
-  A --> I["npm ci"] --> B["vite build<br/>(injects VITE_DEEPSEEK_API_KEY secret)"] --> P["deploy dist/ to GitHub Pages"]
+  A --> I["npm ci"] --> B["astro build<br/>(no secrets)"] --> P["deploy dist/ to GitHub Pages"]
   P --> L["Live in about 2 minutes<br/>yukilambo.github.io/AFA"]
 ```
 
 - Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). It runs on every push to `main`, or manually from the Actions tab.
-- **AI key (optional):** add a repository secret named `VITE_DEEPSEEK_API_KEY` under *Settings → Secrets and variables → Actions*. Without it, the chatbot uses its built-in engine.
+- **AI chat server (optional):** the DeepSeek key is kept out of the website. The chat calls the `aiChat` Firebase Function in [`functions/`](functions/index.js), which holds the key as a Firebase secret, accepts only signed-in users, builds the system prompt itself and limits each user to 40 messages an hour and 200 a day. Until it is deployed, the chatbot uses its built-in engine. One-time setup (needs the Firebase **Blaze** plan; this usage stays within the free allowance):
+  ```bash
+  npm install -g firebase-tools
+  firebase login
+  cd functions && npm install && cd ..
+  firebase functions:secrets:set DEEPSEEK_API_KEY   # paste a NEW DeepSeek key when asked
+  firebase deploy --only functions
+  ```
+  Never put the key in a `VITE_` variable or a GitHub Actions secret used by the build: anything the build reads ends up in the public JavaScript.
 - **GitHub Pages:** *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 
 ---
@@ -339,33 +351,26 @@ flowchart LR
 ## 8. Project structure
 
 ```
-├── .github/workflows/deploy.yml   CI/CD: build and deploy to GitHub Pages
-├── index.html                     HTML entry (title, favicon links)
-├── public/                        Favicon and app icons (the A.F.A. "A")
-├── vite.config.js                 Vite config (base path /AFA/)
+├── .github/workflows/deploy.yml   CI/CD: build and deploy to GitHub Pages (Node 24)
+├── astro.config.mjs               Astro config: base /AFA/, React + Svelte + Master CSS integrations
+├── master-ui.json                 Master UI components the project added or owns
+├── public/                        Favicon, app icons, data/fundamentals.json (app.css is generated)
 ├── firestore.rules                Recommended per-user security rules
-├── THIRD_PARTY_NOTICES.md         Licences for adapted shader code
-├── docs/screenshots/              README images
+├── functions/                     aiChat server: DeepSeek proxy with the secret key and per-user limits
 └── src/
-    ├── main.jsx                   React entry, wraps the app in <FxProvider>
+    ├── pages/                     index, overview, why-afa, features (.astro) and app/index.astro
+    ├── layouts/Site.astro         Website <head>, header and footer
+    ├── site/                      Website blocks (Header, Footer, Closing, Feature...), Svelte islands,
+    │   └── ui/                    copy and screenshot list; ui/ = Master UI stylesheets and Svelte Tabs
+    ├── styles/site.css            Website styles: Master CSS + Master UI, A.F.A. brand colour
+    ├── styles/app.tailwind.css    App styles: Tailwind + Master UI (precompiled) -> public/app.css
+    ├── assets/app/                Real screenshots of the app (sample account), shown on the website
+    ├── AppRoot.jsx                App island entry (FxProvider, /app/?ios preview)
     ├── App.jsx                    Application: UI, finance engine, data sync, live feeds, AI chat
-    ├── components/
-    │   ├── TransactionComposer.jsx  Quick recorder: categories, keypad, repeat options
-    │   ├── PaperTrading.jsx         Simulated trading account
-    │   ├── StockAnalysis.jsx        Indicators, chart, projection and valuation calculator
-    │   └── OtherAssets.jsx          Bonds, crypto, deposits, property... with live crypto prices
-    ├── lib/
-    │   ├── indicators.js            Technical indicators, risk statistics, Holt forecast, valuation models
-    │   └── insights.js              Scores and ranked recommendations (pure functions)
-    ├── firebase.js                Firebase initialisation (Auth + Firestore)
-    └── effects/
-        ├── FxContext.jsx          Effects on/off state, WebGL and reduced-motion detection
-        ├── LiquidBackdrop.jsx     Animated liquid-metal background
-        ├── LiquidLogo.jsx         Liquid-metal "A" logo
-        ├── LiquidGlass.jsx        Glass refraction for the sidebar and login card
-        ├── LiquidGlassLayer.jsx   Glass for every dashboard block in one WebGL pass
-        ├── shaders.js             GLSL shaders (adapted, with attribution)
-        └── gl.js                  WebGL helpers and colour presets
+    ├── components/                Recorder, paper trading, stock analysis, other assets, phone navigation...
+    ├── lib/                       Indicators, insights, currency, knowledge base, valuation inputs
+    ├── ios/                       Apple-style phone app preview (/app/?ios)
+    └── effects/                   Optional liquid-metal background and glass (off by default)
 ```
 
 ---
@@ -376,9 +381,9 @@ flowchart LR
 git clone https://github.com/YukiLambo/AFA.git
 cd AFA
 npm install
-cp .env.example .env          # optional: add VITE_DEEPSEEK_API_KEY for the AI chat
-npm run dev                   # http://localhost:5173/AFA/
+npm run dev                   # http://localhost:4321/AFA/ (Node 24 or later)
 npm run build                 # production build in dist/
+npm run check:ui              # check the website's Master UI markup against its contracts
 ```
 
 ---
@@ -386,7 +391,7 @@ npm run build                 # production build in dist/
 ## 10. Security, privacy and compliance
 
 - **Access control:** Firestore rules restrict each user to their own documents (verified: unauthenticated reads return `PERMISSION_DENIED`).
-- **Secrets:** `.env` files are git-ignored and the AI key is supplied as a GitHub Actions secret. Because GitHub Pages serves static files, any key used by the browser is visible in the published JavaScript, so it should have a low spending limit. A server-side proxy is the long-term fix (section 11).
+- **Secrets:** the DeepSeek key exists only as a Firebase secret used by the `aiChat` function; the published JavaScript contains no AI key. The function checks the user's Firebase sign-in and applies per-user limits.
 - **Data minimisation (PDPO):** only the data needed for the features is stored, and the AI receives aggregated figures only.
 - **Regulatory posture (SFC):** A.F.A. is an educational tool. It provides general guidance and explicitly does not give regulated investment advice or recommend specific securities.
 
@@ -396,7 +401,6 @@ npm run build                 # production build in dist/
 
 | Limitation | Planned improvement |
 |---|---|
-| The AI key is exposed in the static bundle | Move AI calls to a serverless function (e.g. Firebase Cloud Functions) so the key stays server-side |
 | Market data uses public endpoints without a service-level agreement | Use a licensed market-data API for production |
 | USD/HKD uses a fixed 7.82 rate | Fetch the live rate (HKD is pegged within 7.75–7.85, so the error is small) |
 | `App.jsx` is about 3,500 lines | Split into feature modules and custom hooks, and add unit tests for the finance engine |
