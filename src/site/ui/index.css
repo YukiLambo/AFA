@@ -1,0 +1,27 @@
+/*
+ * Master UI, one import per stylesheet. Import this file after `@import '@master/css'`.
+ * Delete a line to leave a component out. `master-ui own <name>` points a line at your own copy.
+ * This file stands in place of `@import '@master/ui'` and is the one source of the library: no other
+ * stylesheet and no module imports one of these stylesheets again.
+ */
+@import '@master/ui/theme.css';
+@import '@master/ui/components/surface.css';
+@import '@master/ui/components/card.css';
+@import '@master/ui/components/window.css';
+@import '@master/ui/components/divider.css';
+@import '@master/ui/components/icon.css';
+@import '@master/ui/components/button.css';
+@import '@master/ui/components/link.css';
+@import '@master/ui/components/skip.css';
+@import '@master/ui/components/chip.css';
+@import '@master/ui/components/tabs.css';
+@import '@master/ui/components/navbar.css';
+@import '@master/ui/components/nav.css';
+@import '@master/ui/components/dialog.css';
+@import '@master/ui/components/accordion.css';
+@import '@master/ui/components/table.css';
+@import '@master/ui/components/stat.css';
+@import '@master/ui/components/figure.css';
+@import '@master/ui/components/badge.css';
+@import '@master/ui/components/heading.css';
+@import '@master/ui/components/bullets.css';

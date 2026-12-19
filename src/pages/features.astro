@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import PageHero from '../site/PageHero.astro';
+import Feature from '../site/Feature.astro';
+import Closing from '../site/Closing.astro';
+import { GROUPS } from '../site/content.js';
+import { SHOT, GROUP_SHOTS } from '../site/shots.js';
+import { url } from '../site/config.js';
+---
+<Site title="Features" current="/features/" description="Every A.F.A. feature: budgeting, financial health, investments, stock analysis, paper trading, planners and A.F.A. AI.">
+  <PageHero eyebrow="Features" title="Everything in one app." lead="Everyday budgeting, long-term planning and investment research, in a single assistant.">
+    <nav class="flex flex-wrap justify-center gap-xs" aria-label="Feature groups">
+      {GROUPS.map((g) => <a class="chip" href={'#' + g.kicker.toLowerCase()}>{g.kicker}<span class="chip-count">{g.items.length}</span></a>)}
+    </nav>
+  </PageHero>
+
+  {GROUPS.map((g, gi) => {
+    const shots = GROUP_SHOTS[g.kicker] || [];
+    return (
+      <section class={'container-inline px-lg py-4xl scroll-mt(64)' + (gi % 2 ? '' : ' bg-surface-tray')} id={g.kicker.toLowerCase()} aria-labelledby={'g-' + gi}>
+        <div class="flex flex-col gap-2xl max-w(1040) mx-auto">
+          <header class="flex flex-col gap-sm max-w(600)">
+            <p class="eyebrow">{g.kicker}</p>
+            <h2 class="heading heading-2xl" id={'g-' + gi}>{g.title}{g.titleEm}</h2>
+            <p class="lead">{g.text}</p>
+          </header>
+          <div class={'grid gap-md items-start' + (shots.length > 1 ? ' grid-cols(2)@container(--3xl)' : '')}>
+            {shots.map(([k, alt]) => (
+              <figure class="figure figure-framed m(0)">
+                <Image class="figure-media" src={SHOT[k]} widths={[600, 1200]} sizes={shots.length > 1 ? '(min-width: 1040px) 520px, 100vw' : '(min-width: 1040px) 1040px, 100vw'} format="webp" alt={alt + ' in A.F.A.'} style={`--figure-ratio: ${SHOT[k].width} / ${SHOT[k].height}`} />
+              </figure>
+            ))}
+          </div>
+          <ul class="grid gap-xl row-gap-2xl m(0) p(0) grid-cols(2)@container(--2xl) grid-cols(3)@container(--5xl)">
+            {g.items.map((f) => <Feature f={f} />)}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+
+  <Closing title="See every feature with your own numbers." />
+</Site>

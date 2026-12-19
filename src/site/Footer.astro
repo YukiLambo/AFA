@@ -1,0 +1,41 @@
+---
+// Master UI "Footer" block.
+import Mark from './Mark.astro';
+import { url, LOGIN, WEB_APP } from './config.js';
+const year = new Date().getFullYear();
+---
+<footer class="container-inline px-lg pt-3xl pb-xl bt(1) bt-solid b-line-hair fg-text-muted">
+  <div class="flex flex-col gap-2xl max-w(1040) mx-auto">
+    <div class="grid gap-2xl grid-cols(3)@container(--4xl)">
+      <div class="flex flex-col items-start gap-sm">
+        <a class="navbar-brand" href={url('/')} translate="no"><Mark />A.F.A.</a>
+        <p class="m(0) max-w(280) leading-md">Your personal financial assistant: spending, savings, investments and planning in one place.</p>
+      </div>
+      <div class="grid gap-xl row-gap-2xl grid-cols(2) grid-cols(3)@container(--2xl) grid-col-span(2)@container(--4xl)">
+        <nav class="flex flex-col gap-xs" aria-labelledby="footer-site">
+          <h2 class="heading heading-xs" id="footer-site">Website</h2>
+          <a class="link link-quiet self-start" href={url('/')}>Home</a>
+          <a class="link link-quiet self-start" href={url('/overview/')}>Overview</a>
+          <a class="link link-quiet self-start" href={url('/why-afa/')}>Why A.F.A.</a>
+          <a class="link link-quiet self-start" href={url('/features/')}>Features</a>
+        </nav>
+        <nav class="flex flex-col gap-xs" aria-labelledby="footer-app">
+          <h2 class="heading heading-xs" id="footer-app">App</h2>
+          <a class="link link-quiet self-start" href={WEB_APP}>Open the web app</a>
+          <a class="link link-quiet self-start" href={LOGIN}>Log in</a>
+          <a class="link link-quiet self-start" href={url('/features/#assistant')}>A.F.A. AI</a>
+        </nav>
+        <nav class="flex flex-col gap-xs" aria-labelledby="footer-tools">
+          <h2 class="heading heading-xs" id="footer-tools">Tools</h2>
+          <a class="link link-quiet self-start" href={url('/features/#everyday')}>Everyday money</a>
+          <a class="link link-quiet self-start" href={url('/features/#investing')}>Investing</a>
+          <a class="link link-quiet self-start" href={url('/features/#planning')}>Planning</a>
+        </nav>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-sm pt-lg bt(1) bt-solid b-line-hair text-xs">
+      <p class="m(0)">© {year} A.F.A. Automated Financial Assistant.</p>
+      <p class="m(0)">Educational information, not licensed financial advice. Screens show a sample account.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,20 @@
+---
+// Master UI "Call to action" block (inverse sheet).
+import { APP_STORE_URL, WEB_APP } from './config.js';
+import PhoneIcon from '@master/icons-astro/native/20/soft/phone';
+interface Props { title: string; text?: string }
+const { title, text = 'Free to start. Your records stay in your own account.' } = Astro.props;
+const id = 'cta-' + title.toLowerCase().replace(/[^a-z]+/g, '-').slice(0, 24);
+---
+<section class="container-inline px-lg py-4xl" aria-labelledby={id}>
+  <div class="sheet sheet-inverse flex flex-col items-center gap-lg max-w(1040) mx-auto px-lg py-3xl text-center">
+    <h2 class="heading heading-2xl fg-text-inverse max-w(560)" id={id}>{title}</h2>
+    <p class="lead max-w(480) fg-text-inverse">{text}</p>
+    <div class="flex flex-wrap justify-center gap-sm">
+      <a class="btn btn-lg" href={WEB_APP}>Use the web app</a>
+      {APP_STORE_URL
+        ? <a class="btn btn-quiet btn-lg fg-text-inverse" href={APP_STORE_URL} target="_blank" rel="noopener"><PhoneIcon class="icon" />Download on the App Store</a>
+        : <button type="button" class="btn btn-quiet btn-lg fg-text-inverse" disabled><PhoneIcon class="icon" />App Store: coming soon</button>}
+    </div>
+  </div>
+</section>

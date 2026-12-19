@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import PageHero from '../site/PageHero.astro';
+import Feature from '../site/Feature.astro';
+import Closing from '../site/Closing.astro';
+import { STEPS, GROUPS } from '../site/content.js';
+import { SHOT, AREAS } from '../site/shots.js';
+import { url } from '../site/config.js';
+---
+<Site title="Overview" current="/overview/" description="How A.F.A. works: record, review and act, with four areas of tools in one assistant.">
+  <PageHero eyebrow="Overview" title="Your whole money life, on one screen." lead="See where every dollar goes, how healthy your finances are and exactly what to do next." shot={SHOT.overview} alt="The A.F.A. dashboard" />
+
+  <section class="container-inline px-lg py-4xl" aria-labelledby="steps-title">
+    <div class="flex flex-col gap-2xl max-w(1040) mx-auto">
+      <header class="flex flex-col gap-sm max-w(560)">
+        <p class="eyebrow">How it works</p>
+        <h2 class="heading heading-2xl" id="steps-title">Record. Review. Act.</h2>
+      </header>
+      <ul class="grid gap-xl row-gap-2xl m(0) p(0) grid-cols(3)@container(--4xl)">
+        {STEPS.map((s) => <Feature f={s} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-inline px-lg py-4xl bg-surface-tray" aria-labelledby="areas-title">
+    <div class="flex flex-col gap-xl max-w(1040) mx-auto">
+      <header class="flex flex-col items-center gap-sm text-center">
+        <p class="eyebrow">Four areas</p>
+        <h2 class="heading heading-2xl max-w(600)" id="areas-title">Everything A.F.A. does, grouped the way you think about money.</h2>
+      </header>
+      <ul class="grid gap-md m(0) p(0) grid-cols(2)@container(--3xl)">
+        {AREAS.map((a, i) => (
+          <li class="flex">
+            <a class="card card-interactive flex flex-col w-full" href={url('/features/#' + a.value)}>
+              <div class="card-header flex flex-col gap-3xs">
+                <p class="eyebrow">{GROUPS[i].items.length} tools · {a.label}</p>
+                <h3 class="card-title">{a.title}</h3>
+                <p class="card-description">{GROUPS[i].items.map((x) => x.title).join(' · ')}</p>
+              </div>
+              <div class="card-body mt-auto">
+                <Image class="block w-full h(200) object-cover object-left-top r(8) b(1) b-solid b-line-hair" src={SHOT[a.shot]} widths={[500, 1000]} sizes="(min-width: 800px) 500px, 100vw" format="webp" alt={a.alt} />
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="m(0) text-xs fg-text-muted text-center">Screens show a sample account. A.F.A. provides educational information, not licensed financial advice.</p>
+    </div>
+  </section>
+
+  <Closing title="Your future self will thank you." />
+</Site>
