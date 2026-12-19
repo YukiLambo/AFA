@@ -1,4 +1,5 @@
 import { volForecast } from './indicators.js';
+import { paVerdict, PA_STATES } from './priceAction.js';
 // Short-term (about 2 weeks) and long-term (about 6 months) outlook, built from what indicators and chart
 // patterns were actually followed by in the real market, not from their textbook meaning.
 //
@@ -409,7 +410,9 @@ export function barrierOdds(nu, sigma, lnUp, lnDown, H, n = 4000) {
   return { target: hit / n, stop: stop / n, neither: 1 - (hit + stop) / n };
 }
 
-export function horizonOutlook({ rows, price, valScore = null, severe = false }) {
+// priceAction (optional): analyzePriceAction(...).last. Book-method states that passed the price-action study's
+// false-discovery control (research/price_action.mjs) count like the other events, at half weight.
+export function horizonOutlook({ rows, price, valScore = null, severe = false, priceAction = null }) {
   if (!rows || rows.length < 80) return null;
   const R = rows.slice();
   if (price && R.length) { const last = R[R.length - 1]; R[R.length - 1] = { ...last, close: price, high: Math.max(last.high, price), low: Math.min(last.low, price) }; }
@@ -446,6 +449,11 @@ export function horizonOutlook({ rows, price, valScore = null, severe = false })
       if (!active) return; const v = verdict(key, h); if (!v || !v.dir) return;
       hitLift += 0.5 * v.hit; exLift += 0.5 * v.ex; events.push({ key, v });
     });
+    const paEvents = [];
+    (priceAction?.states || []).forEach(key => {
+      const v = paVerdict(key, h); if (!v || !v.dir) return;
+      hitLift += 0.5 * v.hit; exLift += 0.5 * v.ex; paEvents.push({ key, v });
+    });
     let valPart = null;
     if (h === 'long' && valScore !== null && valScore !== undefined) { valPart = { hit: 3 * valScore, ex: 1.5 * valScore }; hitLift += valPart.hit; exLift += valPart.ex; }
     hitLift = Math.max(-20, Math.min(20, hitLift));
@@ -468,6 +476,7 @@ export function horizonOutlook({ rows, price, valScore = null, severe = false })
       const taught = PATTERNS[key] ? PATTERNS[key][1] : 0;
       drivers.push({ dir: v.dir, text: `${name}${taught && taught !== v.dir ? ' (the textbook reads it the other way; in the study it worked in reverse)' : ''}: ${evText(v)}.` });
     });
+    paEvents.forEach(({ key, v }) => drivers.push({ dir: v.dir, text: `${PA_STATES[key][0]} (price-action book method): ${evText(v)}.` }));
     if (valPart) drivers.push({ dir: Math.sign(valScore), text: valScore > 0 ? 'Price is below the fair-value range from your valuation inputs. (Value matters most over months; this part comes from published research, not this study.)' : valScore < 0 ? 'Price is above the fair-value range from your valuation inputs, which lowers the long-term outlook.' : 'Price is inside the fair-value range.' });
     if (severe) drivers.push({ dir: -1, text: 'Serious company news in the last two weeks: buy signals are switched off until it clears.' });
 
@@ -507,7 +516,7 @@ export function horizonOutlook({ rows, price, valScore = null, severe = false })
       horizon: H, label: h === 'short' ? 'Short-term · about 2 weeks' : 'Long-term · about 6 months',
       signal, probUp, baseUp, lift: hitLift, expRet, baseMean, sigmaH,
       range: [p * (1 + expRet - sigmaH), p * (1 + expRet + sigmaH)],
-      composite: comp.score, drivers, triggers: { up, down }, events: events.map(e => e.key),
+      composite: comp.score, drivers, triggers: { up, down }, events: events.map(e => e.key), paEvents: paEvents.map(e => e.key),
       entry: p, stop: stopC, target, rr: (target - p) / Math.max(1e-9, p - stopC), probTarget: probT,
       probStop: probS, probNeither: 1 - probT - probS, rawProbTarget: odds.target, rawProbStop: odds.stop,
       evPerShare: probT * (target - p) - probS * (p - stopC)

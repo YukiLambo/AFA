@@ -251,6 +251,7 @@ flowchart TD
 ```
 
 - **Personalised by design:** every message is answered from a fresh snapshot of the user's live data, so the assistant never asks for information the app already has.
+- **Financial knowledge base:** `src/lib/knowledge/` holds about 70 entries on stock analysis methods, what A.F.A.'s research found (numbers read from the study constants), personal-finance concepts and app features. Each message looks up the matching entries and adds them to the system prompt; without an API key, general questions such as "What is RSI?" are answered from it directly. Readable version: [`docs/knowledge-base.md`](docs/knowledge-base.md) (`npm run knowledge:doc`, checks with `npm run knowledge:test`).
 - **Conversation memory:** the last 12 messages are sent to the model, and the whole chat is restored at next login.
 - **Built-in engine:** without an API key, or if the API fails, a rule-based engine recognises intents (overview, goal, affordability, spending, tax, debt, investing, rent, greetings). It handles short follow-ups like "tell me more" by continuing the previous topic with new detail, for example the time saved on the goal by cutting a spending category.
 - **Guardrails:** the system prompt requires the user's real figures (*"never invent figures"*), forbids buy or sell recommendations for specific securities, states Hong Kong MPF and tax facts, and keeps an education-only stance.
