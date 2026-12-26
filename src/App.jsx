@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { 
   LayoutDashboard, Wallet, TrendingUp, Bot, FileText, Plus, Trash2, 
   Send, ShieldCheck, AlertCircle, User, LogOut, Sliders, Target, Compass, CreditCard, PiggyBank,
@@ -15,34 +15,21 @@ import LiquidBackdrop from './effects/LiquidBackdrop';
 import LiquidGlass from './effects/LiquidGlass';
 import LiquidLogo from './effects/LiquidLogo';
 import LiquidGlassLayer from './effects/LiquidGlassLayer';
-import PaperTrading from './components/PaperTrading';
-import StockAnalysis from './components/StockAnalysis';
+// The simulator and Stock Analysis (with the whole valuation engine) load only when opened
+const PaperTrading = lazy(() => import('./components/PaperTrading'));
+const StockAnalysis = lazy(() => import('./components/StockAnalysis'));
 import OtherAssets, { assetValue, assetType, hkCode, warrantMetrics } from './components/OtherAssets';
 import { buildInsights } from './lib/insights';
 import { CURRENCIES, MoneyContext, makeMoney, formatMoney, convert, guessCurrency, loadFxRates, cachedFxRates, niceAmount } from './lib/currency';
-import TransactionComposer, { categoryIcon, nextOccurrence, todayLocal, repeatLabel } from './components/TransactionComposer';
+import TransactionComposer, { categoryIcon, nextOccurrence, todayLocal, toLocalDate, repeatLabel } from './components/TransactionComposer';
 
 // --- FIREBASE INTEGRATION ---
-import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
-import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc } from 'firebase/firestore';
+import { app as firebaseApp, auth, db } from './firebase';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
+import { doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, updateDoc } from 'firebase/firestore';
 import IntroLanding from './components/IntroLanding';
 import { useApplePaySync, ApplePayCard } from './components/ApplePaySync';
 import MobileNav, { InstallHint, MobileTopBar, MobileHero, MobileStyles } from './components/MobileNav';
-
-const firebaseConfig = {
-  apiKey: "AIzaSyArZZDniGw4tromow4bVLj2efh8NJWYieE",
-  authDomain: "afaapp-3cba6.firebaseapp.com",
-  projectId: "afaapp-3cba6",
-  storageBucket: "afaapp-3cba6.firebasestorage.app",
-  messagingSenderId: "507543217731",
-  appId: "1:507543217731:web:e4050797a3903bbb9f56f6",
-  measurementId: "G-Y1MCZW9FZZ"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
 
 // Helper function for strict collection paths
 const getCollectionPath = (userId, collectionName) => {
@@ -200,7 +187,8 @@ const adjustSplits = (rows) => {
     if (!(prevClose > 0 && open > 0)) continue;
     const ratio = prevClose / open;
     let k = 0;
-    if (ratio >= 1.8) { const n = Math.round(ratio); if (n >= 2 && Math.abs(ratio / n - 1) < 0.06) k = n; else if (Math.abs(ratio / 1.5 - 1) < 0.04) k = 1.5; }
+    if (ratio >= 1.8) { const n = Math.round(ratio); if (n >= 2 && Math.abs(ratio / n - 1) < 0.06) k = n; }
+    else if (Math.abs(ratio / 1.5 - 1) < 0.04) k = 1.5; // 3-for-2 split (was unreachable inside the branch above)
     else if (ratio <= 0.55) { const n = Math.round(1 / ratio); if (n >= 2 && Math.abs((1 / ratio) / n - 1) < 0.06) k = 1 / n; }
     if (!k) continue;
     for (let j = 0; j < i; j++) {
@@ -284,6 +272,12 @@ const fetchCompanyNews = async (query) => {
     return m ? { ...n, title: m[1], source: m[2] } : n;
   });
 };
+
+// Ledger dates are local calendar days ("YYYY-MM-DD"). new Date("YYYY-MM-DD") reads them as UTC midnight,
+// which moves them to the previous day west of Greenwich, so parse them as local dates instead.
+const parseDay = (s) => { const [y, m, d] = String(s || '').slice(0, 10).split('-').map(Number); return y && m && d ? new Date(y, m - 1, d) : new Date(NaN); };
+const escapeHtml = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lc = (v) => String(v || '').toLowerCase();
 
 const formatTimeAgo = (timestamp) => {
   if (!timestamp) return '';
@@ -808,6 +802,9 @@ export default function App() {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setAuthLoading(false);
+      // Otherwise the button still says "Signing in…" after the next sign-out, and the password stays in memory
+      setAuthActionLoading(false);
+      if (currentUser) setUserProfile(prev => (prev.password ? { ...prev, password: '' } : prev));
     });
     return () => unsubscribe();
   }, []);
@@ -1138,19 +1135,14 @@ export default function App() {
   // Filtered Data based on Search
   const filteredTransactions = useMemo(() => {
     if (!globalSearch) return transactions;
-    return transactions.filter(tx => 
-      tx.description.toLowerCase().includes(globalSearch.toLowerCase()) ||
-      tx.category.toLowerCase().includes(globalSearch.toLowerCase()) ||
-      (tx.account && tx.account.toLowerCase().includes(globalSearch.toLowerCase()))
-    );
+    const q = lc(globalSearch);
+    return transactions.filter(tx => lc(tx.description).includes(q) || lc(tx.category).includes(q) || lc(tx.account).includes(q));
   }, [transactions, globalSearch]);
 
   const filteredPortfolio = useMemo(() => {
     if (!globalSearch) return portfolio;
-    return portfolio.filter(p => 
-      p.symbol.toLowerCase().includes(globalSearch.toLowerCase()) ||
-      p.name.toLowerCase().includes(globalSearch.toLowerCase())
-    );
+    const q = lc(globalSearch);
+    return portfolio.filter(p => lc(p.symbol).includes(q) || lc(p.name).includes(q));
   }, [portfolio, globalSearch]);
 
   // LIVE SEARCH DROPDOWN MATCHES
@@ -1172,30 +1164,24 @@ export default function App() {
 
   const searchTransactionMatches = useMemo(() => {
     if (!globalSearch.trim()) return [];
-    return transactions.filter(tx => 
-      tx.description.toLowerCase().includes(globalSearch.toLowerCase()) ||
-      tx.category.toLowerCase().includes(globalSearch.toLowerCase())
-    ).slice(0, 5);
+    const q = lc(globalSearch);
+    return transactions.filter(tx => lc(tx.description).includes(q) || lc(tx.category).includes(q)).slice(0, 5);
   }, [transactions, globalSearch]);
 
   const searchPortfolioMatches = useMemo(() => {
     if (!globalSearch.trim()) return [];
-    return portfolio.filter(p => 
-      p.symbol.toLowerCase().includes(globalSearch.toLowerCase()) ||
-      p.name.toLowerCase().includes(globalSearch.toLowerCase())
-    ).slice(0, 5);
+    const q = lc(globalSearch);
+    return portfolio.filter(p => lc(p.symbol).includes(q) || lc(p.name).includes(q)).slice(0, 5);
   }, [portfolio, globalSearch]);
 
   const filteredNews = useMemo(() => {
+    const q = lc(newsSearch);
+    const userSymbols = portfolio.map(p => String(p.symbol).toUpperCase());
     return newsFeed.filter(item => {
       const matchesCategory = newsCategory === 'All' || item.category === newsCategory;
-      const matchesSearch = !newsSearch || 
-        item.title.toLowerCase().includes(newsSearch.toLowerCase()) || 
-        item.summary.toLowerCase().includes(newsSearch.toLowerCase()) ||
-        item.symbols.some(s => s.toLowerCase().includes(newsSearch.toLowerCase()));
+      const matchesSearch = !q || lc(item.title).includes(q) || lc(item.summary).includes(q) || item.symbols.some(s => lc(s).includes(q));
 
-      if (filterByHoldingsOnly && portfolio.length > 0) {
-        const userSymbols = portfolio.map(p => p.symbol.toUpperCase());
+      if (filterByHoldingsOnly && userSymbols.length > 0) {
         const hasMatchingHolding = item.symbols.some(s => userSymbols.includes(s.toUpperCase()));
         return matchesCategory && matchesSearch && hasMatchingHolding;
       }
@@ -1626,7 +1612,7 @@ export default function App() {
     const stdDev = Math.sqrt(variance);
     const outlierThreshold = mean + (1.8 * stdDev);
 
-    const highAmountAnomalies = expenses.filter(t => Number(t.amount) > Math.max(outlierThreshold, 1500));
+    const highAmountAnomalies = expenses.filter(t => Number(t.amount) > Math.max(outlierThreshold, toHome(1500, 'HKD')));
 
     const categoryCounts = {};
     expenses.forEach(t => {
@@ -1638,7 +1624,7 @@ export default function App() {
       .map(([cat, count]) => ({ category: cat, count }));
 
     const weekendExpenses = expenses.filter(t => {
-      const day = new Date(t.date).getDay();
+      const day = parseDay(t.date).getDay();
       return day === 0 || day === 6;
     });
     const weekendTotal = weekendExpenses.reduce((sum, t) => sum + Number(t.amount), 0);
@@ -1652,22 +1638,25 @@ export default function App() {
       weekendTotal,
       weekendRatio: Math.round(weekendRatio)
     };
-  }, [transactions]);
+  }, [transactions, money]);
 
   // Current Week Spend Total
-  const currentWeekExpenses = useMemo(() => {
-    const now = new Date();
-    const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    return transactions.filter(t => t.type === 'expense' && new Date(t.date) >= oneWeekAgo);
+  // The last 7 calendar days, today included (dates compared as local YYYY-MM-DD strings)
+  const weekWindow = useMemo(() => {
+    const start = new Date(); start.setDate(start.getDate() - 6);
+    return { from: toLocalDate(start), to: todayLocal() };
   }, [transactions]);
+  const thisWeekTx = useMemo(() => transactions.filter(t => t.date >= weekWindow.from && t.date <= weekWindow.to), [transactions, weekWindow]);
+  const currentWeekExpenses = useMemo(() => thisWeekTx.filter(t => t.type === 'expense'), [thisWeekTx]);
 
   const weeklySpentTotal = useMemo(() => currentWeekExpenses.reduce((sum, t) => sum + Number(t.amount), 0), [currentWeekExpenses]);
+  const weeklyNetSaved = useMemo(() => thisWeekTx.reduce((sum, t) => sum + (t.type === 'income' ? 1 : -1) * (Number(t.amount) || 0), 0), [thisWeekTx]);
 
   // Automated Warning & Milestone System
   const systemAlerts = useMemo(() => {
     const alerts = [];
     const maxSpendLimit = Number(userProfile.weeklyMaxSpend) || Number(budgetDefaults.weeklyMaxSpend);
-    const minSavingsTarget = Number(userProfile.weeklyMinSavings) || 1200;
+    const minSavingsTarget = Number(userProfile.weeklyMinSavings) || Number(budgetDefaults.weeklyMinSavings);
 
     if (weeklySpentTotal > maxSpendLimit) {
       alerts.push({
@@ -1685,7 +1674,7 @@ export default function App() {
       });
     }
 
-    if (anomalyAnalysis.weekendRatio > 50 && anomalyAnalysis.weekendTotal > 1000) {
+    if (anomalyAnalysis.weekendRatio > 50 && anomalyAnalysis.weekendTotal > toHome(1000, 'HKD')) {
       alerts.push({
         type: 'warning',
         title: '⚠️ Weekend Impulse Spikes Alert',
@@ -1693,7 +1682,8 @@ export default function App() {
       });
     }
 
-    if (netSavings >= minSavingsTarget) {
+    // This week's income minus this week's spending (it used to compare all-time savings with the weekly goal)
+    if (weeklyNetSaved >= minSavingsTarget) {
       alerts.push({
         type: 'success',
         title: '✅ Weekly Target Achieved',
@@ -1702,7 +1692,7 @@ export default function App() {
     }
 
     return alerts;
-  }, [weeklySpentTotal, anomalyAnalysis, netSavings, userProfile.weeklyMaxSpend, userProfile.weeklyMinSavings]);
+  }, [weeklySpentTotal, weeklyNetSaved, anomalyAnalysis, userProfile.weeklyMaxSpend, userProfile.weeklyMinSavings, budgetDefaults, money]);
 
   // Category Breakdown Calculation
   const categoryBreakdown = useMemo(() => {
@@ -1725,11 +1715,12 @@ export default function App() {
   // Enhanced PDF Report Generator
   const handlePrintPdfReport = () => {
     const printWindow = window.open('', '_blank');
+    if (!printWindow) { alert('Please allow pop-ups for this site to download the report.'); return; }
     const reportDate = new Date().toLocaleDateString();
 
     const categoryRowsHtml = categoryBreakdown.map(c => `
       <tr>
-        <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">${c.name}</td>
+        <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">${escapeHtml(c.name)}</td>
         <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-family: monospace;">${fmtAuto(c.value)}</td>
         <td style="padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: right; font-family: monospace;">${c.percentage}%</td>
       </tr>
@@ -1745,7 +1736,7 @@ export default function App() {
             .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #00f2fe; padding-bottom: 12px; margin-bottom: 24px; }
             .logo { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #0f172a; }
             .subtitle { font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: 700; }
-            .meta-grid { display: grid; grid-template-cols: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+            .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
             .meta-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
             .meta-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #64748b; }
             .meta-val { font-size: 18px; font-weight: 800; color: #0284c7; margin-top: 4px; }
@@ -1764,7 +1755,7 @@ export default function App() {
               <div class="subtitle">Automated Spending Anomaly & Budget Diagnostics</div>
             </div>
             <div style="text-align: right; font-size: 11px; color: #64748b;">
-              <strong>Client:</strong> ${userProfile.name || 'Valued User'}<br>
+              <strong>Client:</strong> ${escapeHtml(userProfile.name || 'Valued User')}<br>
               <strong>Date:</strong> ${reportDate}
             </div>
           </div>
@@ -1781,7 +1772,7 @@ export default function App() {
             ? '<div class="success-box">✅ All spending activities are within normal target thresholds. No anomalies detected.</div>'
             : systemAlerts.map(a => `
                 <div class="alert-box">
-                  <strong>${a.title}</strong><br>${a.message}
+                  <strong>${escapeHtml(a.title)}</strong><br>${escapeHtml(a.message)}
                 </div>
               `).join('')
           }
@@ -1803,7 +1794,7 @@ export default function App() {
           <div class="section-title">3. Spending Velocity & Pattern Breakdown</div>
           <p style="font-size: 12px; color: #334155;">
             • <strong>Weekend Allocation:</strong> Total of <strong>${fmtAuto(anomalyAnalysis.weekendTotal)}</strong> spent on weekends (${anomalyAnalysis.weekendRatio}% of overall cash outflow).<br>
-            • <strong>High-Frequency Habits:</strong> ${anomalyAnalysis.frequencyHabits.length > 0 ? anomalyAnalysis.frequencyHabits.map(h => `${h.category} (${h.count} transactions)`).join(', ') : 'No high-frequency spending spikes detected.'}
+            • <strong>High-Frequency Habits:</strong> ${anomalyAnalysis.frequencyHabits.length > 0 ? anomalyAnalysis.frequencyHabits.map(h => `${escapeHtml(h.category)} (${h.count} transactions)`).join(', ') : 'No high-frequency spending spikes detected.'}
           </p>
 
           <div class="footer">
@@ -1822,7 +1813,8 @@ export default function App() {
   };
 
   const savingsRatio = useMemo(() => totalIncome > 0 ? ((netSavings / totalIncome) * 100) : 0, [totalIncome, netSavings]);
-  const rentExpense = useMemo(() => transactions.find(t => t.category === 'Rent')?.amount || 0, [transactions]);
+  // All rent paid over all income recorded, so both sides cover the same months
+  const rentExpense = useMemo(() => transactions.filter(t => t.type === 'expense' && t.category === 'Rent').reduce((sum, t) => sum + (Number(t.amount) || 0), 0), [transactions]);
   const rentBurdenRatio = useMemo(() => totalIncome > 0 ? ((rentExpense / totalIncome) * 100) : 0, [totalIncome, rentExpense]);
   const investmentRatio = useMemo(() => totalIncome > 0 ? ((totalInvestmentDeposits / totalIncome) * 100) : 0, [totalIncome, totalInvestmentDeposits]);
 
@@ -1997,6 +1989,7 @@ export default function App() {
 
   // --- BUILT-IN CONVERSATIONAL ENGINE (used when no AI key is set, or the AI service fails) ---
   const lastChatTopicRef = useRef('');
+  const aiOfflineRef = useRef(false); // set when the AI function is missing, so later messages skip straight to the built-in engine
   const generateLocalAiAdvice = (userQuery) => {
     const s = buildFinancialSnapshot();
     const q = userQuery.toLowerCase().trim();
@@ -2171,50 +2164,27 @@ export default function App() {
 
     let reply = '';
     try {
-      // Vite only reads variables that start with VITE_ from a file named ".env" (or a GitHub Actions secret at build time)
-      const apiKey = import.meta.env?.VITE_DEEPSEEK_API_KEY || import.meta.env?.VITE_GEMINI_API_KEY || "";
-      if (!apiKey) throw new Error('NO_KEY');
-
+      // The AI runs in the "aiChat" Firebase Function (functions/index.js), which holds the DeepSeek key
+      // as a server secret. The browser only sends the finance snapshot and the recent chat.
+      if (aiOfflineRef.current) throw new Error('AI_OFFLINE');
       const snapshot = buildFinancialSnapshot();
-      const systemPrompt = `You are A.F.A. (Automated Financial Assistant), a friendly personal-finance assistant for young adults. You are chatting with ${snapshot.firstName}.
-
-How to talk:
-- Sound like a knowledgeable friend, not a report. Keep replies short: 2-5 sentences, plus at most 3 short bullet lines (start them with "• ") when a list really helps.
-- Plain text only. No markdown symbols such as ** or #, because the chat window shows raw text.
-- Answer exactly what was asked using the user's real numbers from the snapshot below (amounts are in ${snapshot.currency} unless a field name ends in HKD). Do not recite the whole profile.
-- Remember the earlier messages in this conversation and build on them.
-- When natural, end with one short follow-up question or a concrete next step inside the app (tabs: Dashboard, Transactions, Analytics, Investments, Wealth Planner, Debt Health, MPF & Tax).
-- If the data needed is missing (for example no transactions logged), say so and tell them where to add it. Never invent figures.
-
-Rules:
-- Education and general guidance only. Explain trade-offs; never tell the user to buy or sell a specific security, and say you are not a licensed adviser if asked for stock picks.
-- Hong Kong facts (only relevant if the user lives in Hong Kong): MPF is 5% from employee and employer on relevant income HK$7,100-30,000 (max HK$1,500 each per month); TVC is tax-deductible up to HK$60,000 a year but locked until 65; salaries tax is progressive 2/6/10/14/17% after the HK$132,000 basic allowance, capped by the 15% standard rate; credit card APRs are often above 30%.
-
-Live snapshot of this user's finances (JSON):
-${JSON.stringify(snapshot)}`;
-
-      const apiMessages = history.slice(-13)
+      const messages = history.slice(-13)
         .filter((msg, i) => !(i === 0 && msg.role === 'model'))
         .map(msg => ({ role: msg.role === 'model' ? 'assistant' : 'user', content: msg.text }));
-
-      const res = await fetch('https://api.deepseek.com/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model: "deepseek-chat",
-          messages: [{ role: "system", content: systemPrompt }, ...apiMessages],
-          temperature: 0.6,
-          max_tokens: 600,
-          stream: false
-        })
-      });
-      const data = await res.json();
-      if (!res.ok || data.error) throw new Error(data.error?.message || "API request failed");
-      reply = (data?.choices?.[0]?.message?.content || '').replace(/\*\*/g, '').trim();
+      const { getFunctions, httpsCallable } = await import('firebase/functions');
+      const aiChat = httpsCallable(getFunctions(firebaseApp, 'asia-east1'), 'aiChat', { timeout: 60000 });
+      try {
+        const { data } = await aiChat({ snapshot, messages });
+        reply = String(data?.reply || '').trim();
+      } catch (callErr) {
+        // Not deployed yet (or switched off): use the built-in engine for the rest of this visit
+        if (['functions/not-found', 'functions/internal', 'functions/unimplemented', 'functions/permission-denied'].includes(callErr?.code)) aiOfflineRef.current = true;
+        throw callErr;
+      }
       if (!reply) throw new Error('Empty AI reply');
       setAiEngine('DeepSeek AI');
     } catch (err) {
-      if (err.message !== 'NO_KEY') console.error("AI Chat Error:", err);
+      if (err.message !== 'AI_OFFLINE') console.warn('AI chat unavailable, using the built-in engine:', err?.code || err?.message);
       // Built-in engine: still answers from the user's own profile and numbers
       await new Promise(resolve => setTimeout(resolve, 500));
       reply = generateLocalAiAdvice(userMsg);
@@ -2271,12 +2241,13 @@ ${JSON.stringify(snapshot)}`;
         const d = new Date();
         d.setDate(now.getDate() - i);
         const dayName = d.toLocaleDateString('default', { weekday: 'short' });
-        const dateStr = d.toISOString().split('T')[0];
+        const dateStr = toLocalDate(d); // local day (toISOString gave yesterday's date before 8am in Hong Kong)
         days.push({ name: dayName, dateStr, income: 0, expense: 0 });
       }
 
+      const byDate = new Map(days.map(d => [d.dateStr, d]));
       transactions.forEach(t => {
-        const match = days.find(d => d.dateStr === t.date);
+        const match = byDate.get(t.date);
         if (match) {
           if (t.type === 'income') match.income += Number(t.amount);
           else match.expense += Number(t.amount);
@@ -2296,8 +2267,9 @@ ${JSON.stringify(snapshot)}`;
       ];
 
       transactions.forEach(t => {
-        const txDate = new Date(t.date);
-        const diffDays = Math.floor((now - txDate) / (1000 * 60 * 60 * 24));
+        const txDate = parseDay(t.date);
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((today - txDate) / (1000 * 60 * 60 * 24));
         const targetWeek = weeks.find(w => diffDays >= w.maxDaysAgo && diffDays < w.minDaysAgo);
         if (targetWeek) {
           if (t.type === 'income') targetWeek.income += Number(t.amount);
@@ -2317,14 +2289,10 @@ ${JSON.stringify(snapshot)}`;
       grouped[monthKey] = { name: monthLabel, income: 0, expense: 0 };
     }
 
+    // Only the six months shown (older months used to be appended after them, out of order)
     transactions.forEach(t => {
-      if (!t.date) return;
-      const txDate = new Date(t.date);
-      if (isNaN(txDate.getTime())) return;
-      const monthKey = `${txDate.getFullYear()}-${String(txDate.getMonth() + 1).padStart(2, '0')}`;
-      if (!grouped[monthKey]) {
-        grouped[monthKey] = { name: txDate.toLocaleString('default', { month: 'short' }), income: 0, expense: 0 };
-      }
+      const monthKey = String(t.date || '').slice(0, 7);
+      if (!grouped[monthKey]) return;
       if (t.type === 'income') grouped[monthKey].income += Number(t.amount);
       else grouped[monthKey].expense += Number(t.amount);
     });
@@ -3590,6 +3558,7 @@ ${JSON.stringify(snapshot)}`;
                   <p className="text-[11px] text-slate-500">{portfolioView === 'real' ? 'Your real holdings and other assets, with live prices.' : portfolioView === 'analysis' ? 'Indicators, risk statistics and valuation for any HK or US stock.' : portfolioView === 'news' ? 'Live headlines; stories about your holdings are tagged.' : 'Virtual money only. Your real assets are not affected.'}</p>
                 </div>
 
+                <Suspense fallback={<div className="flex items-center justify-center gap-2 py-16 text-xs text-slate-500"><Loader2 className="w-4 h-4 animate-spin" /> Loading…</div>}>
                 {portfolioView === 'simulation' && (
                   <PaperTrading account={paperAccount} onChange={handleSavePaperAccount} fetchQuote={fetchLiveStockQuote} searchSymbols={searchMarketSymbols}
                     presetSymbol={tradePreset} onAnalyse={(sym) => { setAnalysisSymbol(sym); setPortfolioView('analysis'); }} />
@@ -3601,6 +3570,7 @@ ${JSON.stringify(snapshot)}`;
                     portfolioValue={portfolioTotalValue + otherAssetsTotal + liquidCash}
                     onTrade={(sym) => { setTradePreset({ symbol: sym, at: Date.now() }); setPortfolioView('simulation'); }} />
                 )}
+                </Suspense>
 
                 {portfolioView === 'real' && (<>
                 {/* Net worth across everything the user owns and owes */}
