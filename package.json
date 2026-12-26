@@ -5,28 +5,39 @@
   "type": "module",
   "homepage": "https://YukiLambo.github.io/AFA",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "npm run build:app-css && (tailwindcss -i src/styles/app.tailwind.css -o public/app.css --watch=always & astro dev)",
+    "build": "npm run build:app-css && astro build",
+    "preview": "astro preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "knowledge:doc": "node scripts/build-knowledge-doc.mjs",
+    "knowledge:test": "node scripts/test-knowledge.mjs",
+    "check:ui": "master-ui check src/pages src/layouts src/site",
+    "build:app-css": "tailwindcss -i src/styles/app.tailwind.css -o public/app.css --minify"
   },
   "dependencies": {
+    "@astrojs/react": "7.1.10",
+    "@astrojs/svelte": "9.1.7",
+    "@master/css": "2.1.10",
+    "@master/css-astro": "2.1.10",
+    "@master/icons-astro": "1.0.7",
+    "@master/icons-svelte": "1.0.7",
+    "@master/ui": "2.4.0",
+    "@ui-sdk/core": "^0.1.0-beta.13",
+    "@ui-sdk/react": "^0.1.0-beta.13",
+    "astro": "7.5.0",
     "firebase": "^13.1.0",
-    "lucide-react": "^0.300.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "recharts": "^2.15.4"
+    "lucide-react": "^0.577.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^2.15.4",
+    "svelte": "5.60.2",
+    "three": "0.160.0"
   },
   "devDependencies": {
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
-    "@vitejs/plugin-react": "^4.2.0",
-    "autoprefixer": "^10.6.2",
+    "@tailwindcss/cli": "4.3.5",
     "gh-pages": "^6.3.0",
-    "postcss": "^8.5.32",
-    "tailwindcss": "^3.4.19",
-    "vite": "^5.0.0"
+    "tailwindcss": "^4.3.5"
   },
   "allowScripts": {
     "@firebase/util@1.15.3": true,
