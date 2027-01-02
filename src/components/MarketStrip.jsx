@@ -58,21 +58,21 @@ export default function MarketStrip() {
   const cell = (label, q, fx) => {
     const up = q && q.pct > 0, down = q && q.pct < 0;
     return (
-      <div key={label} className="flex items-baseline gap-2 px-4 border-r border-[#1d2531] whitespace-nowrap">
-        <span className="text-[10px] font-semibold tracking-wide text-slate-400">{label}</span>
-        <span className="font-mono text-[11px] text-slate-100">{q && isFinite(q.price) ? q.price.toLocaleString('en-US', { minimumFractionDigits: fx ? 4 : 2, maximumFractionDigits: fx ? 4 : 2 }) : '—'}</span>
+      <div key={label} className="flex items-baseline gap-2 px-4 border-r border-[#2a2b2d] whitespace-nowrap">
+        <span className="text-[10px] font-semibold tracking-wide text-zinc-400">{label}</span>
+        <span className="font-mono text-[11px] text-zinc-100">{q && isFinite(q.price) ? q.price.toLocaleString('en-US', { minimumFractionDigits: fx ? 4 : 2, maximumFractionDigits: fx ? 4 : 2 }) : '—'}</span>
         {q && q.pct !== null && isFinite(q.pct) && (
-          <span className={`font-mono text-[10px] ${up ? 'text-emerald-400' : down ? 'text-rose-400' : 'text-slate-400'}`}>{up ? '▲' : down ? '▼' : ''} {Math.abs(q.pct).toFixed(2)}%</span>
+          <span className={`font-mono text-[10px] ${up ? 'text-emerald-400' : down ? 'text-rose-400' : 'text-zinc-400'}`}>{up ? '▲' : down ? '▼' : ''} {Math.abs(q.pct).toFixed(2)}%</span>
         )}
       </div>
     );
   };
   return (
-    <div className="afa-strip flex items-stretch h-8 border-b border-[#1d2531] bg-[#080b10] text-slate-300 overflow-hidden">
-      <div className="flex items-center gap-2 px-4 border-r border-[#1d2531] shrink-0">
+    <div className="afa-strip flex items-stretch h-8 border-b border-[#2a2b2d] bg-[#0e0e0f] text-zinc-300 overflow-hidden">
+      <div className="flex items-center gap-2 px-4 border-r border-[#2a2b2d] shrink-0">
         <span className={`w-1.5 h-1.5 rounded-full ${status.open ? 'bg-emerald-400' : 'bg-amber-400'}`} />
-        <span className="text-[10px] font-semibold tracking-wide text-slate-300 whitespace-nowrap">{status.text}</span>
-        <span className="font-mono text-[10px] text-slate-500">{hkTime} HKT</span>
+        <span className="text-[10px] font-semibold tracking-wide text-zinc-300 whitespace-nowrap">{status.text}</span>
+        <span className="font-mono text-[10px] text-zinc-500">{hkTime} HKT</span>
       </div>
       <div className="flex items-center overflow-x-auto no-scrollbar">
         {ITEMS.filter(i => !i.fx || money.currency === 'HKD').map(i => cell(i.label, quotes[i.code], i.fx))}

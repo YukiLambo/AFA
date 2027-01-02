@@ -95,7 +95,7 @@ export default function LiquidLogo({ size = 32, delay = 0, fps = 30, children })
           style={{
             opacity: visible ? 1 : 0,
             transition: 'opacity 900ms ease',
-            filter: 'drop-shadow(0 0 6px rgba(0, 242, 254, 0.55))'
+            filter: 'drop-shadow(0 0 6px rgba(49, 180, 171, 0.55))'
           }}
         />
       )}

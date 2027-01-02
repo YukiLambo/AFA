@@ -16,6 +16,7 @@ Needs Node 18 or newer. There are no extra packages.
 node research/study3.mjs      # 2-week / 6-month outlook evidence (horizonModel.js), returns vs the index
 node research/study2.mjs      # 60-day timing score (indicators.js, used by the trade plan), returns vs the index
 node research/study3.mjs --baseline   # the original method, for comparison
+node research/price_action.mjs --write   # trading-book methods (Miller, ICT, Hale): states + setups, writes PA_EVIDENCE in priceAction.js
 node research/study2.mjs --baseline
 
 # 2. Optional: download a fresh snapshot (about 5 minutes; creates data/snapshot-<date>/)
@@ -42,6 +43,7 @@ Each study writes `results/<study>-<method>.json` (the full numbers) and `result
 | `lib/stats.mjs` | Mean, t-statistic, Spearman rank correlation, quantiles |
 | `study3.mjs` | Re-runs the evidence behind the 2-week and 6-month outlook |
 | `study2.mjs` | Re-runs the evidence behind the timing score |
+| `price_action.mjs` | Tests the trading-book price-action signals and setups (`--write` updates `PA_EVIDENCE` in `src/lib/priceAction.js`) |
 | `lib/data.mjs` → `indexCloser` | Index close on a date, for returns relative to the market |
 | `walkforward.mjs` | Refits every 6 months and scores the next 6 (step 4) |
 | `crosssection.mjs` | Monthly quintile ranking test of each score (step 8) |

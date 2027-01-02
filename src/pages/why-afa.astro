@@ -1,0 +1,48 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../site/PageHero.astro';
+import Closing from '../site/Closing.astro';
+import { PRINCIPLES, COMPARE } from '../site/content.js';
+import CheckIcon from '@master/icons-astro/native/16/soft/check';
+---
+<Site title="Why A.F.A." current="/why-afa/" description="Why A.F.A.: it connects spending, savings, tax and investments, and tells you what to do next.">
+  <PageHero eyebrow="Why A.F.A." title="Designed around how you actually manage money." lead="Budgeting apps stop at charts. A.F.A. connects your spending, savings, tax and investments, and tells you what to do next." />
+
+  <section class="container-inline px-lg pb-4xl pt-xl" aria-label="Principles">
+    <ul class="tray grid gap(4) max-w(1040) mx-auto m(0) grid-cols(2)@container(--3xl)">
+      {PRINCIPLES.map((p) => (
+        <li class="sheet sheet-raised flex flex-col gap-xs p-xl">
+          <span class="badge self-start">{p.tag}</span>
+          <h2 class="heading heading-lg mt-sm">{p.title}</h2>
+          <p class="m(0) leading-md">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-inline px-lg py-4xl bg-surface-tray" aria-labelledby="compare-title">
+    <div class="flex flex-col gap-xl max-w(1040) mx-auto">
+      <header class="flex flex-col gap-sm">
+        <p class="eyebrow">Compared</p>
+        <h2 class="heading heading-2xl" id="compare-title">How A.F.A. compares.</h2>
+      </header>
+      <div class="sheet overflow-x:auto">
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-heading" scope="col">Capability</th><th class="table-heading" scope="col">Typical budgeting app</th><th class="table-heading" scope="col">A.F.A.</th></tr></thead>
+          <tbody>
+            {COMPARE.map(([k, no, yes]) => (
+              <tr class="table-row">
+                <th class="table-cell table-primary" scope="row">{k}</th>
+                <td class="table-cell fg-text-muted">{no}</td>
+                <td class="table-cell"><span class="inline-flex gap-xs items-start"><CheckIcon class="icon fg-brand-text mt(2) flex:none" />{yes}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="m(0) text-xs fg-text-muted">A.F.A. provides educational information and examples. It is not licensed investment advice.</p>
+    </div>
+  </section>
+
+  <Closing title="Built for the way you manage money." />
+</Site>

@@ -27,18 +27,18 @@ const CSS = `
   .afa-content > header.afa-desk-head { display: none !important; }
 }
 .afa-mtop { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px;
-  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; background: linear-gradient(to bottom, rgba(13,17,23,0.92), rgba(13,17,23,0.72));
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; background: linear-gradient(to bottom, rgba(20, 21, 22,0.92), rgba(20, 21, 22,0.72));
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(148,163,184,0.08); }
 .afa-round { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; color: #cfe3ee; cursor: pointer;
   background: rgba(255,255,255,0.04); border: 1px solid rgba(148,163,184,0.16); -webkit-tap-highlight-color: transparent; }
 .afa-round:active { background: rgba(255,255,255,0.1); }
 .afa-mark { text-align: center; line-height: 1; }
 .afa-mark b { display: block; font: 700 15px/1 'Montserrat', 'Inter', sans-serif; letter-spacing: 0.32em; text-indent: 0.32em; color: #eef6fb; }
-.afa-mark span { display: block; margin-top: 4px; font: 500 9.5px/1 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #00f2fe; opacity: 0.85; }
+.afa-mark span { display: block; margin-top: 4px; font: 500 11px/1 'Inter', sans-serif; color: #31b4ab; opacity: 0.85; }
 .afa-pillbtn { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 5px 0 12px; border-radius: 999px; cursor: pointer;
   background: rgba(255,255,255,0.04); border: 1px solid rgba(148,163,184,0.16); -webkit-tap-highlight-color: transparent; }
 .afa-ava { width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; overflow: hidden; font: 600 12px/1 'Inter', sans-serif; color: #062027;
-  background: radial-gradient(circle at 30% 25%, #b9fbff, #00d4e6 45%, #0a6f86 100%); }
+  background: radial-gradient(circle at 30% 25%, #b9fbff, #31b4ab 45%, #0a6f86 100%); }
 
 /* Drawer */
 .afa-drawer-bg { position: fixed; inset: 0; z-index: 75; background: rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: afaFade .2s ease both; }
@@ -47,22 +47,22 @@ const CSS = `
   background: rgba(14, 19, 26, 0.94); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); border-right: 1px solid rgba(148,163,184,0.14);
   animation: afaSlide .28s cubic-bezier(.2,.8,.2,1) both; }
 .afa-drawer::-webkit-scrollbar { display: none; }
-.afa-drawer h5 { margin: 22px 0 8px; font: 500 10px/1 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #6f7d90; }
+.afa-drawer h5 { margin: 22px 0 8px; font: 500 11px/1 'Inter', sans-serif; color: #6f7d90; }
 .afa-dname { font: italic 400 26px/1.1 'Newsreader', Georgia, serif; color: #f2f7fa; }
 .afa-orb-sm { width: 62px; height: 62px; border-radius: 999px; flex-shrink: 0; display: grid; place-items: center; overflow: hidden;
   font: italic 400 24px/1 'Newsreader', Georgia, serif; color: #f4fdff;
-  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), transparent 28%), radial-gradient(circle at 65% 70%, #0b4f6c, transparent 60%), conic-gradient(from 200deg, #00f2fe, #3d7bff, #0b2a4a, #00c2d6, #00f2fe);
-  box-shadow: 0 12px 30px -8px rgba(0,242,254,0.35); }
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), transparent 28%), radial-gradient(circle at 65% 70%, #0b4f6c, transparent 60%), conic-gradient(from 200deg, #31b4ab, #3d7bff, #0b2a4a, #00c2d6, #31b4ab);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.5); }
 .afa-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .afa-stats b { display: block; font: 700 17px/1.1 'JetBrains Mono', monospace; color: #f2f7fa; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.afa-stats span { display: block; margin-top: 4px; font: 500 9px/1.2 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #7d8a9c; }
+.afa-stats span { display: block; margin-top: 4px; font: 500 11px/1.2 'Inter', sans-serif; color: #7d8a9c; }
 .afa-row { width: 100%; display: flex; align-items: center; gap: 14px; padding: 11px 2px; cursor: pointer; text-align: left; color: #e7eef4; -webkit-tap-highlight-color: transparent; }
-.afa-row svg.lead { width: 18px; height: 18px; color: #9fb3c3; flex-shrink: 0; }
+.afa-row svg.afa-lead { width: 18px; height: 18px; color: #9fb3c3; flex-shrink: 0; }
 .afa-row .t { flex: 1; min-width: 0; font: 500 14px/1.25 'Inter', sans-serif; }
 .afa-row .t small { display: block; font-size: 11.5px; color: #7d8a9c; font-weight: 400; margin-top: 2px; }
 .afa-row .chev { width: 15px; height: 15px; color: #4b5869; }
-.afa-row.on .t { color: #00f2fe; }
-.afa-row.on svg.lead { color: #00f2fe; }
+.afa-row.on .t { color: #31b4ab; }
+.afa-row.on svg.afa-lead { color: #31b4ab; }
 .afa-sep { height: 1px; background: rgba(148,163,184,0.1); margin: 14px 0 0; }
 .afa-switch { width: 34px; height: 20px; border-radius: 99px; background: #2a3442; position: relative; transition: background .2s; flex-shrink: 0; }
 .afa-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 99px; background: #fff; transition: transform .2s; }
@@ -74,42 +74,42 @@ const CSS = `
 .afa-orb { position: relative; align-self: center; width: min(74vw, 290px); aspect-ratio: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .afa-orb canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .afa-orb .lbl { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; color: #f4fdff; pointer-events: none; }
-.afa-orb .lbl::before { content: ''; position: absolute; left: 50%; top: 50%; width: 46%; height: 34%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 10, 16, 0.78), rgba(6, 10, 16, 0)); z-index: -1; }
+.afa-orb .lbl::before { content: ''; position: absolute; left: 50%; top: 50%; width: 46%; height: 34%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(14, 14, 15, 0.78), rgba(14, 14, 15, 0)); z-index: -1; }
 .afa-orb .lbl b { font: 400 clamp(46px, 15vw, 62px)/1 'Newsreader', Georgia, serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .afa-orb .lbl b small { font: 500 12px/1 'JetBrains Mono', monospace; color: #8494a3; margin-left: 3px; letter-spacing: 0; }
-.afa-orb .lbl span { margin-top: 8px; font: 500 9.5px/1 'JetBrains Mono', monospace; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(225,248,255,0.75); }
+.afa-orb .lbl span { margin-top: 8px; font: 500 11px/1 'Inter', sans-serif; color: rgba(225,248,255,0.75); }
 .afa-orb .lbl em { font: italic 400 22px/1.1 'Newsreader', Georgia, serif; }
 .afa-caps { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin-top: 6px; border-top: 1px solid rgba(200,225,240,0.12); border-bottom: 1px solid rgba(200,225,240,0.08); }
 .afa-cap { display: flex; flex-direction: column; gap: 9px; padding: 12px 12px 13px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .afa-cap + .afa-cap { border-left: 1px solid rgba(200,225,240,0.08); }
-.afa-cap > span { font: 500 9.5px/1 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #8494a3; }
+.afa-cap > span { font: 500 11px/1 'Inter', sans-serif; color: #8494a3; }
 .afa-cap > b { font: 500 17px/1 'JetBrains Mono', monospace; color: #edf2f6; font-variant-numeric: tabular-nums; }
 .afa-cap > b small { font-size: 10px; color: #5e6d7b; margin-left: 2px; }
 .afa-cap .bar { position: relative; height: 2px; background: rgba(200,225,240,0.1); }
 .afa-cap .bar i { position: absolute; left: 0; top: 0; bottom: 0; }
 .afa-ask { margin-top: 12px; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border: 1px solid rgba(200,225,240,0.12); border-radius: 6px; background: rgba(13,18,24,0.7); color: #edf2f6; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; width: 100%; }
-.afa-ask:active { background: rgba(0,242,254,0.06); }
+.afa-ask:active { background: rgba(49, 180, 171,0.06); }
 .afa-ask .t { flex: 1; min-width: 0; }
-.afa-ask .t span { display: block; font: 500 9.5px/1 'JetBrains Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #3fe3f0; }
+.afa-ask .t span { display: block; font: 500 11px/1 'Inter', sans-serif; color: #5fd0c7; }
 .afa-ask .t b { display: block; margin-top: 6px; font: 500 13.5px/1.3 'Inter', system-ui, sans-serif; }
 .afa-ask svg.chev { width: 16px; height: 16px; color: #5e6d7b; flex: none; }
 
 /* Bottom bar */
 .afa-tabbar { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 45;
   display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; height: 58px; padding: 0 5px;
-  background: rgba(13, 17, 23, 0.74); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+  background: rgba(20, 21, 22, 0.74); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
   border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 999px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -12px rgba(0, 0, 0, 0.7); }
 .afa-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 48px; border-radius: 999px;
-  color: #7d8a9c; font: 600 8.5px/1 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; -webkit-tap-highlight-color: transparent; cursor: pointer; transition: color .2s, background .2s; }
+  color: #7d8a9c; font: 500 10px/1 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; cursor: pointer; transition: color .2s, background .2s; }
 .afa-tab svg { width: 18px; height: 18px; }
-.afa-tab.on { color: #eafcff; background: rgba(0, 242, 254, 0.12); box-shadow: inset 0 0 0 1px rgba(0, 242, 254, 0.18); }
-.afa-tab.on svg { color: #00f2fe; }
+.afa-tab.on { color: #eafcff; background: rgba(49, 180, 171, 0.12); box-shadow: inset 0 0 0 1px rgba(49, 180, 171, 0.18); }
+.afa-tab.on svg { color: #31b4ab; }
 .afa-tab.center svg { width: 20px; height: 20px; }
 .afa-tab.center:not(.on) svg { color: #b6f8ff; }
 .afa-fab { position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 46; width: 54px; height: 54px; border-radius: 999px; display: grid; place-items: center; cursor: pointer;
-  color: #00f2fe; background: rgba(13, 17, 23, 0.7); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  border: 1px solid rgba(0, 242, 254, 0.35); box-shadow: 0 0 24px rgba(0, 242, 254, 0.22), 0 12px 28px -10px rgba(0,0,0,0.8); -webkit-tap-highlight-color: transparent; transition: transform .15s; }
+  color: #31b4ab; background: rgba(20, 21, 22, 0.7); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 1px solid rgba(49, 180, 171, 0.35); box-shadow: 0 12px 28px -10px rgba(0,0,0,0.8); -webkit-tap-highlight-color: transparent; transition: transform .15s; }
 .afa-fab:active { transform: scale(0.94); }
 @keyframes afaSlide { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes afaFade { from { opacity: 0; } to { opacity: 1; } }
@@ -141,7 +141,7 @@ export function MobileTopBar({ activeTab, setActiveTab, user, userProfile, insig
   const snap = insights?.snapshot || {};
   const Row = ({ id, icon: I, label, sub, onClick, right }) => (
     <button type="button" className={`afa-row ${id && activeTab === id ? 'on' : ''}`} onClick={onClick || (() => go(id))}>
-      <I className="lead" />
+      <I className="afa-lead" />
       <span className="t">{label}{sub && <small>{sub}</small>}</span>
       {right !== undefined ? right : <ChevronRight className="chev" />}
     </button>
@@ -152,7 +152,7 @@ export function MobileTopBar({ activeTab, setActiveTab, user, userProfile, insig
         <button type="button" className="afa-round" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="w-[18px] h-[18px]" /></button>
         <div className="afa-mark"><b>A.F.A.</b><span>{PAGE[activeTab] || 'Home'}</span></div>
         <button type="button" className="afa-pillbtn" onClick={() => go('report')} aria-label={`${alertCount} alerts`}>
-          <span className="relative text-slate-300"><Bell className="w-4 h-4" />{alertCount > 0 && <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-rose-500 rounded-full" />}</span>
+          <span className="relative text-zinc-300"><Bell className="w-4 h-4" />{alertCount > 0 && <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-rose-500 rounded-full" />}</span>
           <span className="afa-ava">{userProfile?.profilePic ? <img src={userProfile.profilePic} alt="" className="w-full h-full object-cover" /> : initials}</span>
         </button>
       </div>
@@ -164,9 +164,9 @@ export function MobileTopBar({ activeTab, setActiveTab, user, userProfile, insig
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="afa-dname truncate">{name}</div>
-                <div className="text-[11.5px] text-slate-500 mt-1.5 truncate">{user?.email}</div>
-                <button type="button" onClick={() => { setOpen(false); onEditProfile(); }} className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[12px] text-slate-200">
-                  <UserCog className="w-3.5 h-3.5 text-[#00f2fe]" /> Edit profile <ChevronRight className="w-3 h-3 text-slate-500" />
+                <div className="text-[11.5px] text-zinc-500 mt-1.5 truncate">{user?.email}</div>
+                <button type="button" onClick={() => { setOpen(false); onEditProfile(); }} className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[12px] text-zinc-200">
+                  <UserCog className="w-3.5 h-3.5 text-[#31b4ab]" /> Edit profile <ChevronRight className="w-3 h-3 text-zinc-500" />
                 </button>
               </div>
               <div className="afa-orb-sm">{userProfile?.profilePic ? <img src={userProfile.profilePic} alt="" className="w-full h-full object-cover" /> : initials}</div>
@@ -193,7 +193,7 @@ export function MobileTopBar({ activeTab, setActiveTab, user, userProfile, insig
               <Row icon={Sparkles} label="Liquid effects" sub={fx.enabled ? 'On' : 'Off'} onClick={() => fx.setEnabled(!fx.enabled)} right={<span className={`afa-switch ${fx.enabled ? 'on' : ''}`} />} />
             )}
             <Row icon={LogOut} label={<span className="text-rose-400">Log out</span>} onClick={() => { setOpen(false); onSignOut(); }} right={null} />
-            <div className="mt-6 text-[11px] text-slate-600 font-mono">A.F.A. · Automated Financial Assistant</div>
+            <div className="mt-6 text-[11px] text-zinc-600 font-mono">A.F.A. · Automated Financial Assistant</div>
           </aside>
         </>,
         document.body
@@ -206,7 +206,7 @@ export function MobileHero({ insights, hasData, onOpen, onAsk }) {
   const pick = ['spending', 'safety', 'investing'];
   const pillars = (insights?.pillars || []).filter(p => pick.includes(p.id)).sort((a, b) => pick.indexOf(a.id) - pick.indexOf(b.id));
   const names = { spending: 'Spending', safety: 'Safety', investing: 'Invest' };
-  const tone = hasData ? scoreColor(insights?.overall ?? 0) : '#00f2fe';
+  const tone = hasData ? scoreColor(insights?.overall ?? 0) : '#31b4ab';
   return (
     <div className="afa-hero md:hidden">
       <div className="afa-orb" onClick={onOpen} role="button" aria-label="Open your financial health analysis">
@@ -269,20 +269,20 @@ export function InstallHint() {
   if (!show) return null;
   const close = () => { setShow(false); try { localStorage.setItem('afa_install_hint', 'off'); } catch (e) { /* ignore */ } };
   return (
-    <div className="md:hidden bg-[#161b22] p-4 rounded-2xl border border-[#00f2fe]/25 shadow-md flex items-start gap-3">
-      <div className="w-9 h-9 rounded-xl bg-[#0d1117] border border-slate-800 grid place-items-center shrink-0"><PlusSquare className="w-4 h-4 text-[#00f2fe]" /></div>
+    <div className="md:hidden bg-[#1f2021] p-4 rounded-2xl border border-[#31b4ab]/25 shadow-md flex items-start gap-3">
+      <div className="w-9 h-9 rounded-xl bg-[#141516] border border-zinc-800 grid place-items-center shrink-0"><PlusSquare className="w-4 h-4 text-[#31b4ab]" /></div>
       <div className="flex-1 min-w-0">
         <div className="text-sm font-bold text-white">Install A.F.A. on your phone</div>
         {prompt ? (
-          <p className="text-xs text-slate-400 mt-0.5">Opens full screen from your home screen, like an app.</p>
+          <p className="text-xs text-zinc-400 mt-0.5">Opens full screen from your home screen, like an app.</p>
         ) : ios ? (
-          <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">In Safari, tap <Share className="inline w-3.5 h-3.5 -mt-0.5 text-[#00f2fe]" /> Share, then <b className="text-slate-200">Add to Home Screen</b>. It opens full screen, like an app.</p>
+          <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">In Safari, tap <Share className="inline w-3.5 h-3.5 -mt-0.5 text-[#31b4ab]" /> Share, then <b className="text-zinc-200">Add to Home Screen</b>. It opens full screen, like an app.</p>
         ) : (
-          <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">Open your browser menu and choose <b className="text-slate-200">Install app</b> or <b className="text-slate-200">Add to Home screen</b>.</p>
+          <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">Open your browser menu and choose <b className="text-zinc-200">Install app</b> or <b className="text-zinc-200">Add to Home screen</b>.</p>
         )}
-        {prompt && <button onClick={async () => { prompt.prompt(); await prompt.userChoice; setPrompt(null); close(); }} className="mt-2 bg-[#00f2fe] text-[#0d1117] px-4 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider cursor-pointer">Install</button>}
+        {prompt && <button onClick={async () => { prompt.prompt(); await prompt.userChoice; setPrompt(null); close(); }} className="btn btn-brand mt-2 px-4 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">Install</button>}
       </div>
-      <button onClick={close} aria-label="Dismiss" className="p-1 text-slate-500 hover:text-white cursor-pointer"><X className="w-4 h-4" /></button>
+      <button onClick={close} aria-label="Dismiss" className="p-1 text-zinc-500 hover:text-white cursor-pointer"><X className="w-4 h-4" /></button>
     </div>
   );
 }

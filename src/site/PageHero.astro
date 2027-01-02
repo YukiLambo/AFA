@@ -1,0 +1,19 @@
+---
+// Master UI "Hero" block for an inner page, optionally with a framed screenshot.
+import { Image } from 'astro:assets';
+interface Props { eyebrow: string; title: string; lead: string; shot?: any; alt?: string }
+const { eyebrow, title, lead, shot, alt = '' } = Astro.props;
+---
+<section class="container-inline px-lg pt-4xl pb-2xl" aria-labelledby="page-title">
+  <div class="flex flex-col items-center gap-lg max-w(800) mx-auto text-center">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="heading heading-display" id="page-title">{title}</h1>
+    <p class="lead max-w(600)">{lead}</p>
+    <slot />
+  </div>
+  {shot && (
+    <figure class="figure figure-framed max-w(1080) mx-auto mt-3xl">
+      <Image class="figure-media" src={shot} widths={[700, 1100, 1400]} sizes="(min-width: 1100px) 1080px, 100vw" format="webp" alt={alt} loading="eager" fetchpriority="high" style={`--figure-ratio: ${shot.width} / ${shot.height}`} />
+    </figure>
+  )}
+</section>

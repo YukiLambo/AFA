@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useMemo, useRef, useState } from 'react';
-import { supportsWebGL, prefersReducedMotion } from './gl';
+import { supportsWebGL } from './gl';
 
 // Shared state for the visual effects:
 //  - enabled: the user's on/off choice (remembered on this device)
@@ -16,7 +16,8 @@ function readInitialPreference() {
     if (saved === 'on') return true;
     if (saved === 'off') return false;
   } catch (e) { /* storage blocked: fall back to the default */ }
-  return !prefersReducedMotion();
+  // Off by default: the calm Master UI look. People who like the animated backdrop can switch it on in Settings.
+  return false;
 }
 
 export function FxProvider({ children }) {

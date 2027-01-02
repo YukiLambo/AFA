@@ -1,0 +1,53 @@
+---
+// Every website page: <head>, the header, the page and the footer. Styles: Master CSS + Master UI (site.css).
+import '../styles/site.css';
+import Header from '../site/Header.astro';
+import Footer from '../site/Footer.astro';
+import { url } from '../site/config.js';
+
+interface Props { title?: string; description?: string; current?: string }
+const { title, description = 'A.F.A. is a personal finance assistant for young adults: budgeting, financial health, investments, planning and an AI adviser in one app.', current } = Astro.props;
+const fullTitle = title ? `${title} · A.F.A.` : 'A.F.A. · Your personal financial assistant';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17181a" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={url('/afa-icon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/afa-icon-32.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/afa-touch-icon.png')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+  </head>
+  <body class="bg-surface-base fg-text-body text-md">
+    <Header current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Fallback for browsers without invoker commands (commandfor/command): open and close the menu dialog.
+      if (!('command' in HTMLButtonElement.prototype)) {
+        document.addEventListener('click', (e) => {
+          const b = (e.target as Element).closest?.('button[commandfor]');
+          if (!b) return;
+          const d = document.getElementById(b.getAttribute('commandfor')!) as HTMLDialogElement | null;
+          const c = b.getAttribute('command');
+          if (d && c === 'show-modal') d.showModal();
+          if (d && c === 'close') d.close();
+        });
+      }
+      // Close the menu when one of its links is followed (same-page anchors).
+      document.querySelectorAll('#site-menu a').forEach((a) => a.addEventListener('click', () => (document.getElementById('site-menu') as HTMLDialogElement).close()));
+    </script>
+  </body>
+</html>
