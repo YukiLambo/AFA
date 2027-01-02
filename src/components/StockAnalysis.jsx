@@ -72,7 +72,8 @@ function nextTradingDays(lastDate, n) {
   const d = new Date(`${lastDate}T00:00:00`);
   while (out.length < n) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0 && d.getDay() !== 6) out.push(d.toISOString().slice(0, 10));
+    // Local date parts: toISOString() is UTC and gave the previous day (a Sunday for Monday) east of Greenwich
+    if (d.getDay() !== 0 && d.getDay() !== 6) out.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
   }
   return out;
 }
