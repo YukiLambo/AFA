@@ -2170,12 +2170,18 @@ export default function App() {
     setIsLoadingAi(true);
 
     let reply = '';
+    // Financial knowledge base (src/lib/knowledge): entries matching this question and the one before it, so
+    // follow-ups like "why?" keep their topic. Loaded on first use to keep the main bundle small.
+    const kbQuery = history.filter(m => m.role === 'user').slice(-2).map(m => m.text).join(' ');
+    const kbRegion = homeCurrency === 'HKD' ? 'HK' : null;
+    const kb = await import('./lib/knowledge/index.js').catch(() => null);
     try {
       // Vite only reads variables that start with VITE_ from a file named ".env" (or a GitHub Actions secret at build time)
       const apiKey = import.meta.env?.VITE_DEEPSEEK_API_KEY || import.meta.env?.VITE_GEMINI_API_KEY || "";
       if (!apiKey) throw new Error('NO_KEY');
 
       const snapshot = buildFinancialSnapshot();
+      const knowledgeNotes = kb ? kb.knowledgeContext(kbQuery, { region: kbRegion }) : '';
       const systemPrompt = `You are A.F.A. (Automated Financial Assistant), a friendly personal-finance assistant for young adults. You are chatting with ${snapshot.firstName}.
 
 How to talk:
@@ -2188,8 +2194,12 @@ How to talk:
 
 Rules:
 - Education and general guidance only. Explain trade-offs; never tell the user to buy or sell a specific security, and say you are not a licensed adviser if asked for stock picks.
-- Hong Kong facts (only relevant if the user lives in Hong Kong): MPF is 5% from employee and employer on relevant income HK$7,100-30,000 (max HK$1,500 each per month); TVC is tax-deductible up to HK$60,000 a year but locked until 65; salaries tax is progressive 2/6/10/14/17% after the HK$132,000 basic allowance, capped by the 15% standard rate; credit card APRs are often above 30%.
-
+- Hong Kong facts (only relevant if the user lives in Hong Kong): MPF is 5% from employee and employer on relevant income HK$7,100-30,000 (max HK$1,500 each per month); TVC is tax-deductible up to HK$60,000 a year but locked until 65; salaries tax is progressive 2/6/10/14/17% after the basic allowance (HK$132,000 for 2025/26, HK$145,000 for 2026/27), capped by the 15% standard rate; credit card APRs are often above 30%.
+- For stock questions, be honest about the evidence: A.F.A.'s own research found that indicators and chart patterns have very little predictive edge and that no price projection beat "no change". Present outlooks as odds and ranges, never as certain predictions.
+${knowledgeNotes ? `
+A.F.A. knowledge base entries relevant to this question (the app's own definitions and research results; use them for facts and numbers, explain in your own words, and do not mention that they come from a knowledge base):
+${knowledgeNotes}
+` : ''}
 Live snapshot of this user's finances (JSON):
 ${JSON.stringify(snapshot)}`;
 
@@ -2217,7 +2227,12 @@ ${JSON.stringify(snapshot)}`;
       if (err.message !== 'NO_KEY') console.error("AI Chat Error:", err);
       // Built-in engine: still answers from the user's own profile and numbers
       await new Promise(resolve => setTimeout(resolve, 500));
-      reply = generateLocalAiAdvice(userMsg);
+      // General questions ("What is RSI?", "explain MPF", "how does the trade plan work") are answered from the
+      // knowledge base; questions about the user's own money ("what is my score?") stay with the built-in engine
+      const personal = /\b(my|i|im|i'm|mine)\b/i.test(userMsg);
+      const conceptQuestion = !personal && /^(what('?s| is| are| does)|explain|define|meaning of|tell me about|how (does|do|is|are)\b.*\b(work|calculated|computed|measured|decided)\b)/i.test(userMsg.trim());
+      const kbReply = conceptQuestion && kb ? kb.knowledgeAnswer(userMsg, { region: kbRegion }) : null;
+      reply = kbReply ? kbReply.text : generateLocalAiAdvice(userMsg);
       setAiEngine('Built-in engine');
     }
 
